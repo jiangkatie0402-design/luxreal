@@ -985,26 +985,31 @@ html[lang="zh-CN"] .wn-group h3 { font-family: var(--font-title); font-weight: 4
 .wn-row .wn-media::after { display: none; }
 .wn-row .wn-aw { font-size: 14px; font-weight: 600; color: var(--ice); }
 .wn-row .wn-name { font-size: 18px; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* 全球 Top 50: an unranked two-column index; the first 20 show until it is expanded */
+/* 全球 Top 50: an unranked poster wall of all 50 — hovering a card plays its clip in place and lifts the members and link over it */
 #wn-top50 { margin-top: clamp(72px, 8vw, 120px); }
-.wn-t50 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 64px); }
-.wn-t50:not(.all) > li:nth-child(n+21) { display: none; }
-.wn-t50-row { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 18px 14px; margin: 0 -14px; border-radius: 12px; cursor: pointer; transition: background .3s; }
-.wn-t50-row::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 0; height: 1px; background: var(--border-subtle); }
-.wn-t50-row:hover, .wn-t50-row:focus-visible { background: rgba(123,92,255,.08); outline: none; }
-.wn-t50-no { font-family: var(--font-mono); font-size: 24px; font-weight: 700; letter-spacing: -.03em; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(181,172,255,.45); transition: color .3s, text-shadow .3s; }
-.wn-t50-row:hover .wn-t50-no { color: #D6D0FF; -webkit-text-stroke-color: transparent; text-shadow: 0 0 16px rgba(123,92,255,.6); }
-.wn-t50-t { font-size: 17px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wn-t50 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(26px, 2.4vw, 40px) clamp(14px, 1.4vw, 22px); }
+.wn-t50-card { position: relative; min-width: 0; cursor: pointer; outline: none; }
+.wn-t50-thumb { position: relative; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--border-subtle); transition: transform .45s var(--ease), border-color .3s, box-shadow .45s; }
+.wn-t50-thumb img, .wn-t50-thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.wn-t50-thumb video { opacity: 0; transition: opacity .4s; }
+.wn-t50-card.play .wn-t50-thumb video { opacity: 1; }
+.wn-t50-thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,4,12,.45), transparent 32%, transparent 48%, rgba(5,4,12,.92)); opacity: .7; transition: opacity .35s; pointer-events: none; }
+.wn-t50-card:hover .wn-t50-thumb, .wn-t50-card:focus-visible .wn-t50-thumb { transform: translateY(-4px); border-color: rgba(150,130,255,.7); box-shadow: 0 18px 40px rgba(0,0,0,.55), 0 0 26px rgba(123,92,255,.35); }
+.wn-t50-card:hover .wn-t50-thumb::after, .wn-t50-card:focus-visible .wn-t50-thumb::after { opacity: 1; }
+.wn-t50-no { position: absolute; z-index: 2; left: 12px; top: 10px; font-family: var(--font-mono); font-size: 22px; font-weight: 700; letter-spacing: -.03em; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.75); transition: color .3s, text-shadow .3s; }
+.wn-t50-card:hover .wn-t50-no { color: #D6D0FF; -webkit-text-stroke-color: transparent; text-shadow: 0 0 14px rgba(123,92,255,.8); }
+.wn-t50-ov { position: absolute; z-index: 2; left: 12px; right: 12px; bottom: 10px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .35s var(--ease); }
+.wn-t50-card:hover .wn-t50-ov, .wn-t50-card:focus-visible .wn-t50-ov { opacity: 1; transform: none; }
+.wn-t50-m { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; min-width: 0; font-size: 12px; color: #fff; }
+.wn-t50-m > span:first-child { color: rgba(255,255,255,.6); }
+.wn-t50-m i { font-style: normal; margin-left: 5px; padding: 0 5px; font-size: 10.5px; color: var(--ice); border: 1px solid rgba(150,130,255,.55); border-radius: 4px; background: rgba(123,92,255,.18); }
+.wn-t50-go { flex-shrink: 0; font-size: 12px; font-weight: 600; color: var(--ice); white-space: nowrap; }
+.wn-t50-t { margin-top: 12px; font-size: 16px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .3s; }
+.wn-t50-card:hover .wn-t50-t { color: var(--ice); }
 .wn-t50-team { margin-top: 3px; font-size: 13px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wn-t50-m { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 8px; font-size: 12.5px; color: var(--text-soft); }
-.wn-t50-m > span:first-child { color: var(--text-muted); }
-.wn-t50-m i { font-style: normal; margin-left: 6px; padding: 1px 6px; font-size: 11px; color: var(--ice); border: 1px solid rgba(150,130,255,.45); border-radius: 5px; background: rgba(123,92,255,.1); }
-.wn-t50-go { all: unset; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ice); white-space: nowrap; opacity: .7; transition: opacity .3s, transform .3s; }
-.wn-t50-row:hover .wn-t50-go { opacity: 1; transform: translateX(3px); }
-.wn-t50-more { display: block; margin: 32px auto 0; padding: 12px 30px; font: inherit; font-size: 14px; color: #fff; background: rgba(123,92,255,.08); border: 1px solid rgba(150,130,255,.45); border-radius: 999px; cursor: pointer; transition: background .3s, box-shadow .3s; }
-.wn-t50-more:hover { background: rgba(123,92,255,.18); box-shadow: 0 0 24px rgba(123,92,255,.35); }
-.wn-t50.all + .wn-t50-more { display: none; }
-@media (max-width: 900px) { .wn-t50 { grid-template-columns: 1fr; } .wn-t50-row { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; padding: 16px 0; margin: 0; } .wn-t50-row::after { left: 0; right: 0; } .wn-t50-no { font-size: 20px; } }
+@media (max-width: 1240px) { .wn-t50 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .wn-t50 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .wn-t50 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; } .wn-t50-no { font-size: 18px; } .wn-t50-t { font-size: 14px; } .wn-t50-ov { display: none; } }
 .wn-row .wn-team { margin-top: 4px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* 特等奖: turns in on its vertical axis and settles */
 #wn-grand { perspective: 1600px; }
@@ -2196,7 +2201,6 @@ body.modal-open { overflow: hidden; }
       <h2 class="wn-sec-title wn-rv"><span class="mono">TOP 50</span><span data-i18n="wn.top50">全球 Top 50</span></h2>
       <p class="wn-hint" data-i18n="wn.t50hint">排名不分先后，按首次提交时间排序 · 不含获奖作品</p>
       <ol class="wn-t50 wn-rv" id="wnTop50"></ol>
-      <button type="button" class="wn-t50-more" id="wnTop50More"></button>
     </section>
   </div>
 
@@ -4216,11 +4220,10 @@ document.querySelectorAll('.res-main').forEach(card => card.addEventListener('po
       ${gr.items.map(([aw, w]) => { const tm = team(++n), i = add(w, aw, tm); return `<div class="wn-row" data-i="${i}" data-clip="${W[w].v}" role="button" tabindex="0">${media(w, L(W[w].t), i)}<div><p class="wn-aw">${esc(L(aw))}</p><p class="wn-name">${esc(L(W[w].t))}</p><p class="wn-team">${esc(L(tm))}</p></div></div>`; }).join('')}</div>`).join('');
     const t50 = document.getElementById('wnTop50');
     t50.innerHTML = TOP50.map((it, k) => { const i = add(it.w, ['全球 Top 50', 'Global Top 50'], it.team, it.t, it.m);
-      return `<li class="wn-t50-row" data-i="${i}" data-clip="${W[it.w].v}" tabindex="0"><span class="wn-t50-no">${String(k + 1).padStart(2, '0')}</span>
-        <div><p class="wn-t50-t">${esc(L(it.t))}</p><p class="wn-t50-team">${esc(L(it.team))}</p>
-        <p class="wn-t50-m"><span>${en() ? 'Members' : '成员'}</span>${it.m.map(([nm, cap]) => `<span>${esc(L(nm))}${cap ? `<i>${en() ? 'Captain' : '队长'}</i>` : ''}</span>`).join('')}</p></div>
-        <button type="button" class="wn-t50-go" data-i="${i}">${en() ? 'View project' : '查看作品'} →</button></li>`; }).join('');
-    document.getElementById('wnTop50More').textContent = en() ? 'Show all 50 projects' : '展开全部 50 个作品';
+      return `<li class="wn-t50-card" data-i="${i}" data-clip="${W[it.w].v}" tabindex="0"><div class="wn-t50-thumb"><img src="${SRC.poster(W[it.w].v)}" alt="" loading="lazy"><video muted loop playsinline preload="none"></video>
+        <span class="wn-t50-no">${String(k + 1).padStart(2, '0')}</span>
+        <div class="wn-t50-ov"><p class="wn-t50-m"><span>${en() ? 'Members' : '成员'}</span>${it.m.map(([nm, cap]) => `<span>${esc(L(nm))}${cap ? `<i>${en() ? 'Captain' : '队长'}</i>` : ''}</span>`).join('')}</p><span class="wn-t50-go">${en() ? 'View' : '查看作品'} →</span></div></div>
+        <p class="wn-t50-t">${esc(L(it.t))}</p><p class="wn-t50-team">${esc(L(it.team))}</p></li>`; }).join('');
     // hero HUD
     const p1 = root.querySelector('.wn-p1');
     p1.querySelector('img').src = SRC.poster(gw.v); p1.querySelector('.wn-p1-cap').textContent = L(gw.t);
@@ -4304,9 +4307,9 @@ document.querySelectorAll('.res-main').forEach(card => card.addEventListener('po
   hero.addEventListener('click', e => { if (e.target.closest('a, button, .wn-panel') || e.clientX < innerWidth * .45) return; hero.classList.remove('pulse'); void hero.offsetWidth; hero.classList.add('pulse'); });
   // single awards: a HUD preview window follows the pointer
   const peek = root.querySelector('.wn-peek'), pv = peek.querySelector('video');
-  root.addEventListener('pointerover', e => { const r = e.target.closest('.wn-row, .wn-t50-row'); if (!r || e.pointerType !== 'mouse' || reduceMotion) return;
+  root.addEventListener('pointerover', e => { const r = e.target.closest('.wn-row'); if (!r || e.pointerType !== 'mouse' || reduceMotion) return;
     const src = SRC.clip(r.dataset.clip); if (pv.dataset.on !== src) { pv.src = src; pv.dataset.on = src; } pv.play().catch(() => {}); peek.classList.add('on'); });
-  root.addEventListener('pointerout', e => { const r = e.target.closest('.wn-row, .wn-t50-row'); if (r && !r.contains(e.relatedTarget)) { peek.classList.remove('on'); pv.pause(); } });
+  root.addEventListener('pointerout', e => { const r = e.target.closest('.wn-row'); if (r && !r.contains(e.relatedTarget)) { peek.classList.remove('on'); pv.pause(); } });
   root.addEventListener('pointermove', e => { if (!peek.classList.contains('on')) return; const w = 300, h = peek.offsetHeight, x = Math.min(innerWidth - w - 12, e.clientX + 22), y = Math.min(innerHeight - h - 12, Math.max(12, e.clientY - h / 2));
     peek.style.transform = `translate3d(${x}px, ${y}px, 0)`; });
   // gallery player: every winner, ← → to move through them
@@ -4328,10 +4331,13 @@ document.querySelectorAll('.res-main').forEach(card => card.addEventListener('po
   function open(i) { show(i); lb.hidden = false; document.body.classList.add('modal-open'); peek.classList.remove('on'); lb.querySelector('.lb-x').focus(); }
   const close = () => { if (lb.hidden) return; lbv.pause(); lbv.removeAttribute('src'); lbv.load(); lb.hidden = true; document.body.classList.remove('modal-open'); };
   root.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) open(+b.dataset.i); });
-  root.addEventListener('keydown', e => { const r = e.target.closest('.wn-row, .wn-t50-row'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(+r.dataset.i); } });
+  root.addEventListener('keydown', e => { const r = e.target.closest('.wn-row, .wn-t50-card'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(+r.dataset.i); } });
   lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.lb-x')) close(); else if (e.target.closest('.lb-prev')) show(cur - 1); else if (e.target.closest('.lb-next')) show(cur + 1); });
   addEventListener('keydown', e => { if (lb.hidden) return; if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(cur - 1); else if (e.key === 'ArrowRight') show(cur + 1); });
-  document.getElementById('wnTop50More').addEventListener('click', () => document.getElementById('wnTop50').classList.add('all'));
+  // Top 50 cards play their own clip in place while hovered
+  root.addEventListener('pointerover', e => { const c = e.target.closest('.wn-t50-card'); if (!c || e.pointerType !== 'mouse' || reduceMotion) return; const v = c.querySelector('video');
+    if (!v.src) v.src = SRC.clip(c.dataset.clip); v.play().then(() => c.classList.add('play')).catch(() => {}); });
+  root.addEventListener('pointerout', e => { const c = e.target.closest('.wn-t50-card'); if (c && !c.contains(e.relatedTarget)) { c.classList.remove('play'); c.querySelector('video').pause(); } });
   // the tab for the section in view lights up
   const tabs = [...root.querySelectorAll('.wn-tabs a')];
   const tabsIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) tabs.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
