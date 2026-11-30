@@ -985,23 +985,22 @@ html[lang="zh-CN"] .wn-group h3 { font-family: var(--font-title); font-weight: 4
 .wn-row .wn-media::after { display: none; }
 .wn-row .wn-aw { font-size: 14px; font-weight: 600; color: var(--ice); }
 .wn-row .wn-name { font-size: 18px; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* 全球 Top 50: all 50 as quiet text tiles (no covers) — the clip only appears in the floating preview on hover */
+/* 全球 Top 50: the same row language as the single awards above (3 columns on the same grid, hairline rows, violet hover),
+   with the outlined number standing where the single awards have a cover — the clip only appears in the floating preview */
 #wn-top50 { margin-top: clamp(72px, 8vw, 120px); }
-.wn-t50 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.2vw, 18px); }
-.wn-t50-card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 18px 18px 16px; border: 1px solid var(--border-subtle); border-radius: 12px; background: rgba(255,255,255,.015); cursor: pointer; outline: none; transition: border-color .3s, background .3s, box-shadow .3s; }
-.wn-t50-card:hover, .wn-t50-card:focus-visible { border-color: rgba(150,130,255,.6); background: rgba(123,92,255,.07); box-shadow: 0 0 24px rgba(123,92,255,.18); }
-.wn-t50-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-.wn-t50-no { font-family: var(--font-mono); font-size: 22px; font-weight: 700; letter-spacing: -.03em; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(181,172,255,.45); transition: color .3s, text-shadow .3s; }
+.wn-t50 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(20px, 2.4vw, 36px); }
+.wn-t50-card { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; align-items: center; min-width: 0; padding: 16px 10px; margin: 0 -10px; border-bottom: 1px solid var(--border-subtle); border-radius: 10px; cursor: pointer; outline: none; transition: background .2s; }
+.wn-t50-card:hover, .wn-t50-card:focus-visible { background: rgba(123,92,255,.08); }
+.wn-t50-no { font-family: var(--font-mono); font-size: 26px; font-weight: 700; letter-spacing: -.03em; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(181,172,255,.45); transition: color .3s, text-shadow .3s; }
 .wn-t50-card:hover .wn-t50-no, .wn-t50-card:focus-visible .wn-t50-no { color: #D6D0FF; -webkit-text-stroke-color: transparent; text-shadow: 0 0 14px rgba(123,92,255,.7); }
-.wn-t50-go { font-size: 15px; color: rgba(181,172,255,.45); transition: color .3s, transform .3s var(--ease); }
-.wn-t50-card:hover .wn-t50-go { color: var(--ice); transform: translateX(3px); }
-.wn-t50-t { font-size: 16px; font-weight: 700; line-height: 1.4; color: #fff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.wn-t50-team { margin-top: 4px; font-size: 13px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wn-t50-m { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: auto; padding-top: 14px; font-size: 12px; color: var(--text-soft); }
+.wn-t50-t { font-size: 18px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .2s; }
+.wn-t50-card:hover .wn-t50-t { color: var(--ice); }
+.wn-t50-team { margin-top: 4px; font-size: 14px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wn-t50-m { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 8px; font-size: 13px; color: var(--text-soft); }
 .wn-t50-m > span:first-child { color: var(--text-muted); }
-.wn-t50-m i { font-style: normal; margin-left: 5px; padding: 0 5px; font-size: 10.5px; color: var(--ice); border: 1px solid rgba(150,130,255,.45); border-radius: 4px; background: rgba(123,92,255,.1); }
-@media (max-width: 900px) { .wn-t50 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .wn-t50 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .wn-t50-card { padding: 14px 14px 12px; } .wn-t50-no { font-size: 18px; } .wn-t50-t { font-size: 14px; } }
+.wn-t50-m i { font-style: normal; margin-left: 5px; padding: 0 5px; font-size: 11px; color: var(--ice); border: 1px solid rgba(150,130,255,.45); border-radius: 4px; background: rgba(123,92,255,.1); }
+@media (max-width: 960px) { .wn-t50 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .wn-t50 { grid-template-columns: 1fr; } .wn-t50-card { grid-template-columns: 40px minmax(0, 1fr); } .wn-t50-no { font-size: 22px; } }
 .wn-row .wn-team { margin-top: 4px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* 特等奖: turns in on its vertical axis and settles */
 #wn-grand { perspective: 1600px; }
@@ -2192,7 +2191,7 @@ body.modal-open { overflow: hidden; }
     <section class="wn-sec" id="wn-top50">
       <h2 class="wn-sec-title wn-rv"><span class="mono">TOP 50</span><span data-i18n="wn.top50">全球 Top 50</span></h2>
       <p class="wn-hint" data-i18n="wn.t50hint">排名不分先后，按首次提交时间排序 · 不含获奖作品</p>
-      <ol class="wn-t50 wn-rv" id="wnTop50"></ol>
+      <ol class="wn-t50" id="wnTop50"></ol>
     </section>
   </div>
 
@@ -4212,9 +4211,9 @@ document.querySelectorAll('.res-main').forEach(card => card.addEventListener('po
       ${gr.items.map(([aw, w]) => { const tm = team(++n), i = add(w, aw, tm); return `<div class="wn-row" data-i="${i}" data-clip="${W[w].v}" role="button" tabindex="0">${media(w, L(W[w].t), i)}<div><p class="wn-aw">${esc(L(aw))}</p><p class="wn-name">${esc(L(W[w].t))}</p><p class="wn-team">${esc(L(tm))}</p></div></div>`; }).join('')}</div>`).join('');
     const t50 = document.getElementById('wnTop50');
     t50.innerHTML = TOP50.map((it, k) => { const i = add(it.w, ['全球 Top 50', 'Global Top 50'], it.team, it.t, it.m);
-      return `<li class="wn-t50-card" data-i="${i}" data-clip="${W[it.w].v}" tabindex="0"><div class="wn-t50-top"><span class="wn-t50-no">${String(k + 1).padStart(2, '0')}</span><span class="wn-t50-go" aria-hidden="true">→</span></div>
-        <p class="wn-t50-t">${esc(L(it.t))}</p><p class="wn-t50-team">${esc(L(it.team))}</p>
-        <p class="wn-t50-m"><span>${en() ? 'Members' : '成员'}</span>${it.m.map(([nm, cap]) => `<span>${esc(L(nm))}${cap ? `<i>${en() ? 'Captain' : '队长'}</i>` : ''}</span>`).join('')}</p></li>`; }).join('');
+      return `<li class="wn-t50-card" data-i="${i}" data-clip="${W[it.w].v}" tabindex="0"><span class="wn-t50-no">${String(k + 1).padStart(2, '0')}</span>
+        <div><p class="wn-t50-t">${esc(L(it.t))}</p><p class="wn-t50-team">${esc(L(it.team))}</p>
+        <p class="wn-t50-m"><span>${en() ? 'Members' : '成员'}</span>${it.m.map(([nm, cap]) => `<span>${esc(L(nm))}${cap ? `<i>${en() ? 'Captain' : '队长'}</i>` : ''}</span>`).join('')}</p></div></li>`; }).join('');
     // hero HUD
     const p1 = root.querySelector('.wn-p1');
     p1.querySelector('img').src = SRC.poster(gw.v); p1.querySelector('.wn-p1-cap').textContent = L(gw.t);
