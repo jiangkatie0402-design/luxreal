@@ -979,17 +979,17 @@ html[lang="zh-CN"] .wn-title, html[lang="zh-CN"] .wn-sec-title > span:last-child
 .wn-group h3 { display: flex; align-items: baseline; gap: 10px; font-size: 22px; font-weight: 700; padding-bottom: 14px; margin-bottom: 8px; border-bottom: 1px solid var(--border-subtle); }
 .wn-group h3 em { font-style: normal; font-size: 14px; font-weight: 500; color: var(--text-muted); }
 html[lang="zh-CN"] .wn-group h3 { font-family: var(--font-title); font-weight: 400; }
-.wn-row { position: relative; display: grid; grid-template-columns: clamp(112px, 9.5vw, 148px) minmax(0, 1fr); gap: 18px; align-items: center; padding: 16px 10px; margin: 0 -10px; border-bottom: 1px solid var(--border-subtle); border-radius: 10px; cursor: pointer; transition: background .2s; }
+.wn-row { position: relative; display: grid; grid-template-columns: clamp(112px, 9.5vw, 148px) minmax(0, 1fr); gap: 18px; align-items: center; padding: 14px 10px; margin: 0 -10px; border-radius: 12px; cursor: pointer; transition: background .2s; }
 .wn-row:hover { background: rgba(123,92,255,.08); }
 .wn-row .wn-media { aspect-ratio: 16 / 10; border-radius: 10px; pointer-events: none; }
 .wn-row .wn-media::after { display: none; }
 .wn-row .wn-aw { font-size: 14px; font-weight: 600; color: var(--ice); }
 .wn-row .wn-name { font-size: 18px; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* 全球 Top 50: the same row language as the single awards above (3 columns on the same grid, hairline rows, violet hover),
+/* 全球 Top 50: the same row language as the single awards above (3 columns on the same grid, rows set apart by space alone, violet hover),
    with the outlined number standing where the single awards have a cover — the clip only appears in the floating preview */
 #wn-top50 { margin-top: clamp(72px, 8vw, 120px); }
 .wn-t50 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(20px, 2.4vw, 36px); }
-.wn-t50-card { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; align-items: center; min-width: 0; padding: 16px 10px; margin: 0 -10px; border-bottom: 1px solid var(--border-subtle); border-radius: 10px; cursor: pointer; outline: none; transition: background .2s; }
+.wn-t50-card { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; align-items: center; min-width: 0; padding: 14px 10px; margin: 0 -10px; border-radius: 12px; cursor: pointer; outline: none; transition: background .2s; }
 .wn-t50-card:hover, .wn-t50-card:focus-visible { background: rgba(123,92,255,.08); }
 .wn-t50-no { font-family: var(--font-mono); font-size: 26px; font-weight: 700; letter-spacing: -.03em; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(181,172,255,.45); transition: color .3s, text-shadow .3s; }
 .wn-t50-card:hover .wn-t50-no, .wn-t50-card:focus-visible .wn-t50-no { color: #D6D0FF; -webkit-text-stroke-color: transparent; text-shadow: 0 0 14px rgba(123,92,255,.7); }
