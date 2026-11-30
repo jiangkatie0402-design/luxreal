@@ -987,7 +987,7 @@ html[lang="zh-CN"] .wn-group h3 { font-family: var(--font-title); font-weight: 4
 .wn-row .wn-name { font-size: 18px; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* 全球 Top 50: all 50 as quiet text tiles (no covers) — the clip only appears in the floating preview on hover */
 #wn-top50 { margin-top: clamp(72px, 8vw, 120px); }
-.wn-t50 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 1.2vw, 18px); }
+.wn-t50 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.2vw, 18px); }
 .wn-t50-card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 18px 18px 16px; border: 1px solid var(--border-subtle); border-radius: 12px; background: rgba(255,255,255,.015); cursor: pointer; outline: none; transition: border-color .3s, background .3s, box-shadow .3s; }
 .wn-t50-card:hover, .wn-t50-card:focus-visible { border-color: rgba(150,130,255,.6); background: rgba(123,92,255,.07); box-shadow: 0 0 24px rgba(123,92,255,.18); }
 .wn-t50-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
@@ -1000,7 +1000,6 @@ html[lang="zh-CN"] .wn-group h3 { font-family: var(--font-title); font-weight: 4
 .wn-t50-m { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: auto; padding-top: 14px; font-size: 12px; color: var(--text-soft); }
 .wn-t50-m > span:first-child { color: var(--text-muted); }
 .wn-t50-m i { font-style: normal; margin-left: 5px; padding: 0 5px; font-size: 10.5px; color: var(--ice); border: 1px solid rgba(150,130,255,.45); border-radius: 4px; background: rgba(123,92,255,.1); }
-@media (max-width: 1240px) { .wn-t50 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .wn-t50 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .wn-t50 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .wn-t50-card { padding: 14px 14px 12px; } .wn-t50-no { font-size: 18px; } .wn-t50-t { font-size: 14px; } }
 .wn-row .wn-team { margin-top: 4px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
