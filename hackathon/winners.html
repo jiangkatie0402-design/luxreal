@@ -991,6 +991,22 @@ html[lang="zh-CN"] .wn-group h3 { font-family: var(--font-title); font-weight: 4
 .wn-row .wn-media::after { display: none; }
 .wn-row .wn-aw { font-size: 14px; font-weight: 600; color: var(--ice); }
 .wn-row .wn-name { font-size: 18px; margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 单项奖 as an award gallery: each category is its own band of cover cards, the award name a glass badge on the cover —
+   image-led, so the winners read a level above the text-only Top 50 below */
+.wn-singles { grid-template-columns: 1fr; gap: clamp(48px, 5vw, 76px); }
+.wn-group { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px clamp(14px, 1.4vw, 22px); }
+.wn-group h3 { grid-column: 1 / -1; margin-bottom: 0; }
+.wn-singles .wn-row { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; margin: 0; border-radius: 0; background: none; transition: transform .45s var(--ease); }
+.wn-singles .wn-row:hover { background: none; transform: translateY(-4px); }
+.wn-singles .wn-row .wn-media { width: 100%; aspect-ratio: 16 / 10; border-radius: 12px; }
+.wn-singles .wn-row:hover .wn-media { box-shadow: 0 16px 36px rgba(0,0,0,.5), 0 0 22px rgba(123,92,255,.35); }
+.wn-singles .wn-row .wn-aw { position: absolute; z-index: 2; left: 10px; top: 10px; max-width: calc(100% - 20px); padding: 4px 10px; font-size: 12px; line-height: 1.4; color: #E6E0FF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  border-radius: 999px; border: 1px solid rgba(180,160,255,.38); background: rgba(14,10,28,.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.wn-singles .wn-row .wn-name { margin-top: 12px; font-size: 16px; }
+.wn-singles .wn-row .wn-team { font-size: 13px; }
+@media (max-width: 1240px) { .wn-group { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 960px) { .wn-group { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .wn-group { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; } .wn-singles .wn-row .wn-name { font-size: 14px; } }
 /* 全球 Top 50: the same row language as the single awards above (3 columns on the same grid, rows set apart by space alone, violet hover),
    with the outlined number standing where the single awards have a cover — the clip only appears in the floating preview */
 #wn-top50 { margin-top: clamp(72px, 8vw, 120px); }
@@ -1872,6 +1888,8 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     io = new IntersectionObserver(es => es.forEach(({ target: m, isIntersecting: on }) => on ? playIn(m, SRC.clip(m.dataset.clip || WINNERS_GRAND_CLIP())) : stopIn(m)), { threshold: .35 });
     root.querySelectorAll('.wn-grand .wn-media').forEach(m => io.observe(m));
     const p1m = root.querySelector('.wn-p1-media'); p1m.dataset.clip = W[WINNERS.grand.w].v; io.observe(p1m);
+    root.querySelectorAll('.wn-row').forEach(r => { const m = r.querySelector('.wn-media');
+      r.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') playIn(m, SRC.clip(r.dataset.clip)); }); r.addEventListener('pointerleave', () => stopIn(m)); });
     root.querySelectorAll('.wn-card .wn-media').forEach(m => {
       m.addEventListener('pointerenter', () => playIn(m, SRC.clip(m.dataset.clip))); m.addEventListener('pointerleave', () => stopIn(m));
       m.addEventListener('focus', () => playIn(m, SRC.clip(m.dataset.clip))); m.addEventListener('blur', () => stopIn(m));
@@ -1917,11 +1935,11 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     glowEl.style.setProperty('--lx', (e.clientX - r.left) + 'px'); glowEl.style.setProperty('--ly', (e.clientY - r.top) + 'px'); glowEl.classList.add('on'); });
   hero.addEventListener('pointerleave', () => glowEl.classList.remove('on'));
   hero.addEventListener('click', e => { if (e.target.closest('a, button, .wn-panel') || e.clientX < innerWidth * .45) return; hero.classList.remove('pulse'); void hero.offsetWidth; hero.classList.add('pulse'); });
-  // single awards: a HUD preview window follows the pointer
+  // Top 50: a HUD preview window follows the pointer
   const peek = root.querySelector('.wn-peek'), pv = peek.querySelector('video');
-  root.addEventListener('pointerover', e => { const r = e.target.closest('.wn-row, .wn-t50-card'); if (!r || e.pointerType !== 'mouse' || reduceMotion) return;
+  root.addEventListener('pointerover', e => { const r = e.target.closest('.wn-t50-card'); if (!r || e.pointerType !== 'mouse' || reduceMotion) return;
     const src = SRC.clip(r.dataset.clip); if (pv.dataset.on !== src) { pv.src = src; pv.dataset.on = src; } pv.play().catch(() => {}); peek.classList.add('on'); });
-  root.addEventListener('pointerout', e => { const r = e.target.closest('.wn-row, .wn-t50-card'); if (r && !r.contains(e.relatedTarget)) { peek.classList.remove('on'); pv.pause(); } });
+  root.addEventListener('pointerout', e => { const r = e.target.closest('.wn-t50-card'); if (r && !r.contains(e.relatedTarget)) { peek.classList.remove('on'); pv.pause(); } });
   root.addEventListener('pointermove', e => { if (!peek.classList.contains('on')) return; const w = 300, h = peek.offsetHeight, x = Math.min(innerWidth - w - 12, e.clientX + 22), y = Math.min(innerHeight - h - 12, Math.max(12, e.clientY - h / 2));
     peek.style.transform = `translate3d(${x}px, ${y}px, 0)`; });
   // gallery player: every winner, ← → to move through them
