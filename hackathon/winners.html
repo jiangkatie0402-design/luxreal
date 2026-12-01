@@ -987,19 +987,19 @@ html[lang="zh-CN"] .wn-group h3 { font-family: var(--font-title); font-weight: 4
 /* 全球 Top 50: the same row language as the single awards above (3 columns on the same grid, rows set apart by space alone, violet hover),
    with the outlined number standing where the single awards have a cover — the clip only appears in the floating preview */
 #wn-top50 { margin-top: clamp(72px, 8vw, 120px); }
-.wn-t50 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(20px, 2.4vw, 36px); }
-.wn-t50-card { position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; align-items: center; min-width: 0; padding: 14px 10px; margin: 0 -10px; border-radius: 12px; cursor: pointer; outline: none; transition: background .2s; }
-.wn-t50-card:hover, .wn-t50-card:focus-visible { background: rgba(123,92,255,.08); }
-.wn-t50-no { font-family: var(--font-mono); font-size: 26px; font-weight: 700; letter-spacing: -.03em; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(181,172,255,.45); transition: color .3s, text-shadow .3s; }
-.wn-t50-card:hover .wn-t50-no, .wn-t50-card:focus-visible .wn-t50-no { color: #D6D0FF; -webkit-text-stroke-color: transparent; text-shadow: 0 0 14px rgba(123,92,255,.7); }
-.wn-t50-t { font-size: 18px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .2s; }
+.wn-t50 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px clamp(32px, 3.6vw, 60px); }
+.wn-t50-card { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start; min-width: 0; padding: 16px 14px 18px; margin: 0 -14px; border-radius: 14px; cursor: pointer; outline: none; transition: background .25s; }
+.wn-t50-card:hover, .wn-t50-card:focus-visible { background: linear-gradient(100deg, rgba(123,92,255,.13), rgba(123,92,255,.03)); }
+.wn-t50-no { padding-top: 4px; font-family: var(--font-mono); font-size: 14px; font-weight: 600; letter-spacing: .04em; line-height: 1; color: rgba(181,172,255,.5); transition: color .25s, text-shadow .25s; }
+.wn-t50-card:hover .wn-t50-no, .wn-t50-card:focus-visible .wn-t50-no { color: #D6D0FF; text-shadow: 0 0 12px rgba(123,92,255,.8); }
+.wn-t50-t { font-size: 18px; font-weight: 700; line-height: 1.35; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .25s; }
 .wn-t50-card:hover .wn-t50-t { color: var(--ice); }
-.wn-t50-team { margin-top: 4px; font-size: 14px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wn-t50-m { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 8px; font-size: 13px; color: var(--text-soft); }
-.wn-t50-m > span:first-child { color: var(--text-muted); }
-.wn-t50-m i { font-style: normal; margin-left: 5px; padding: 0 5px; font-size: 11px; color: var(--ice); border: 1px solid rgba(150,130,255,.45); border-radius: 4px; background: rgba(123,92,255,.1); }
+.wn-t50-team { margin-top: 6px; font-size: 14px; color: var(--text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wn-t50-m { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin-top: 6px; font-size: 12.5px; color: var(--text-muted); }
+.wn-t50-card .wn-t50-m > span:first-child { display: none; }
+.wn-t50-m i { font-style: normal; margin-left: 5px; padding: 0 5px; font-size: 10.5px; color: rgba(196,184,255,.85); border: 1px solid rgba(150,130,255,.32); border-radius: 4px; }
 @media (max-width: 960px) { .wn-t50 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .wn-t50 { grid-template-columns: 1fr; } .wn-t50-card { grid-template-columns: 40px minmax(0, 1fr); } .wn-t50-no { font-size: 22px; } }
+@media (max-width: 560px) { .wn-t50 { grid-template-columns: 1fr; } }
 .wn-row .wn-team { margin-top: 4px; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* 特等奖: turns in on its vertical axis and settles */
 #wn-grand { perspective: 1600px; }
