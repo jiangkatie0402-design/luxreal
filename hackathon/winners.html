@@ -975,11 +975,18 @@ html[lang="zh-CN"] .wn-title, html[lang="zh-CN"] .wn-sec-title > span:last-child
 .wn-grid.n1 .wn-card .wn-name { margin-top: 0; font-size: clamp(22px, 1.8vw, 26px); }
 /* single awards + floating preview */
 .wn-singles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 36px); }
-.wn-group h3 { display: flex; align-items: baseline; gap: 10px; font-size: 22px; font-weight: 700; padding-bottom: 14px; margin-bottom: 8px; border-bottom: 1px solid var(--border-subtle); }
-.wn-group h3 em { font-style: normal; font-size: 14px; font-weight: 500; color: var(--text-muted); }
+.wn-group h3 { position: relative; display: flex; align-items: baseline; gap: 12px; padding: 0 0 16px 14px; margin-bottom: 14px; font-size: 22px; font-weight: 700; }
+.wn-group h3::before { content: ''; position: absolute; left: 0; top: .32em; width: 3px; height: .9em; border-radius: 2px; background: linear-gradient(var(--ice), #6a48ff); box-shadow: 0 0 10px rgba(123,92,255,.6); }
+.wn-group h3::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, rgba(150,130,255,.5), rgba(150,130,255,.12) 50%, transparent); }
+.wn-group h3 em { font-style: normal; font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: .06em; color: rgba(181,172,255,.6); }
 html[lang="zh-CN"] .wn-group h3 { font-family: var(--font-title); font-weight: 400; }
 .wn-row { position: relative; display: grid; grid-template-columns: clamp(112px, 9.5vw, 148px) minmax(0, 1fr); gap: 18px; align-items: center; padding: 14px 10px; margin: 0 -10px; border-radius: 12px; cursor: pointer; transition: background .2s; }
-.wn-row:hover { background: rgba(123,92,255,.08); }
+.wn-row:hover { background: linear-gradient(100deg, rgba(123,92,255,.13), rgba(123,92,255,.03)); }
+.wn-row .wn-media { transition: border-color .3s, box-shadow .3s; }
+.wn-row .wn-media img { transition: transform .6s var(--ease); }
+.wn-row:hover .wn-media { border-color: rgba(150,130,255,.7); box-shadow: 0 0 18px rgba(123,92,255,.3); }
+.wn-row:hover .wn-media img { transform: scale(1.06); }
+.wn-row:hover .wn-name { color: var(--ice); }
 .wn-row .wn-media { aspect-ratio: 16 / 10; border-radius: 10px; pointer-events: none; }
 .wn-row .wn-media::after { display: none; }
 .wn-row .wn-aw { font-size: 14px; font-weight: 600; color: var(--ice); }
