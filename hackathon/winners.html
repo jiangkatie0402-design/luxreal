@@ -1063,9 +1063,8 @@ html[lang="zh-CN"] .wn-outro-t { font-family: var(--font-title); font-weight: 40
 .wn-dt-name { margin-top: 10px; font-size: clamp(24px, 2.2vw, 32px); font-weight: 700; }
 .wn-dt-team { margin-top: 6px; font-size: 14px; color: var(--text-muted); }
 .wn-dt-body section { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--border-subtle); }
-.wn-dt-body h4 { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; margin-bottom: 10px; flex-direction: row-reverse; justify-content: flex-end; }
-.wn-dt-body h4::before { content: ''; order: 3; width: 3px; height: 14px; border-radius: 2px; background: linear-gradient(#B5ACFF, #6A48FF); }
-.wn-dt-body h4 .mono { font-size: 10px; letter-spacing: .18em; color: rgba(181,172,255,.7); font-weight: 600; }
+.wn-dt-body h4 { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+.wn-dt-body h4::before { content: ''; flex: 0 0 6px; height: 6px; border-radius: 50%; background: #B5ACFF; box-shadow: 0 0 8px rgba(123,92,255,.9), 0 0 2px #fff; }
 .wn-dt-body p { font-size: 14.5px; line-height: 1.75; color: var(--text-soft); }
 .wn-dt-topic { font-weight: 600; color: #fff !important; margin-bottom: 6px; }
 .wn-dt-body blockquote { margin: 0 0 12px; padding: 14px 16px; border-left: 2px solid #8C7BFF; background: rgba(123,92,255,.07); border-radius: 0 10px 10px 0; font-size: 14.5px; line-height: 1.7; color: var(--text); }
@@ -1944,7 +1943,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   document.body.append(lb); const lbv = lb.querySelector('video'); let cur = 0;
   function show(i) { cur = (i + LIST.length) % LIST.length; const it = LIST[cur], w = W[it.w], d = it.t ? {} : DETAIL[it.w] || {};
     lbv.poster = SRC.poster(w.v); lbv.src = SRC.clip(w.v); lbv.play().catch(() => {});
-    const sec = (k, h, body) => body ? `<section><h4><span class="mono">${k}</span>${h}</h4>${body}</section>` : '';
+    const sec = (k, h, body) => body ? `<section><h4>${h}</h4>${body}</section>` : '';
     lb.querySelector('.wn-dt-body').innerHTML = `
       <p class="wn-dt-aw"><em>${esc(L(it.aw))}</em></p>
       <h3 class="wn-dt-name">${esc(L(it.t || w.t))}</h3><p class="wn-dt-team">${esc(L(it.team))}</p>${it.m ? `<p class="wn-t50-m"><span>${en() ? 'Members' : '成员'}</span>${it.m.map(([nm, cap]) => `<span>${esc(L(nm))}${cap ? `<i>${en() ? 'Captain' : '队长'}</i>` : ''}</span>`).join('')}</p>` : `<div class="wn-tags">${w.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>`}
