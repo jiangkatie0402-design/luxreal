@@ -2210,14 +2210,14 @@ body.modal-open { overflow: hidden; }
         <h1 class="wn-title" data-i18n="wn.title">获奖作品</h1>
         <p class="wn-tag mono">PLAY IN 3D, CREATE WITH AHOLO</p>
         <div class="wn-stats">
-          <div><b>23</b><span data-i18n="wn.stAwards">奖项</span></div>
-          <div><b>¥320,000</b><span data-i18n="wn.stPool">总奖金</span></div>
+          <div><b>22</b><span data-i18n="wn.stAwards">奖项</span></div>
+          <div><b>¥220,000</b><span data-i18n="wn.stPool">总奖金</span></div>
           <div><b>16</b><span data-i18n="wn.stSingle">单项奖</span></div>
         </div>
         <p class="wn-note" data-i18n="wn.demo">示例展示 · 正式获奖名单将于 12 月初公布</p>
       </div>
       <div class="wn-hud" aria-hidden="true">
-        <a class="wn-panel wn-p1" href="#wn-grand" data-wn-jump tabindex="-1"><span class="lab" data-i18n="p0.n">3D AI 新物种奖</span><span class="wn-p1-media"><img alt=""><video muted loop playsinline preload="none"></video></span><span class="wn-p1-cap"></span></a>
+        <a class="wn-panel wn-p1" href="#wn-grand" data-wn-jump tabindex="-1"><span class="lab" data-i18n="wn.first">一等奖</span><span class="wn-p1-media"><img alt=""><video muted loop playsinline preload="none"></video></span><span class="wn-p1-cap"></span></a>
         <a class="wn-panel wn-p2" href="#wn-ranks" data-wn-jump tabindex="-1"><span class="lab">AWARDS</span><span class="wn-p2-list"></span></a>
         <i class="wn-cross c2"></i><i class="wn-cross c3"></i><i class="wn-sq"></i>
       </div>
@@ -2227,15 +2227,15 @@ body.modal-open { overflow: hidden; }
 
   <div class="container">
     <nav class="wn-tabs" aria-label="奖项">
-      <a href="#wn-grand" data-wn-jump data-no="01" data-i18n="p0.n">3D AI 新物种奖</a>
-      <a href="#wn-ranks" data-wn-jump data-no="02" data-i18n="wn.ranks">一 · 二 · 三等奖</a>
+      <a href="#wn-grand" data-wn-jump data-no="01" data-i18n="wn.first">一等奖</a>
+      <a href="#wn-ranks" data-wn-jump data-no="02" data-i18n="wn.ranks">二 · 三等奖</a>
       <a href="#wn-single" data-wn-jump data-no="03" data-i18n="wn.single">单项奖</a>
       <a href="#wn-top50" data-wn-jump data-no="04" data-i18n="wn.top50">全球 Top 50</a>
     </nav>
     <section class="wn-sec" id="wn-grand"><div id="wnGrand"></div>
     </section>
     <section class="wn-sec" id="wn-ranks">
-      <h2 class="wn-sec-title wn-rv"><span class="mono">RANKED</span><span data-i18n="wn.ranks">一 · 二 · 三等奖</span></h2>
+      <h2 class="wn-sec-title wn-rv"><span class="mono">RANKED</span><span data-i18n="wn.ranks">二 · 三等奖</span></h2>
       <div id="wnRanks"></div>
     </section>
     <section class="wn-sec" id="wn-single">
@@ -2440,7 +2440,7 @@ const EN = {
   'hero.tagline':'Play in 3D, Create with Aholo','faq.more':'Still have questions? Ask in the community.',
   'my.title':'My entry','my.back':'Back to event','my.d1':'Registration opens','my.d2':'Submissions close',
   'cert.dl':'Download','cert.close':'Close','my.gateT':'Log in to see your entry','my.gateD':'Log in with your Aholo account to view your registration, credits and team.','my.reg':'Registration & credits','my.tools':'Open tools','my.toolsD':'Build your project with Aholo Lux3D, and add other products as you need.','my.team':'My team','my.works':'My project','my.worksT':'Submissions are not open yet','my.worksD':'Once open, you can edit and submit your team’s project here.','my.worksBtn':'Submit project',
-  'nav.login':'Log in','nav.signup':'Register','nav.logout':'Log out','nav.my':'My entry','nav.winners':'Winners','wn.top50':'Global Top 50','wn.t50hint':'Unranked, listed by first submission time · award winners not included','wn.kicker':'Aholo Global 3D AI Hackathon','wn.stAwards':'awards','wn.stPool':'in prizes','wn.stSingle':'single awards','wn.hint':'Hover a project to preview it, click to watch the full demo','wn.title':'Winning projects','wn.demo':'Sample showcase · the official winners will be announced in early December','wn.ranks':'First · Second · Third Prize','wn.single':'Single awards','wn.thanks':'Thank you to every participant — every project deserves to be seen.','m.loginT':'Log in to Aholo','m.loginD':'Log in with your Aholo account to register and manage your team.','m.loginBtn':'Log in with Aholo',
+  'nav.login':'Log in','nav.signup':'Register','nav.logout':'Log out','nav.my':'My entry','nav.winners':'Winners','wn.top50':'Global Top 50','wn.t50hint':'Unranked, listed by first submission time · award winners not included','wn.kicker':'Aholo Global 3D AI Hackathon','wn.stAwards':'awards','wn.stPool':'in prizes','wn.stSingle':'single awards','wn.hint':'Hover a project to preview it, click to watch the full demo','wn.title':'Winning projects','wn.demo':'Sample showcase · the official winners will be announced in early December','wn.first':'First Prize','wn.ranks':'Second · Third Prize','wn.single':'Single awards','wn.thanks':'Thank you to every participant — every project deserves to be seen.','m.loginT':'Log in to Aholo','m.loginD':'Log in with your Aholo account to register and manage your team.','m.loginBtn':'Log in with Aholo',
   'm.regT':'Register','m.regD':'Every participant registers individually first, then creates or joins a team.','f.name':'Full name','f.email':'Contact email','f.role':'Role','f.roleNone':'Select','f.role1':'Developer','f.role2':'Designer','f.role3':'Creator','f.role4':'Student','f.role5':'Other','f.agree':'I have read and agree to the ','f.rules':'Event Rules','f.loc':'Current location','f.country':'Country / region','f.province':'Province / state','f.city':'City','f.social':'Social media ID','f.optional':'optional','f.xhs':'Xiaohongshu ID','f.x':'X handle (e.g. @aholo)','c.cn':'China','c.us':'United States','c.ca':'Canada','c.gb':'United Kingdom','c.de':'Germany','c.fr':'France','c.jp':'Japan','c.kr':'South Korea','c.sg':'Singapore','c.my':'Malaysia','c.au':'Australia','c.other':'Other','m.regSubmit':'Submit registration',
   'm.invT':'Invite teammates','m.invD':'Share your team code. Once they’ve registered, they enter it under My entry · My team to request to join, and you approve it.','m.invCopyCode':'Copy code','m.invCopyText':'Copy invitation','m.editT':'Rename team','m.editD':'Your team name is shown to teammates and judges (2–20 characters).','m.editName':'Team name','m.editSave':'Save',
   'demo.reset':'Demo mode · Reset flow','m.comT':'Join the community','m.comD':'Scan the code or use the invite link to join the official group for learning resources, announcements, team matching and technical Q&A.','m.comQr':'QR code coming soon','m.comLink':'Invite link','m.comLinkSoon':'Coming soon','m.comR1':'Not registered yet? You can still join to learn about the event or find teammates.',
@@ -4273,11 +4273,10 @@ document.querySelectorAll('.res-main').forEach(card => card.addEventListener('po
   ].map(([t, tm, m], k) => ({ t, team: tm, m, w: Object.keys(W)[k % 5] }));
   for (let n = TOP50.length + 1; n <= 50; n++) TOP50.push({ t: [`示例作品 ${String(n).padStart(2, '0')}`, `Sample project ${String(n).padStart(2, '0')}`], team: team(n + 23), m: [[['示例队长', 'Sample captain'], 1]], w: Object.keys(W)[n % 5] });
   const WINNERS = {
-    grand: { w: 'zen', team: team(1) },
+    grand: { w: 'zen', team: team(1) },   // 一等奖 — the top award, shown as the feature card
     ranks: [
-      { name: ['一等奖', 'First Prize'], amt: '¥50,000', items: [{ w: 'village', team: team(2) }] },
-      { name: ['二等奖', 'Second Prize'], amt: '¥30,000', items: [{ w: 'elf', team: team(3) }, { w: 'snow', team: team(4) }] },
-      { name: ['三等奖', 'Third Prize'], amt: '¥10,000', items: [{ w: 'fly', team: team(5) }, { w: 'zen', team: team(6) }, { w: 'village', team: team(7) }] }
+      { name: ['二等奖', 'Second Prize'], amt: '¥30,000', items: [{ w: 'elf', team: team(2) }, { w: 'snow', team: team(3) }] },
+      { name: ['三等奖', 'Third Prize'], amt: '¥10,000', items: [{ w: 'fly', team: team(4) }, { w: 'village', team: team(5) }, { w: 'zen', team: team(6) }] }
     ],
     singles: [
       { name: ['应用单项奖', 'Application Award'], n: 5, items: [[['游戏应用奖', 'Gaming Award'], 'elf'], [['空间设计应用奖', 'Spatial Design Award'], 'snow'], [['影视应用奖', 'Film & Video Award'], 'zen'], [['3D 打印应用奖', '3D Printing Award'], 'village'], [['具身智能应用奖', 'Embodied AI Award'], 'fly']] },
@@ -4304,15 +4303,15 @@ document.querySelectorAll('.res-main').forEach(card => card.addEventListener('po
   function render() {
     LIST = [];
     const add = (w, aw, team, t, m) => (LIST.push({ w, aw, team, t, m }), LIST.length - 1);
-    const g = WINNERS.grand, gw = W[g.w], gi = add(g.w, ['3D AI 新物种奖', '3D AI New Species Award'], g.team);
+    const g = WINNERS.grand, gw = W[g.w], gi = add(g.w, ['一等奖', 'First Prize'], g.team);
     document.getElementById('wnGrand').innerHTML = `<article class="wn-grand wn-rv"><div class="wn-tilt">${media(g.w, L(gw.t), gi)}</div><div>
-      <p class="wn-award"><b class="wn-pf-t">${en() ? '3D AI New Species Award' : '3D AI 新物种奖'}</b></p><span class="wn-amt">¥100,000</span>
+      <p class="wn-award"><b class="wn-pf-t">${en() ? 'First Prize' : '一等奖'}</b></p><span class="wn-amt">¥50,000</span>
       <h3 class="wn-name"><button type="button" class="wn-more" data-i="${gi}">${esc(L(gw.t))}</button></h3><p class="wn-team">${esc(L(g.team))}</p><p class="wn-desc">${esc(L(gw.d))}</p>${tags(g.w)}
       <div class="wn-acts"><button type="button" class="btn btn-primary" data-i="${gi}">${en() ? 'View project' : '查看作品详情'}</button></div></div></article>`;
-    document.getElementById('wnRanks').innerHTML = WINNERS.ranks.map((r, ri) => `<div class="wn-rank"><div class="wn-rank-head wn-rv"><span class="wn-rank-no">0${ri + 1}</span><span class="wn-award"><b>${esc(L(r.name))}</b> <i>${r.amt} × ${r.items.length}</i></span></div>
+    document.getElementById('wnRanks').innerHTML = WINNERS.ranks.map((r, ri) => `<div class="wn-rank"><div class="wn-rank-head wn-rv"><span class="wn-rank-no">0${ri + 2}</span><span class="wn-award"><b>${esc(L(r.name))}</b> <i>${r.amt} × ${r.items.length}</i></span></div>
       <div class="wn-grid n${r.items.length}">${r.items.map((it, k) => { const w = W[it.w], i = add(it.w, r.name, it.team); return `<article class="wn-card wn-rv" style="--d:${k * .08}s"><div class="wn-tilt">${media(it.w, L(w.t), i)}</div><div>
         <h3 class="wn-name"><button type="button" class="wn-more" data-i="${i}">${esc(L(w.t))}</button></h3><p class="wn-team">${esc(L(it.team))}</p><p class="wn-desc">${esc(L(w.d))}</p>${r.items.length === 1 ? tags(it.w) : ''}</div></article>`; }).join('')}</div></div>`).join('');
-    let n = 7;
+    let n = 6;
     document.getElementById('wnSingles').innerHTML = WINNERS.singles.map((gr, gk) => `<div class="wn-group wn-rv" style="--d:${gk * .1}s"><h3>${esc(L(gr.name))}<em>× ${gr.n} · ¥5,000 / ${en() ? 'each' : '项'}</em></h3>
       ${gr.items.map(([aw, w]) => { const tm = team(++n), i = add(w, aw, tm); return `<div class="wn-row" data-i="${i}" data-clip="${W[w].v}" role="button" tabindex="0">${media(w, L(W[w].t), i)}<div><p class="wn-aw">${esc(L(aw))}</p><p class="wn-name">${esc(L(W[w].t))}</p><p class="wn-team">${esc(L(tm))}</p></div></div>`; }).join('')}</div>`).join('');
     const t50 = document.getElementById('wnTop50');
@@ -4323,7 +4322,7 @@ document.querySelectorAll('.res-main').forEach(card => card.addEventListener('po
     // hero HUD
     const p1 = root.querySelector('.wn-p1');
     p1.querySelector('img').src = SRC.poster(gw.v); p1.querySelector('.wn-p1-cap').textContent = L(gw.t);
-    root.querySelector('.wn-p2-list').innerHTML = [[['3D AI 新物种奖', 'New Species'], 1], [['一等奖', 'First'], 1], [['二等奖', 'Second'], 2], [['三等奖', 'Third'], 3], [['单项奖', 'Single awards'], 16]]
+    root.querySelector('.wn-p2-list').innerHTML = [[['一等奖', 'First'], 1], [['二等奖', 'Second'], 2], [['三等奖', 'Third'], 3], [['单项奖', 'Single awards'], 16]]
       .map(([t, c]) => `<span>${esc(L(t))}<em>×${c}</em></span>`).join('');
     wire(); armPetals();
   }
@@ -4469,7 +4468,7 @@ document.querySelectorAll('.res-main').forEach(card => card.addEventListener('po
       intro.style.setProperty('--bo', (swap * (1 - eo(cl((t - 4600) / 700)))).toFixed(3));
       intro.style.setProperty('--vs', (1.15 - .07 * eio(kY)).toFixed(3));
       intro.style.setProperty('--bt', (.75 - .2 * eio(kY)).toFixed(3)); intro.style.setProperty('--vb', (6 + 10 * eio(kY)).toFixed(1) + 'px');   // stays a hazy violet silhouette: the winner is not revealed yet
-      if ((kY > .55) !== capGrand) { capGrand = kY > .55; capK.textContent = capGrand ? (en() ? '3D AI NEW SPECIES AWARD' : '3D AI 新物种奖') : ''; capN.textContent = capGrand ? (en() ? 'SHOWCASE' : '作品展示') : ''; }
+      if ((kY > .55) !== capGrand) { capGrand = kY > .55; capK.textContent = capGrand ? (en() ? 'FIRST PRIZE' : '一等奖') : ''; capN.textContent = capGrand ? (en() ? 'SHOWCASE' : '作品展示') : ''; }
       intro.style.setProperty('--co', (cl((t - 2900) / 400) * (1 - cl((t - 4300) / 400))).toFixed(3));
       intro.style.setProperty('--io', (1 - eo(cl((t - 4600) / 700))).toFixed(3));
       ps.forEach((p, i) => {
