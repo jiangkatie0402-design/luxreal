@@ -842,8 +842,6 @@ footer { padding: 72px 0 40px; margin-top: clamp(48px, 6vw, 96px); border-top: 1
 .wn-in-band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, #8b6bff, #3b28b8); mix-blend-mode: color; opacity: var(--bt, .6); }
 .wn-in-band::before { content: ''; position: absolute; inset: 0; z-index: 1;   /* fine horizontal scan lines + a vignette: a silhouette, not yet the picture */
   background: repeating-linear-gradient(0deg, rgba(5,4,14,.55) 0 1px, transparent 1px 4px), radial-gradient(70% 70% at 50% 50%, transparent 30%, rgba(5,4,14,.85)), linear-gradient(180deg, transparent 60%, rgba(5,4,14,.7)); }
-.wn-in-cap { position: absolute; left: var(--gutter); bottom: 40px; display: grid; gap: 6px; font-size: 12px; letter-spacing: .24em; color: rgba(214,204,255,.75); opacity: var(--co, 0); }
-.wn-in-cap .wn-in-count { font-size: clamp(22px, 2.4vw, 34px); letter-spacing: .06em; color: #fff; font-weight: 600; }
 .wn-in-skip { position: absolute; right: var(--gutter); bottom: 40px; padding: 10px 16px; font-size: 12px; letter-spacing: .2em; color: var(--text-soft); background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: var(--radius-pill); cursor: pointer; }
 .wn-in-skip:hover { color: #fff; border-color: var(--ice); }
 .wn-hud { transition: opacity .6s var(--ease); }
@@ -2193,7 +2191,6 @@ body.modal-open { overflow: hidden; }
   <div class="wn-intro" aria-hidden="true">
     <div class="wn-in-stage"><div class="wn-in-stack"></div></div>
     <div class="wn-in-band"><img alt=""><video muted loop playsinline preload="auto"></video></div>
-    <p class="wn-in-cap mono"><span class="wn-in-k"></span><span class="wn-in-count"></span></p>
     <button type="button" class="wn-in-skip mono">SKIP →</button>
   </div>
   <!-- hero: the KV world — dot-matrix backdrop, the glass lotus, HUD panels that lead into the results -->
@@ -4448,7 +4445,6 @@ document.querySelectorAll('.res-main').forEach(card => card.addEventListener('po
     // the band that opens up is the grand prize itself, playing
     const gv = W[WINNERS.grand.w], bandV = intro.querySelector('.wn-in-band video');
     intro.querySelector('.wn-in-band img').src = SRC.poster(gv.v); bandV.src = SRC.clip(gv.v); bandV.play().catch(() => {});
-    const capK = intro.querySelector('.wn-in-k'), capN = intro.querySelector('.wn-in-count'); let capGrand = false;
     for (let i = 0; i < N; i++) { const d = document.createElement('div'); d.className = 'wn-in-p'; d.style.backgroundImage = `url(${SRC.poster(ids[(i * 3) % ids.length])})`; stack.append(d); ps.push(d); }
     const cl = k => Math.max(0, Math.min(1, k)), eo = k => 1 - Math.pow(1 - k, 3), eio = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
     let t0 = iNow(), raf = 0, ended = false;
@@ -4468,8 +4464,6 @@ document.querySelectorAll('.res-main').forEach(card => card.addEventListener('po
       intro.style.setProperty('--bo', (swap * (1 - eo(cl((t - 4600) / 700)))).toFixed(3));
       intro.style.setProperty('--vs', (1.15 - .07 * eio(kY)).toFixed(3));
       intro.style.setProperty('--bt', (.75 - .2 * eio(kY)).toFixed(3)); intro.style.setProperty('--vb', (6 + 10 * eio(kY)).toFixed(1) + 'px');   // stays a hazy violet silhouette: the winner is not revealed yet
-      if ((kY > .55) !== capGrand) { capGrand = kY > .55; capK.textContent = capGrand ? (en() ? 'FIRST PRIZE' : '一等奖') : ''; capN.textContent = capGrand ? (en() ? 'SHOWCASE' : '作品展示') : ''; }
-      intro.style.setProperty('--co', (cl((t - 2900) / 400) * (1 - cl((t - 4300) / 400))).toFixed(3));
       intro.style.setProperty('--io', (1 - eo(cl((t - 4600) / 700))).toFixed(3));
       ps.forEach((p, i) => {
         const c = i - (N - 1) / 2;
