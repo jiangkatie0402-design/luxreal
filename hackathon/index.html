@@ -992,7 +992,7 @@ html[lang="zh-CN"] .wn-group h3 { font-family: var(--font-title); font-weight: 4
 /* 单项奖 as an award gallery: each category is its own band of cover cards, the award name a glass badge on the cover —
    image-led, so the winners read a level above the text-only Top 50 below */
 .wn-singles { grid-template-columns: 1fr; gap: clamp(48px, 5vw, 76px); }
-.wn-group { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px clamp(14px, 1.4vw, 22px); }
+.wn-group { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px clamp(16px, 1.6vw, 24px); }
 .wn-group h3 { grid-column: 1 / -1; margin-bottom: 0; }
 .wn-singles .wn-row { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding: 0; margin: 0; border-radius: 0; background: none; transition: transform .45s var(--ease); }
 .wn-singles .wn-row:hover { background: none; transform: translateY(-4px); }
@@ -1000,7 +1000,7 @@ html[lang="zh-CN"] .wn-group h3 { font-family: var(--font-title); font-weight: 4
 .wn-singles .wn-row:hover .wn-media { box-shadow: 0 16px 36px rgba(0,0,0,.5), 0 0 22px rgba(123,92,255,.35); }
 .wn-singles .wn-row .wn-aw { position: absolute; z-index: 2; left: 10px; top: 10px; max-width: calc(100% - 20px); padding: 4px 10px; font-size: 12px; line-height: 1.4; color: #E6E0FF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   border-radius: 999px; border: 1px solid rgba(180,160,255,.38); background: rgba(14,10,28,.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-.wn-singles .wn-row .wn-name { margin-top: 12px; font-size: 16px; }
+.wn-singles .wn-row .wn-name { margin-top: 14px; font-size: 17px; }
 .wn-singles .wn-row .wn-team { font-size: 13px; }
 @media (max-width: 1240px) { .wn-group { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 960px) { .wn-group { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
