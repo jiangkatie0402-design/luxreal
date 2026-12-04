@@ -1005,6 +1005,11 @@ html[lang="zh-CN"] .wn-group h3 { font-family: var(--font-title); font-weight: 4
 @media (max-width: 1240px) { .wn-group { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 960px) { .wn-group { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .wn-group { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; } .wn-singles .wn-row .wn-name { font-size: 14px; } }
+/* note on the unawarded 3D AI 新物种奖: a quiet centred line between the lists and the outro */
+.wn-void { max-width: 620px; margin: clamp(80px, 9vw, 130px) auto 0; text-align: center; }
+.wn-void-t { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: #fff; }
+.wn-void-t::before { content: ''; width: 7px; height: 7px; border-radius: 1px; transform: rotate(45deg); background: linear-gradient(135deg, #fff, #9b85ff); box-shadow: 0 0 8px rgba(123,92,255,.9); }
+.wn-void-d { margin-top: 12px; font-size: 14px; line-height: 1.85; color: var(--text-muted); }
 /* 全球 Top 50: the same row language as the single awards above (3 columns on the same grid, rows set apart by space alone, violet hover),
    with the outlined number standing where the single awards have a cover — the clip only appears in the floating preview */
 #wn-top50 { margin-top: clamp(72px, 8vw, 120px); }
@@ -2244,6 +2249,11 @@ body.modal-open { overflow: hidden; }
       <p class="wn-hint" data-i18n="wn.t50hint">排名不分先后，按首次提交时间排序 · 不含获奖作品</p>
       <ol class="wn-t50" id="wnTop50"></ol>
     </section>
+    <!-- why the 3D AI 新物种奖 was not awarded this year -->
+    <aside class="wn-void wn-rv">
+      <p class="wn-void-t" data-i18n="wn.voidT">关于「3D AI 新物种奖」</p>
+      <p class="wn-void-d" data-i18n="wn.voidD">本届评审中，暂无作品完全达到该奖项对「全新 3D AI 形态」的评定标准。经评审委员会商议，该奖项本届空缺，期待在下一届与它相遇。</p>
+    </aside>
   </div>
 
   <!-- outro: back to the KV mood -->
@@ -2436,7 +2446,7 @@ const EN = {
   'hero.tagline':'Play in 3D, Create with Aholo','faq.more':'Still have questions? Ask in the community.',
   'my.title':'My entry','my.back':'Back to event','my.d1':'Registration opens','my.d2':'Submissions close',
   'cert.dl':'Download','cert.close':'Close','my.gateT':'Log in to see your entry','my.gateD':'Log in with your Aholo account to view your registration, credits and team.','my.reg':'Registration & credits','my.tools':'Open tools','my.toolsD':'Build your project with Aholo Lux3D, and add other products as you need.','my.team':'My team','my.works':'My project','my.worksT':'Submissions are not open yet','my.worksD':'Once open, you can edit and submit your team’s project here.','my.worksBtn':'Submit project',
-  'nav.login':'Log in','nav.signup':'Register','nav.logout':'Log out','nav.my':'My entry','nav.winners':'Winners','wn.top50':'Global Top 50','wn.t50hint':'Unranked, listed by first submission time · award winners not included','wn.kicker':'Aholo Global 3D AI Hackathon','wn.stAwards':'awards','wn.stPool':'in prizes','wn.stSingle':'single awards','wn.hint':'Hover a project to preview it, click to watch the full demo','wn.title':'Winning projects','wn.demo':'Sample showcase · the official winners will be announced in early December','wn.first':'First Prize','wn.ranks':'Second · Third Prize','wn.single':'Single awards','wn.thanks':'Thank you to every participant — every project deserves to be seen.','m.loginT':'Log in to Aholo','m.loginD':'Log in with your Aholo account to register and manage your team.','m.loginBtn':'Log in with Aholo',
+  'nav.login':'Log in','nav.signup':'Register','nav.logout':'Log out','nav.my':'My entry','nav.winners':'Winners','wn.voidT':'About the 3D AI New Species Award','wn.voidD':'No project this year fully met the award’s bar for a genuinely new form of 3D AI. After deliberation, the judging committee has left it unawarded — we look forward to meeting it next time.','wn.top50':'Global Top 50','wn.t50hint':'Unranked, listed by first submission time · award winners not included','wn.kicker':'Aholo Global 3D AI Hackathon','wn.stAwards':'awards','wn.stPool':'in prizes','wn.stSingle':'single awards','wn.hint':'Hover a project to preview it, click to watch the full demo','wn.title':'Winning projects','wn.demo':'Sample showcase · the official winners will be announced in early December','wn.first':'First Prize','wn.ranks':'Second · Third Prize','wn.single':'Single awards','wn.thanks':'Thank you to every participant — every project deserves to be seen.','m.loginT':'Log in to Aholo','m.loginD':'Log in with your Aholo account to register and manage your team.','m.loginBtn':'Log in with Aholo',
   'm.regT':'Register','m.regD':'Every participant registers individually first, then creates or joins a team.','f.name':'Full name','f.email':'Contact email','f.role':'Role','f.roleNone':'Select','f.role1':'Developer','f.role2':'Designer','f.role3':'Creator','f.role4':'Student','f.role5':'Other','f.agree':'I have read and agree to the ','f.rules':'Event Rules','f.loc':'Current location','f.country':'Country / region','f.province':'Province / state','f.city':'City','f.social':'Social media ID','f.optional':'optional','f.xhs':'Xiaohongshu ID','f.x':'X handle (e.g. @aholo)','c.cn':'China','c.us':'United States','c.ca':'Canada','c.gb':'United Kingdom','c.de':'Germany','c.fr':'France','c.jp':'Japan','c.kr':'South Korea','c.sg':'Singapore','c.my':'Malaysia','c.au':'Australia','c.other':'Other','m.regSubmit':'Submit registration',
   'm.invT':'Invite teammates','m.invD':'Share your team code. Once they’ve registered, they enter it under My entry · My team to request to join, and you approve it.','m.invCopyCode':'Copy code','m.invCopyText':'Copy invitation','m.editT':'Rename team','m.editD':'Your team name is shown to teammates and judges (2–20 characters).','m.editName':'Team name','m.editSave':'Save',
   'demo.reset':'Demo mode · Reset flow','m.comT':'Join the community','m.comD':'Scan the code or use the invite link to join the official group for learning resources, announcements, team matching and technical Q&A.','m.comQr':'QR code coming soon','m.comLink':'Invite link','m.comLinkSoon':'Coming soon','m.comR1':'Not registered yet? You can still join to learn about the event or find teammates.',
