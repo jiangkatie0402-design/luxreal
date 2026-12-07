@@ -1060,55 +1060,27 @@ html:lang(en) .partners-pause:hover { color: var(--text); border-color: var(--bo
    ===================================================================================== */
 :root { --ease-text: cubic-bezier(.16, 1, .3, 1); }
 
-/* headings: each word (Chinese: each character) rises out of its own line and comes into
-   focus, one after another. The clip is padded so accents, descenders and italics survive. */
+/* split text (the creator quotes): each word (Chinese: each character) is its own span */
 .split { --split-step: 60ms; }
-html:lang(en) .split { --split-step: 110ms; }
 /* "inherit" because the site-wide * rule would otherwise reset these spans to the body face */
 .split .sw, .split .si { font-family: inherit; }
-.split .sw { display: inline-block; clip-path: inset(-.5em -.25em -.2em -.25em); }
-.split .si {
-  display: inline-block; opacity: 0; transform: translateY(110%) rotate(4deg); transform-origin: 0 100%;
-  filter: blur(6px);
-  transition: transform 1.2s var(--ease-text), opacity .9s ease, filter 1s ease;
-  transition-delay: calc(var(--i) * var(--split-step));
-}
-.in .split .si, .split.in .si { opacity: 1; transform: none; filter: none; }
-/* the block around a split heading no longer slides as a whole; the heading leads and the
-   rest of the block follows once it has mostly landed */
-.reveal.split, .reveal.text-lead { opacity: 1; transform: none; }
-.reveal.text-lead > :not(.split) {
-  opacity: 0; transform: translateY(28px); filter: blur(4px);
-  transition: opacity 1s ease .55s, transform 1.2s var(--ease-text) .55s, filter 1s ease .55s;
-}
-.reveal.text-lead.in > :not(.split) { opacity: 1; transform: none; filter: none; }
-/* English headings carry a white-to-70% gradient: once split it has to sit on each word */
-html:lang(en) .split:is(.section-title, .cta-wall-content h2, .page-hero h1, .cta-banner h2) {
-  background: none; -webkit-text-fill-color: currentColor; color: #fff;
-}
-html:lang(en) .split:is(.section-title, .cta-wall-content h2, .page-hero h1, .cta-banner h2) .si {
-  background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,.7) 100%);
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-}
-.split .grad-text { background: none; -webkit-text-fill-color: currentColor; }
-.split .grad-text .si {
-  background: var(--grad-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-}
+.split .sw { display: inline-block; }
+.split .si { display: inline-block; opacity: 0; transition-delay: calc(var(--i) * var(--split-step)); }
 
-/* hero headline: characters drift up out of a blur one by one, then the subline wipes in
-   from the left and the button follows */
-.hero-cinematic-content > .hero-cinematic-title.split { opacity: 1; animation: none; }
-.hero-cinematic-title.split { --split-step: 120ms; }
-html:lang(en) .hero-cinematic-title.split { --split-step: 170ms; }
-.hero-cinematic-title.split .sw { clip-path: none; }
-.hero-cinematic-title.split .si {
-  transform: translateY(.45em) scale(1.08); filter: blur(18px);
-  transition: opacity 1.2s ease, transform 1.6s var(--ease-text), filter 1.4s ease;
-  transition-delay: calc(var(--i) * var(--split-step));
+/* headings stay still: the block around one no longer slides as a whole; the heading is
+   simply there and the lines under it follow */
+.reveal.still, .reveal.text-lead { opacity: 1; transform: none; transition: none; }
+.reveal.text-lead > :not(.still) {
+  opacity: 0; transform: translateY(28px); filter: blur(4px);
+  transition: opacity 1s ease .15s, transform 1.2s var(--ease-text) .15s, filter 1s ease .15s;
 }
-.hero-cinematic-content.revealed .hero-cinematic-title.split .si { opacity: 1; transform: none; filter: none; }
-.hero-cinematic-content.revealed > .hero-cinematic-sub { animation: hero-wipe 1.4s var(--ease-text) .9s both; }
-.hero-cinematic-content.revealed > .pill-cta { animation: hero-rise 1.2s var(--ease-text) 1.3s both; }
+.reveal.text-lead.in > :not(.still) { opacity: 1; transform: none; filter: none; }
+
+/* hero: the headline is there from the start; the subline wipes in from the left when the
+   opening shot settles, and the button follows */
+.hero-cinematic-content > .hero-cinematic-title { opacity: 1; animation: none; }
+.hero-cinematic-content.revealed > .hero-cinematic-sub { animation: hero-wipe 1.4s var(--ease-text) both; }
+.hero-cinematic-content.revealed > .pill-cta { animation: hero-rise 1.2s var(--ease-text) .4s both; }
 @keyframes hero-wipe {
   from { opacity: 0; clip-path: inset(0 100% 0 0); translate: -16px 0; }
   to { opacity: 1; clip-path: inset(0 0 0 0); translate: 0 0; }
@@ -1157,10 +1129,10 @@ html:lang(en) .partners-quote.split { --split-step: 55ms; }
 .faq-item.open .faq-a p { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .split .si, .hero-cinematic-title.split .si, .partners-quote.split .si { opacity: 1; transform: none; filter: none; transition: none; }
-  .reveal.text-lead > :not(.split), .showcase-info > *, .skills-points li, .partners-slide .partners-name,
+  .split .si, .partners-quote.split .si { opacity: 1; transform: none; filter: none; transition: none; }
+  .reveal.text-lead > :not(.still), .showcase-info > *, .skills-points li, .partners-slide .partners-name,
   .partners-slide .partners-role, .faq-a p, .faq-list.reveal .faq-item { transform: none; filter: none; transition: none; }
-  .reveal.text-lead > :not(.split), .faq-list.reveal .faq-item { opacity: 1; }
+  .reveal.text-lead > :not(.still), .faq-list.reveal .faq-item { opacity: 1; }
   .showcase-panel .showcase-panel-label { animation: none; }
   .hero-cinematic-content.revealed > .hero-cinematic-sub, .hero-cinematic-content.revealed > .pill-cta { animation: hero-reveal .01s both; }
 }

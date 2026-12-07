@@ -41,12 +41,21 @@ document.querySelectorAll('.skills-points').forEach(list => {
   [...list.children].forEach((li, i) => li.style.setProperty('--i', i));
 });
 
-// ---------- headings: words (Chinese: characters) rise in one after another ----------
-// Each unit becomes <span class="sw"><span class="si" style="--i:n">…</span></span>; the outer
-// span clips, the inner one moves. The original child nodes are kept and put back before a
-// language switch (i18n.js swaps those very text nodes), then the new copy is split again.
-// Screen readers get the plain heading text through aria-label.
-const SPLIT_SEL = '.hero-cinematic-title, .section-title, .cta-wall-content h2, .page-hero h1, .cta-banner h2, .partners-quote';
+// ---------- headings stay still ----------
+// The block around a heading keeps its entrance for the lines under it (text-lead), but the
+// heading itself is simply there.
+document.querySelectorAll('.section-title, .cta-wall-content h2, .page-hero h1, .cta-banner h2').forEach(h => {
+  h.classList.add('still');
+  const lead = h.closest('.reveal');
+  if (lead && lead !== h) lead.classList.add('text-lead');
+});
+
+// ---------- creator quotes: words (Chinese: characters) appear one after another ----------
+// Each unit becomes <span class="sw"><span class="si" style="--i:n">…</span></span>. The
+// original child nodes are kept and put back before a language switch (i18n.js swaps those
+// very text nodes), then the new copy is split again. Screen readers get the plain text
+// through aria-label.
+const SPLIT_SEL = '.partners-quote';
 const CJK = /[㐀-鿿]/;
 const CJK_CLOSE = /^[、。，：；！？》」』）”’]$/; // 、。，：；！？》」』）”’ stay on the previous character
 const CJK_OPEN = /^[《「『（“‘]$/; // 《「『（“‘ stay on the next one
@@ -80,8 +89,6 @@ function splitHeading(el) {
   el.replaceChildren(out);
   el.setAttribute('aria-label', label);
   el.classList.add('split');
-  const lead = el.closest('.reveal');
-  if (lead && lead !== el && !el.classList.contains('partners-quote')) lead.classList.add('text-lead');
 }
 function unsplitHeading(el) {
   if (!el.__orig) return;
