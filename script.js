@@ -176,10 +176,7 @@ if (heroBgVideos.length > 1) {
         if (!video.classList.contains('active')) { video.pause(); video.currentTime = 0; }
       }, 300);
     });
-    // in the same task as the cut: during the idle clip the hero text gives way to the two
-    // choices, and the beast cut-out layer is cleared
-    const header = next.closest('.hero-cinematic');
-    if (header) header.classList.toggle('hero-choice', next.classList.contains('hero-idle'));
+    // in the same task as the cut, so the beast cut-out layer switches with the picture
     document.dispatchEvent(new CustomEvent('hero:cut'));
   }
   heroBgVideos.forEach((video, i) => {

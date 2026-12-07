@@ -29,8 +29,6 @@ const EN = {
 
   // hero
   '线上影视工业化，从 LuxReal 开始': 'Studio-grade film production, fully online. It starts with LuxReal.',
-  '拔剑迎战': 'Draw Your Sword',
-  '驯服神兽': 'Tame the Beast',
   '暂停背景视频': 'Pause background video',
   '播放背景视频': 'Play background video',
 

@@ -932,28 +932,6 @@ button { font-family: inherit; }
 }
 @media (prefers-reduced-motion: reduce) { .faq-a, .faq-a p, .faq-icon::before, .faq-icon::after { transition: none; } }
 
-/* ---------- hero: the two choices shown over the idle beast clip ---------- */
-/* the pair sits close together near the bottom centre, as in the reference frame */
-.hero-choices {
-  position: absolute; z-index: 6; left: 0; right: 0; bottom: clamp(24px, 7vh, 72px);
-  display: flex; justify-content: center; gap: clamp(24px, 22vw, 420px); padding: 0 16px;
-  opacity: 0; transform: translateY(12px); pointer-events: none;
-  transition: opacity .6s var(--ease), transform .6s var(--ease);
-}
-.hero-cinematic.hero-choice .hero-choices { opacity: 1; transform: none; pointer-events: auto; transition-duration: .3s; }
-.hero-choice-btn {
-  padding: 0; border: none; background: none; cursor: pointer; width: clamp(160px, 24vw, 400px);
-  transition: transform .3s var(--ease), filter .3s var(--ease);
-  filter: drop-shadow(0 10px 24px rgba(0,0,0,.55));
-}
-.hero-choice-btn img { display: block; width: 100%; height: auto; }
-.hero-choice-btn:hover { transform: translateY(-2px) scale(1.03); filter: drop-shadow(0 0 18px rgba(120,170,255,.45)) drop-shadow(0 10px 24px rgba(0,0,0,.55)); }
-.hero-choice-btn:focus-visible { outline: 2px solid var(--blue-light); outline-offset: 4px; border-radius: 20px; }
-@media (max-width: 640px) {
-  .hero-choices { padding: 0 12px; gap: 10px; }
-  .hero-choice-btn { width: calc(50% - 5px); }
-}
-
 /* ---------- accessibility basics (both languages; invisible until used) ---------- */
 :focus-visible { outline: 2px solid var(--blue-light); outline-offset: 3px; }
 .skip-link {
@@ -962,12 +940,6 @@ button { font-family: inherit; }
   transform: translateY(-200%); transition: transform .2s var(--ease);
 }
 .skip-link:focus { transform: none; }
-/* the choice art carries its label as pixels; the text is there for screen readers (and is
-   shown on a blank plate in English) */
-.hero-choice-btn { position: relative; }
-.hero-choice-label {
-  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
-}
 /* phones: the language switch lives in the menu panel */
 .mobile-panel .lang-toggle { display: flex; margin-top: 20px; }
 .mobile-panel .lang-toggle button { padding: 10px 22px; font-size: 15px; }
@@ -1030,23 +1002,6 @@ html:lang(en) .skills-item-head, html:lang(en) .privacy-nav a { min-height: 44px
 html:lang(en) .privacy-nav a { display: flex; align-items: center; }
 html:lang(en) .nav-logo { min-height: 44px; }
 
-/* hero choices: blank plate + live label */
-html:lang(en) .hero-choice-btn {
-  aspect-ratio: 720 / 206; display: grid; place-items: center; container-type: inline-size;
-  background: url("assets/hero/choice-plate.webp") center / 100% 100% no-repeat;
-}
-html:lang(en) .hero-choice-btn img { display: none; }
-html:lang(en) .hero-choice-label {
-  position: static; width: auto; height: auto; overflow: visible; clip-path: none;
-  font-weight: 600; font-size: clamp(11px, 1.25vw, 20px); letter-spacing: .14em; text-transform: uppercase;
-  color: #eef1f6; text-shadow: 0 1px 0 rgba(0,0,0,.6), 0 0 14px rgba(150,190,255,.25);
-  line-height: 1; margin-right: -.14em; /* tracking leaves a gap after the last letter: cancel it */
-  /* centre the capitals themselves, not the line box (whose spare room depends on the font's
-     ascent/descent and differs between browsers) */
-  text-box: trim-both cap alphabetic;
-  transform: translateY(.8cqw); /* the plate's panel sits a touch below the image centre */
-}
-
 /* pause controls for moving content */
 html:lang(en) .hero-pause, html:lang(en) .partners-pause {
   display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
@@ -1070,7 +1025,6 @@ html:lang(en) .partners-pause:hover { color: var(--text); border-color: var(--bo
   html:lang(en) .hero-cinematic-title { white-space: normal; font-size: 40px; }
   html:lang(en) .hero-pause { right: 16px; bottom: 16px; }
   html:lang(en) .faq-a p { font-size: 15px; }
-  html:lang(en) .hero-choice-label { font-size: 10px; letter-spacing: .1em; }
 }
 @media (prefers-reduced-motion: reduce) {
   html:lang(en) .reveal { opacity: 1; transform: none; transition: none; }
