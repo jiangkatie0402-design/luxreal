@@ -53,7 +53,7 @@ const CJK_OPEN = /^[《「『（“‘]$/; // 《「『（“‘ stay on the nex
 function splitHeading(el) {
   if (el.__orig) return;
   el.__orig = [...el.childNodes];
-  const label = el.textContent.replace(/\s+/g, ' ').trim();
+  const label = el.__orig.map(n => n.nodeName === 'BR' ? ' ' : n.textContent).join('').replace(/\s+/g, ' ').trim();
   const out = document.createDocumentFragment();
   let index = 0, prev = null, pending = '';
   const unit = (text, parent) => {
