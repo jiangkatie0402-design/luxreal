@@ -205,6 +205,7 @@
 | 8 | 我的参赛 · 领取证书 | 只在 `index.html` 里有，详见前面「我的参赛 · 领取证书」一节。另提供独立预览页 `preview/certificate_claim.html`，打开即可直接看到并领取，不受比赛时间限制，只用于演示。 | `#myCertSec`、`renderCert()`、`certImage()` |
 | 9 | 首屏 | 删掉左侧的三个数字（奖项数 / 总奖金 / 单项奖数），以及右侧的「一等奖」作品预览小面板和「AWARDS」奖项清单面板。右侧的十字、小方块装饰保留。 | 已删除 `.wn-stats`、`.wn-panel` / `.wn-p1` / `.wn-p2` 的 HTML、CSS 和 `render()` 里给它们填充内容的脚本，以及英文文案 `wn.stAwards` / `wn.stPool` / `wn.stSingle` |
 | 10 | 首屏文字 | 「获奖作品」上方改为赛事名「Aholo 全球 3D AI 黑客松」，用标题字体、白色、20–26px。下方两行等宽小字为「WINNERS · 2026」「PLAY IN 3D, CREATE WITH AHOLO」，紫到白渐变；手机端字距收紧，保证每行不换行。 | `.wn-kicker`、`.wn-tag`（HTML 结构也改了：原 kicker 里的 `<span class="mono">` 移到了 `.wn-tag` 内） |
+| 11 | 首屏 | 删除「示例展示 · 正式获奖名单将于 12 月初公布」这一行。 | 已删除 `.wn-note` 的 HTML、CSS 和英文文案 `wn.demo` |
 
 **第 7 项文案（请运营确认后再上线）**
 
