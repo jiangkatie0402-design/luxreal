@@ -23,7 +23,6 @@ const EN = {
   '开始创作': 'Start Creating',
   '关于我们': 'About Us',
   '隐私政策': 'Privacy Policy',
-  '登录 / 注册': 'Log in / Sign up',
   '菜单': 'Menu',
   '切换语言': 'Language',
 

@@ -138,15 +138,14 @@ button { font-family: inherit; }
   transition: color .2s, background .2s; white-space: nowrap;
 }
 .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
-.nav-right { display: flex; align-items: center; gap: 14px; }
+.nav-right { display: flex; align-items: center; gap: 10px; }
 /* language: a globe that opens a short menu */
 .lang-menu { position: relative; }
 .lang-btn {
-  width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
-  border: 1px solid var(--border-2); background: transparent; color: var(--text-dim);
-  transition: color .2s, border-color .2s, background .2s;
+  width: 38px; height: 38px; display: grid; place-items: center; cursor: pointer;
+  border: none; background: none; color: var(--text-dim); transition: color .2s;
 }
-.lang-btn:hover, .lang-menu.open .lang-btn { color: var(--text); border-color: rgba(255,255,255,.3); background: rgba(255,255,255,.06); }
+.lang-btn:hover, .lang-menu.open .lang-btn { color: var(--text); }
 .lang-list {
   position: absolute; z-index: 10; top: calc(100% + 10px); right: 0; min-width: 168px; padding: 6px;
   border-radius: var(--radius-md); border: 1px solid var(--border-2);
@@ -164,12 +163,13 @@ button { font-family: inherit; }
 .lang-list button svg { opacity: 0; color: var(--blue-light); }
 .lang-list button.active { color: #fff; }
 .lang-list button.active svg { opacity: 1; }
-.avatar-btn {
-  width: 38px; height: 38px; border-radius: 50%; border: none; flex-shrink: 0;
-  background: var(--grad-btn); color: #fff; display: flex; align-items: center; justify-content: center;
-  cursor: pointer; transition: all .25s var(--ease);
+/* sign in: a small white pill beside the globe */
+.login-btn {
+  position: relative; flex-shrink: 0; height: 36px; padding: 0 18px; border: none; border-radius: 100px;
+  background: #fff; color: #0a0a0c; font-family: inherit; font-size: 14px; font-weight: 600; white-space: nowrap;
+  cursor: pointer; transition: background .2s, transform .25s var(--ease);
 }
-.avatar-btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.login-btn:hover { background: rgba(255,255,255,.86); transform: translateY(-1px); }
 .icon-btn {
   width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-2);
   background: transparent; color: var(--text-dim); display: flex; align-items: center; justify-content: center;
@@ -1006,10 +1006,9 @@ html:lang(en) .showcase-panel:not(.active) .showcase-panel-title { white-space: 
 /* touch targets: 44px or a hit area extended to 44px */
 html:lang(en) .nav-links a { padding: 11px 12px; }
 html:lang(en) .icon-btn, html:lang(en) .nav-burger, html:lang(en) .modal-close, html:lang(en) .showcase-next, html:lang(en) .partners-avatar { min-width: 44px; min-height: 44px; }
-html:lang(en) .avatar-btn { position: relative; }
 html:lang(en) .lang-btn { width: 44px; height: 44px; }
 html:lang(en) .lang-list button { min-height: 44px; }
-html:lang(en) .avatar-btn::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; }
+html:lang(en) .login-btn::after { content: ''; position: absolute; inset: -4px 0; } /* 44px hit area */
 html:lang(en) .modal-tab { padding: 12px 0; }
 html:lang(en) .skills-item-head, html:lang(en) .privacy-nav a { min-height: 44px; }
 html:lang(en) .privacy-nav a { display: flex; align-items: center; }
