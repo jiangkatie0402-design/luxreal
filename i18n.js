@@ -25,6 +25,8 @@ const EN = {
   '隐私政策': 'Privacy Policy',
   '菜单': 'Menu',
   '切换语言': 'Language',
+  '切换语言，当前': 'Language, current:',
+  '中文': 'English',
 
   // hero
   '线上影视工业化，从 LuxReal 开始': 'Studio-grade film production, fully online. It starts with LuxReal.',
