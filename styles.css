@@ -348,9 +348,13 @@ button { font-family: inherit; }
   display: flex; flex-direction: column; gap: 8px;
 }
 .showcase-panel.active .showcase-panel-label { top: 24px; bottom: auto; gap: 6px; }
-/* the two narrow panels: a little more room for the name, and the line under it wraps */
+/* the two narrow panels show just their name; the line under it appears once a panel opens
+   (phones stack the panels full width, so there it stays) */
 .showcase-panel:not(.active) .showcase-panel-label { left: 20px; right: 20px; }
-.showcase-panel:not(.active) .showcase-panel-sub { white-space: normal; overflow: visible; }
+@media (min-width: 641px) {
+  .showcase-panel:not(.active) .showcase-panel-sub { display: none; }
+  .showcase-panel:not(.active) .showcase-panel-title { font-size: 24px; }
+}
 .showcase-panel-title {
   font-family: var(--font-title); font-weight: 600; font-synthesis: none; letter-spacing: .03em;
   font-size: 30px; line-height: 1.2; color: #fff; white-space: nowrap;
