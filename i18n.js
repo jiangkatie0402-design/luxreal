@@ -285,10 +285,10 @@ function setLang(lang) {
     if (desc.__zh == null) desc.__zh = desc.content;
     desc.content = en ? (EN[norm(desc.__zh)] || desc.__zh) : desc.__zh;
   }
-  document.querySelectorAll('.lang-toggle button').forEach(b => {
+  document.querySelectorAll('.lang-list [data-lang]').forEach(b => {
     const on = b.dataset.lang === currentLang;
     b.classList.toggle('active', on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.setAttribute('aria-checked', on ? 'true' : 'false');
   });
   try { localStorage.setItem('luxreal-lang', currentLang); } catch (e) {}
   document.dispatchEvent(new CustomEvent('lang:change', { detail: currentLang }));
@@ -300,8 +300,31 @@ window.luxI18n = { apply: root => { if (currentLang === 'en') applyLang(root); }
   let lang = new URLSearchParams(location.search).get('lang');
   if (!lang) { try { lang = localStorage.getItem('luxreal-lang'); } catch (e) {} }
   if (lang === 'en') setLang('en');
-  else document.querySelectorAll('.lang-toggle button').forEach(b => b.setAttribute('aria-pressed', b.classList.contains('active') ? 'true' : 'false'));
-  document.querySelectorAll('.lang-toggle button').forEach(btn => {
-    btn.addEventListener('click', () => { if (btn.dataset.lang !== currentLang) setLang(btn.dataset.lang); });
+
+  // the globe in the nav opens a short menu of languages
+  document.querySelectorAll('.lang-menu').forEach(menu => {
+    const btn = menu.querySelector('.lang-btn');
+    const items = [...menu.querySelectorAll('.lang-list [data-lang]')];
+    const setOpen = (open, focusItem) => {
+      menu.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open && focusItem) (items.find(b => b.classList.contains('active')) || items[0]).focus();
+    };
+    btn.addEventListener('click', () => setOpen(!menu.classList.contains('open'), true));
+    items.forEach((item, k) => {
+      item.addEventListener('click', () => {
+        if (item.dataset.lang !== currentLang) setLang(item.dataset.lang);
+        setOpen(false); btn.focus();
+      });
+      item.addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          items[(k + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus();
+        }
+      });
+    });
+    menu.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { e.stopPropagation(); setOpen(false); btn.focus(); } });
+    document.addEventListener('click', e => { if (!menu.contains(e.target)) setOpen(false); });
+    menu.addEventListener('focusout', e => { if (e.relatedTarget && !menu.contains(e.relatedTarget)) setOpen(false); });
   });
 })();

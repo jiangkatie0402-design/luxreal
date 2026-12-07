@@ -139,15 +139,31 @@ button { font-family: inherit; }
 }
 .nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.05); }
 .nav-right { display: flex; align-items: center; gap: 14px; }
-.lang-toggle {
-  display: flex; align-items: center; gap: 2px; background: var(--surface);
-  border: 1px solid var(--border-2); border-radius: 100px; padding: 3px;
+/* language: a globe that opens a short menu */
+.lang-menu { position: relative; }
+.lang-btn {
+  width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid var(--border-2); background: transparent; color: var(--text-dim);
+  transition: color .2s, border-color .2s, background .2s;
 }
-.lang-toggle button {
-  border: none; background: transparent; color: var(--text-faint); font-size: 12.5px; font-weight: 600;
-  padding: 6px 14px; border-radius: 100px; cursor: pointer; font-family: inherit; transition: all .2s;
+.lang-btn:hover, .lang-menu.open .lang-btn { color: var(--text); border-color: rgba(255,255,255,.3); background: rgba(255,255,255,.06); }
+.lang-list {
+  position: absolute; z-index: 10; top: calc(100% + 10px); right: 0; min-width: 168px; padding: 6px;
+  border-radius: var(--radius-md); border: 1px solid var(--border-2);
+  background: rgba(18,20,25,.96); backdrop-filter: blur(18px); box-shadow: 0 18px 40px rgba(0,0,0,.45);
+  opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.98); transform-origin: top right;
+  transition: opacity .18s ease, transform .22s var(--ease), visibility 0s linear .22s;
 }
-.lang-toggle button.active { background: #fff; color: #0a0a0c; }
+.lang-menu.open .lang-list { opacity: 1; visibility: visible; transform: none; transition: opacity .2s ease, transform .28s var(--ease), visibility 0s; }
+.lang-list button {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 10px 12px; border: none; border-radius: var(--radius-sm); background: none; cursor: pointer;
+  font-family: inherit; font-size: 14px; color: var(--text-dim); text-align: left; transition: background .2s, color .2s;
+}
+.lang-list button:hover { background: rgba(255,255,255,.06); color: var(--text); }
+.lang-list button svg { opacity: 0; color: var(--blue-light); }
+.lang-list button.active { color: #fff; }
+.lang-list button.active svg { opacity: 1; }
 .avatar-btn {
   width: 38px; height: 38px; border-radius: 50%; border: none; flex-shrink: 0;
   background: var(--grad-btn); color: #fff; display: flex; align-items: center; justify-content: center;
@@ -834,7 +850,6 @@ button { font-family: inherit; }
   .privacy-nav { position: static; flex-direction: row; flex-wrap: wrap; margin-bottom: 20px; }
   .footer-top { flex-direction: column; }
   .footer-links { grid-template-columns: repeat(2, 1fr); }
-  .lang-toggle { display: none; }
 }
 @media (max-width: 640px) {
   .container { padding: 0 20px; }
@@ -940,9 +955,6 @@ button { font-family: inherit; }
   transform: translateY(-200%); transition: transform .2s var(--ease);
 }
 .skip-link:focus { transform: none; }
-/* phones: the language switch lives in the menu panel */
-.mobile-panel .lang-toggle { display: flex; margin-top: 20px; }
-.mobile-panel .lang-toggle button { padding: 10px 22px; font-size: 15px; }
 /* pause controls: part of the English layout only */
 .hero-pause, .partners-pause { display: none; }
 
@@ -976,7 +988,7 @@ html:lang(en) .skills-item-name { font-weight: 500; }
 html:lang(en) .partners-quote { font-weight: 500; letter-spacing: -0.01em; line-height: 1.5; }
 html:lang(en) .faq-q { letter-spacing: -0.005em; }
 html:lang(en) .modal-title { font-weight: 600; letter-spacing: -0.02em; }
-html:lang(en) .btn, html:lang(en) .pill-cta, html:lang(en) .lang-toggle button { letter-spacing: 0; }
+html:lang(en) .btn, html:lang(en) .pill-cta { letter-spacing: 0; }
 /* labels */
 html:lang(en) .showcase-info-tag, html:lang(en) .footer-col h4, html:lang(en) .eyebrow, html:lang(en) .privacy-updated {
   font-weight: 500; text-transform: uppercase; letter-spacing: .1em;
@@ -994,8 +1006,9 @@ html:lang(en) .showcase-panel:not(.active) .showcase-panel-title { white-space: 
 /* touch targets: 44px or a hit area extended to 44px */
 html:lang(en) .nav-links a { padding: 11px 12px; }
 html:lang(en) .icon-btn, html:lang(en) .nav-burger, html:lang(en) .modal-close, html:lang(en) .showcase-next, html:lang(en) .partners-avatar { min-width: 44px; min-height: 44px; }
-html:lang(en) .lang-toggle button, html:lang(en) .avatar-btn { position: relative; }
-html:lang(en) .lang-toggle button::after { content: ''; position: absolute; inset: -7px -1px; }
+html:lang(en) .avatar-btn { position: relative; }
+html:lang(en) .lang-btn { width: 44px; height: 44px; }
+html:lang(en) .lang-list button { min-height: 44px; }
 html:lang(en) .avatar-btn::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; }
 html:lang(en) .modal-tab { padding: 12px 0; }
 html:lang(en) .skills-item-head, html:lang(en) .privacy-nav a { min-height: 44px; }
