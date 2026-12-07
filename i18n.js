@@ -35,7 +35,9 @@ const EN = {
 
   // use cases
   'LuxReal，你的故事，由你导演': 'Your story. You direct it.',
-  '两种创作形态': 'Two ways to create',
+  '三种创作形态': 'Three ways to create',
+  '营销视频': 'Marketing Videos',
+  '品牌广告、产品种草，一键批量生成': 'Brand spots and product ads, made in batches',
   'AI 短剧': 'AI Short Dramas',
   '一键生成精品剧集': 'Premium series in one click',
   '奇幻冒险': 'Fantasy Adventure',
@@ -97,7 +99,7 @@ const EN = {
   // FAQ
   '关于 LuxReal，你可能想知道的。': 'What you might want to know about LuxReal.',
   'LuxReal 是什么？': 'What is LuxReal?',
-  'LuxReal 是一个 AI 影视创作平台。从剧本、角色、分镜到成片，你可以在一个地方完成 AI 短剧和互动影游的整个制作流程，不需要摄影棚和拍摄团队。': 'LuxReal is an AI filmmaking platform. From script, characters and storyboards to the final cut, you can produce AI short dramas and interactive films end to end in one place, with no studio or film crew.',
+  'LuxReal 是一个 AI 影视创作平台。从剧本、角色、分镜到成片，你可以在一个地方完成 AI 短剧、营销视频和互动影游的整个制作流程，不需要摄影棚和拍摄团队。': 'LuxReal is an AI filmmaking platform. From script, characters and storyboards to the final cut, you can produce AI short dramas, marketing videos and interactive films end to end in one place, with no studio or film crew.',
   '不会拍摄和剪辑，也能用吗？': 'Can I use it without filming or editing experience?',
   '可以。你只需要用文字描述故事，智能创作 Agent 会帮你拆解剧情、规划镜头并生成画面。每一步都可以手动调整，熟悉之后也能做更精细的控制。': 'Yes. Describe your story in words and the Creative Agent breaks down the plot, plans the shots and generates the visuals. You can adjust every step by hand and take finer control as you get comfortable.',
   'AI 短剧和互动影游有什么区别？': 'What’s the difference between AI short dramas and interactive films?',

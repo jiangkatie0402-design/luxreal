@@ -89,7 +89,7 @@
     <!-- two side-by-side panels, one per offering; the active one is wide and plays, the other
          is a narrow darkened still you can click to expand -->
     <div class="showcase-media-wrap reveal">
-      <div class="showcase-panels" role="tablist" aria-label="两种创作形态">
+      <div class="showcase-panels" role="tablist" aria-label="三种创作形态">
       <div class="showcase-panel active" data-tab="0" role="tab" aria-selected="true" tabindex="0">
         <video class="showcase-video" data-clip="drama-1" data-still="3" muted playsinline preload="metadata">
           <source src="assets/showcase-video.mp4" type="video/mp4">
@@ -115,6 +115,16 @@
         <div class="showcase-controls"><button class="showcase-next" type="button" aria-label="下一个视频"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
       </div>
       <div class="showcase-panel" data-tab="1" role="tab" aria-selected="false" tabindex="0">
+        <!-- stand-in clip until the marketing video arrives -->
+        <video class="showcase-video" data-clip="ad-1" data-still="1" muted playsinline preload="metadata">
+          <source src="assets/hero-bg-3.mp4" type="video/mp4">
+          <source src="assets/hero-bg-3.webm" type="video/webm">
+        </video>
+        <div class="showcase-panel-label"><span class="showcase-panel-title">营销视频</span><span class="showcase-panel-sub">品牌广告、产品种草，一键批量生成</span></div>
+        <div class="showcase-infos"></div>
+        <div class="showcase-controls"><button class="showcase-next" type="button" aria-label="下一个视频"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
+      </div>
+      <div class="showcase-panel" data-tab="2" role="tab" aria-selected="false" tabindex="0">
         <video class="showcase-video" data-clip="game-1" data-still="6" muted playsinline preload="metadata">
           <source src="assets/showcase-video-2.mp4" type="video/mp4">
           <source src="assets/showcase-video-2.webm" type="video/webm">
@@ -287,7 +297,7 @@
     <div class="faq-list reveal">
       <div class="faq-item open">
         <button class="faq-q" type="button" aria-expanded="true"><span>LuxReal 是什么？</span><i class="faq-icon" aria-hidden="true"></i></button>
-        <div class="faq-a"><div><p>LuxReal 是一个 AI 影视创作平台。从剧本、角色、分镜到成片，你可以在一个地方完成 AI 短剧和互动影游的整个制作流程，不需要摄影棚和拍摄团队。</p></div></div>
+        <div class="faq-a"><div><p>LuxReal 是一个 AI 影视创作平台。从剧本、角色、分镜到成片，你可以在一个地方完成 AI 短剧、营销视频和互动影游的整个制作流程，不需要摄影棚和拍摄团队。</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false"><span>不会拍摄和剪辑，也能用吗？</span><i class="faq-icon" aria-hidden="true"></i></button>

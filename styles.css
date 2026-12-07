@@ -322,7 +322,7 @@ button { font-family: inherit; }
   border-radius: var(--radius-lg); border: 1px solid var(--border-2); background: var(--surface);
   transition: flex-grow .8s cubic-bezier(.65,0,.35,1), border-color .4s var(--ease);
 }
-.showcase-panel.active { flex-grow: 3.4; cursor: default; }
+.showcase-panel.active { flex-grow: 4.6; cursor: default; } /* about 70% with three panels */
 .showcase-panel:not(.active):hover { border-color: rgba(255,255,255,.28); }
 .showcase-panel:focus-visible { outline: 2px solid var(--blue-light); outline-offset: 3px; }
 .showcase-video {
@@ -349,6 +349,9 @@ button { font-family: inherit; }
   display: flex; flex-direction: column; gap: 8px;
 }
 .showcase-panel.active .showcase-panel-label { top: 24px; bottom: auto; gap: 6px; }
+/* the two narrow panels: a little more room for the name, and the line under it wraps */
+.showcase-panel:not(.active) .showcase-panel-label { left: 20px; right: 20px; }
+.showcase-panel:not(.active) .showcase-panel-sub { white-space: normal; overflow: visible; }
 .showcase-panel-title {
   font-family: var(--font-title); font-weight: 700; font-synthesis: none; letter-spacing: .03em;
   font-size: 30px; line-height: 1.2; color: #fff; white-space: nowrap;
@@ -1010,7 +1013,7 @@ html:lang(en) .showcase-info-desc { font-size: 13px; }
 html:lang(en) .field input { font-size: 16px; } /* no iOS zoom on focus */
 /* wrap instead of truncating: English labels run longer than the Chinese ones */
 html:lang(en) .showcase-panel-sub { white-space: normal; overflow: visible; }
-html:lang(en) .showcase-panel:not(.active) .showcase-panel-title { white-space: normal; font-size: 26px; }
+html:lang(en) .showcase-panel:not(.active) .showcase-panel-title { white-space: normal; overflow-wrap: normal; font-size: 21px; }
 
 /* touch targets: 44px or a hit area extended to 44px */
 html:lang(en) .nav-links a { padding: 11px 12px; }
