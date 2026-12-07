@@ -862,7 +862,7 @@ footer { padding: 72px 0 40px; margin-top: clamp(48px, 6vw, 96px); border-top: 1
 .wn-hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg) 0%, rgba(5,5,6,.82) 30%, rgba(5,5,6,0) 62%), linear-gradient(0deg, var(--bg) 0%, rgba(5,5,6,0) 22%); }
 @keyframes wnBreath { 0%, 100% { opacity: .75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
 .wn-hero-in { position: relative; z-index: 2; width: 100%; }
-.wn-hero-in.container { max-width: none; padding: 0 var(--nav-gutter); }   /* the copy lines up with the logo in the top bar, like the home KV */
+.wn-hero-in.container { max-width: none; padding: 0 max(var(--nav-gutter), 5vw); }   /* a margin that grows with the screen keeps the copy close to the lotus on wide displays */
 /* one size drives the block: kicker, tagline and spacing scale with the title so the lines keep the same width */
 .wn-hero-copy { --t: clamp(64px, 10vw, 196px); width: fit-content; }
 html:not([lang="zh-CN"]) .wn-hero-copy { max-width: min(46vw, 760px); }   /* the English title wraps to two lines, clear of the lotus */
