@@ -868,28 +868,12 @@ footer { padding: 72px 0 40px; margin-top: clamp(48px, 6vw, 96px); border-top: 1
 .wn-kicker .mono { font-size: 12px; font-weight: 600; letter-spacing: .16em; color: var(--ice); }
 .wn-title { font-size: clamp(64px, 9.4vw, 156px); font-weight: 700; letter-spacing: -.02em; line-height: .98; background: linear-gradient(180deg, #fff 30%, #CFC6FF 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .wn-tag { margin-top: 18px; font-size: 13px; letter-spacing: .3em; color: var(--text-muted); }
-.wn-stats { display: flex; gap: clamp(24px, 4vw, 56px); margin-top: 40px; flex-wrap: wrap; }
-.wn-stats div { display: grid; gap: 4px; }
-.wn-stats b { font-family: var(--font-mono); font-size: clamp(28px, 2.6vw, 40px); font-weight: 600; letter-spacing: -.02em; color: #fff; }
-.wn-stats span { font-size: 13px; color: var(--text-muted); }
 .wn-note { margin-top: 26px; font-size: 13px; color: var(--text-muted); }
 /* HUD panels, as on the KV */
 .wn-hud { position: absolute; inset: -40px 0 -40px 50%; pointer-events: none; transform: translate3d(calc(var(--px) * 30px), calc(var(--py) * 22px), 0); transition: transform .6s var(--ease); }
 .wn-hud-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .wn-hud-lines polyline { fill: none; stroke: #8B78FF; stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-dasharray: 400; stroke-dashoffset: 400; animation: wnDraw 1.6s .5s var(--ease) forwards; }
 @keyframes wnDraw { to { stroke-dashoffset: 0; } }
-.wn-panel { position: absolute; pointer-events: auto; display: block; padding: 8px; border: 1.5px dashed rgba(150,130,255,.85); background: rgba(5,4,12,.72); backdrop-filter: blur(4px); transition: border-color .25s, transform .25s var(--ease), box-shadow .25s; }
-.wn-panel:hover { border-style: solid; border-color: #B5ACFF; transform: translateY(-3px); box-shadow: 0 0 32px rgba(106,72,255,.35); }
-.wn-panel .lab { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; color: #fff; margin: 0 0 7px 2px; }
-.wn-p1 { right: calc(-2% + clamp(0px, (1920px - 100vw) * .06, 28px)); top: 27%; width: clamp(170px, 12.5vw, 205px); z-index: 1; }
-.wn-p1-media { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #000; }
-.wn-p1-media img, .wn-p1-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.wn-p1-cap { display: block; margin: 7px 2px 1px; font-size: 12.5px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wn-p2 { right: calc(calc(-2% + clamp(0px, (1920px - 100vw) * .06, 28px)) + clamp(170px, 12.5vw, 205px) * .55); bottom: -13%; width: clamp(170px, 12.5vw, 205px); z-index: 2; }
-.wn-p2-list { display: grid; gap: 2px; }
-.wn-p2-list span { display: flex; justify-content: space-between; gap: 12px; padding: 5px 4px; font-size: 12px; color: var(--text-soft); border-top: 1px solid rgba(150,130,255,.18); }
-.wn-p2-list span:first-child { border-top: 0; }
-.wn-p2-list em { font-style: normal; font-family: var(--font-mono); color: var(--ice); }
 .wn-hud-words { position: absolute; right: calc(4% + clamp(200px, 15vw, 240px)); bottom: 4%; font-size: 10.5px; line-height: 1.55; letter-spacing: .14em; color: rgba(212,212,216,.55); }
 .wn-hud-words b { display: block; color: #9C8CFF; font-weight: 600; }
 .wn-cross { position: absolute; width: 14px; height: 14px; }
@@ -1687,16 +1671,9 @@ body.modal-open { overflow: hidden; }
         <p class="wn-kicker"><span class="mono">WINNERS · 2026</span><span data-i18n="wn.kicker">Aholo 全球 3D AI 黑客松</span></p>
         <h1 class="wn-title" data-i18n="wn.title">获奖作品</h1>
         <p class="wn-tag mono">PLAY IN 3D, CREATE WITH AHOLO</p>
-        <div class="wn-stats">
-          <div><b>22</b><span data-i18n="wn.stAwards">奖项</span></div>
-          <div><b>¥220,000</b><span data-i18n="wn.stPool">总奖金</span></div>
-          <div><b>16</b><span data-i18n="wn.stSingle">单项奖</span></div>
-        </div>
         <p class="wn-note" data-i18n="wn.demo">示例展示 · 正式获奖名单将于 12 月初公布</p>
       </div>
       <div class="wn-hud" aria-hidden="true">
-        <a class="wn-panel wn-p1" href="#wn-grand" data-wn-jump tabindex="-1"><span class="lab" data-i18n="wn.first">一等奖</span><span class="wn-p1-media"><img alt=""><video muted loop playsinline preload="none"></video></span><span class="wn-p1-cap"></span></a>
-        <a class="wn-panel wn-p2" href="#wn-ranks" data-wn-jump tabindex="-1"><span class="lab">AWARDS</span><span class="wn-p2-list"></span></a>
         <i class="wn-cross c2"></i><i class="wn-cross c3"></i><i class="wn-sq"></i>
       </div>
     </div>
@@ -1747,7 +1724,7 @@ body.modal-open { overflow: hidden; }
 <script>
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 (function () {
-  const EN = {"wn.voidT": "About the 3D AI New Species Award", "wn.voidD": "No project this year fully met the award’s bar for a genuinely new form of 3D AI. After deliberation, the judging committee has left it unawarded — we look forward to meeting it next time.", "wn.top50": "Global Top 50", "wn.t50hint": "Unranked, listed by first submission time · award winners not included", "wn.kicker": "Aholo Global 3D AI Hackathon", "wn.title": "Winning projects", "wn.demo": "Sample showcase · the official winners will be announced in early December", "wn.first": "First Prize", "wn.ranks": "Second · Third Prize", "wn.single": "Single awards", "wn.thanks": "Thank you to every participant — every project deserves to be seen.", "p0.n": "3D AI New Species Award", "wn.stAwards": "awards", "wn.stPool": "in prizes", "wn.stSingle": "single awards", "wn.hint": "Hover a project to preview it, click to watch the full demo", "home": "Hackathon home"}, ZH = new Map();
+  const EN = {"wn.voidT": "About the 3D AI New Species Award", "wn.voidD": "No project this year fully met the award’s bar for a genuinely new form of 3D AI. After deliberation, the judging committee has left it unawarded — we look forward to meeting it next time.", "wn.top50": "Global Top 50", "wn.t50hint": "Unranked, listed by first submission time · award winners not included", "wn.kicker": "Aholo Global 3D AI Hackathon", "wn.title": "Winning projects", "wn.demo": "Sample showcase · the official winners will be announced in early December", "wn.first": "First Prize", "wn.ranks": "Second · Third Prize", "wn.single": "Single awards", "wn.thanks": "Thank you to every participant — every project deserves to be seen.", "p0.n": "3D AI New Species Award", "wn.hint": "Hover a project to preview it, click to watch the full demo", "home": "Hackathon home"}, ZH = new Map();
   document.querySelectorAll('[data-i18n]').forEach(el => ZH.set(el, el.innerHTML));
   function setLang(lang) {
     document.documentElement.lang = lang;
@@ -1855,11 +1832,6 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
       return `<li class="wn-t50-card" data-i="${i}" data-clip="${W[it.w].v}" tabindex="0"><span class="wn-t50-no">${String(k + 1).padStart(2, '0')}</span>
         <div><p class="wn-t50-t">${esc(L(it.t))}</p><p class="wn-t50-team">${esc(L(it.team))}</p>
         <p class="wn-t50-m"><span>${en() ? 'Members' : '成员'}</span>${it.m.map(([nm, cap]) => `<span>${esc(L(nm))}${cap ? `<i>${en() ? 'Captain' : '队长'}</i>` : ''}</span>`).join('')}</p></div></li>`; }).join('');
-    // hero HUD
-    const p1 = root.querySelector('.wn-p1');
-    p1.querySelector('img').src = SRC.poster(gw.v); p1.querySelector('.wn-p1-cap').textContent = L(gw.t);
-    root.querySelector('.wn-p2-list').innerHTML = [[['一等奖', 'First'], 1], [['二等奖', 'Second'], 2], [['三等奖', 'Third'], 3], [['单项奖', 'Single awards'], 16]]
-      .map(([t, c]) => `<span>${esc(L(t))}<em>×${c}</em></span>`).join('');
     wire(); armPetals();
   }
   /* 特等奖: the card turns in on its vertical axis and settles, then a light sweeps across it */
@@ -1890,7 +1862,6 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     // the grand prize (and the HUD panel) play while on screen; cards play on hover
     io = new IntersectionObserver(es => es.forEach(({ target: m, isIntersecting: on }) => on ? playIn(m, SRC.clip(m.dataset.clip || WINNERS_GRAND_CLIP())) : stopIn(m)), { threshold: .35 });
     root.querySelectorAll('.wn-grand .wn-media').forEach(m => io.observe(m));
-    const p1m = root.querySelector('.wn-p1-media'); p1m.dataset.clip = W[WINNERS.grand.w].v; io.observe(p1m);
     root.querySelectorAll('.wn-row').forEach(r => { const m = r.querySelector('.wn-media');
       r.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') playIn(m, SRC.clip(r.dataset.clip)); }); r.addEventListener('pointerleave', () => stopIn(m)); });
     root.querySelectorAll('.wn-card .wn-media').forEach(m => {
@@ -1937,7 +1908,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   hero.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || reduceMotion) return; const r = hero.getBoundingClientRect();
     glowEl.style.setProperty('--lx', (e.clientX - r.left) + 'px'); glowEl.style.setProperty('--ly', (e.clientY - r.top) + 'px'); glowEl.classList.add('on'); });
   hero.addEventListener('pointerleave', () => glowEl.classList.remove('on'));
-  hero.addEventListener('click', e => { if (e.target.closest('a, button, .wn-panel') || e.clientX < innerWidth * .45) return; hero.classList.remove('pulse'); void hero.offsetWidth; hero.classList.add('pulse'); });
+  hero.addEventListener('click', e => { if (e.target.closest('a, button') || e.clientX < innerWidth * .45) return; hero.classList.remove('pulse'); void hero.offsetWidth; hero.classList.add('pulse'); });
   // Top 50: a HUD preview window follows the pointer
   const peek = root.querySelector('.wn-peek'), pv = peek.querySelector('video');
   root.addEventListener('pointerover', e => { const r = e.target.closest('.wn-t50-card'); if (!r || e.pointerType !== 'mouse' || reduceMotion) return;
