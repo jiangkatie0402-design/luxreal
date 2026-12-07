@@ -37,7 +37,7 @@ document.querySelectorAll('.stagger').forEach(group => {
 });
 // FAQ questions and the bullet points under each skill come in one after another
 document.querySelectorAll('.faq-item').forEach((item, i) => item.style.setProperty('--i', i));
-document.querySelectorAll('.skills-points').forEach(list => {
+document.querySelectorAll('.skill-points').forEach(list => {
   [...list.children].forEach((li, i) => li.style.setProperty('--i', i));
 });
 
@@ -473,37 +473,6 @@ if (adv3Steps.length && adv3Slides.length) {
   });
 }
 
-// ---------- skills (core skill points) ----------
-const skillsItems = document.querySelectorAll('.skills-item');
-const skillsSlides = document.querySelectorAll('.skills-slide');
-const skillsCaptions = document.querySelectorAll('.skills-caption');
-if (skillsItems.length && skillsSlides.length) {
-  const skillCount = skillsItems.length;
-  let activeSkill = 0;
-  function setActiveSkill(index) {
-    activeSkill = (index + skillCount) % skillCount;
-    const key = String(activeSkill);
-    skillsItems.forEach(item => item.classList.toggle('active', item.dataset.skillItem === key));
-    skillsCaptions.forEach(c => c.classList.toggle('active', c.dataset.skillCaption === key));
-    skillsSlides.forEach(slide => {
-      const active = slide.dataset.skillSlide === key;
-      const wasActive = slide.classList.contains('active');
-      slide.classList.toggle('active', active);
-      const video = slide.querySelector('video');
-      if (!video) return;
-      if (!active) { video.pause(); return; }
-      if (!wasActive) video.currentTime = 0; // each demo starts from the top when its skill is picked
-      video.play().catch(() => {});
-    });
-  }
-  document.querySelectorAll('.skills-item-head').forEach(head => {
-    head.addEventListener('click', () => setActiveSkill(parseInt(head.dataset.skill, 10)));
-  });
-  document.querySelectorAll('.skills-nav-btn').forEach(btn => {
-    btn.addEventListener('click', () => setActiveSkill(activeSkill + parseInt(btn.dataset.skillStep, 10)));
-  });
-}
-
 // ---------- partners (creator feedback): featured quote that rotates ----------
 const partnersFeature = document.querySelector('.partners-feature');
 if (partnersFeature) {
@@ -538,7 +507,7 @@ if (partnersFeature) {
 // ---------- only decode the videos that are on screen ----------
 // looping clips otherwise keep playing after they scroll away, so several videos decode at once
 function videoShouldPlay(video) {
-  const slide = video.closest('.adv3-slide, .skills-slide');
+  const slide = video.closest('.adv3-slide');
   if (slide) return slide.classList.contains('active');
   if (video.classList.contains('showcase-video')) return video.classList.contains('active') && video.closest('.showcase-panel').classList.contains('active');
   if (video.classList.contains('hero-bg-video')) return video.classList.contains('active') && !document.documentElement.classList.contains('hero-paused');

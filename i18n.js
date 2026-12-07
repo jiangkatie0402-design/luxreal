@@ -57,7 +57,9 @@ const EN = {
   '留在寻常清晨，还是踏入时间裂缝？每个选择都通向不同的结局。': 'Stay in an ordinary morning, or step into the rift in time? Every choice leads to a different ending.',
 
   // capabilities
-  '核心技能点': 'Core Capabilities',
+  '核心技能 · 01': 'Core capability · 01',
+  '核心技能 · 02': 'Core capability · 02',
+  '核心技能 · 03': 'Core capability · 03',
   '智能创作 Agent': 'Creative Agent',
   '放大创意的专业创作引擎': 'A professional engine that amplifies your ideas',
   '输入创意灵感，快速完成影视级剧本框架设定': 'Turn a spark of an idea into a film-grade script outline, fast',
@@ -76,8 +78,6 @@ const EN = {
   '场景与动作素材库自由组合，支持 AI 复刻创意参考': 'Mix scene and motion libraries freely, or recreate a reference with AI',
   '自定义相机与关键帧，复杂运镜可反复调整、精准复现': 'Custom cameras and keyframes: refine complex moves and repeat them exactly',
   '一键输出预演视频，为 AI 视频生成提供清晰参考': 'Export a previs video in one click as a clear guide for AI generation',
-  '上一个': 'Previous',
-  '下一个': 'Next',
 
   // creators
   '创作者说': 'From Our Creators',

@@ -284,24 +284,15 @@ button { font-family: inherit; }
    title gap and ~24px breathing room above and below leave --fit-h for the section's content */
 @media (min-width: 1025px) {
   :root { --fit-h: calc(100svh - 68px - 59px - var(--head-gap) - 48px); }
-  /* tabs (~62px) + 32px gap above the 16:9 video */
-  /* the 16:9 panel is width-bound; cap it so it never outgrows the screen */
-  #feedback .skills-panel { max-height: var(--fit-h); }
-}
-/* short desktop screens: tighten the skills list so it stays within the shortened panel */
-@media (min-width: 1025px) and (max-height: 820px) {
-  #feedback .skills-side { gap: 20px; padding: 0; }
-  #feedback .skills-list { gap: 26px; }
-  #feedback .skills-points { gap: 4px; }
-  #feedback .skills-item.active .skills-points { padding-top: 14px; }
-  #feedback .skills-points li { line-height: 1.5; }
+  /* the 16:9 demo video in each skill section never outgrows the screen */
+  .skill-media { max-height: calc(100svh - 68px - 48px); }
 }
 /* homepage rhythm: one gap between sections, one gap from each title to its content */
 :root { --section-gap: 180px; --head-gap: 64px; }
 @media (max-width: 640px) { :root { --section-gap: 112px; --head-gap: 40px; } }
 #scenarios { padding-top: var(--section-gap); }
-#scenarios, #advantages, #feedback, #partners, #faq { padding-bottom: var(--section-gap); }
-#advantages, #feedback, #partners, #faq { padding-top: 0; }
+#scenarios, #advantages, .skill-section, #partners, #faq { padding-bottom: var(--section-gap); }
+#advantages, .skill-section, #partners, #faq { padding-top: 0; }
 .section-head { max-width: 640px; margin-bottom: 64px; }
 .section-title { font-family: var(--font-sans); font-weight: 400; font-size: clamp(30px, 4vw, 46px); line-height: 1.28; letter-spacing: 0; }
 .section-desc { color: var(--text-dim); font-size: 16px; margin-top: 16px; line-height: 1.8; max-width: 560px; }
@@ -518,71 +509,34 @@ button { font-family: inherit; }
   .adv3-step-line { flex-basis: 16px; margin: 0 10px; }
 }
 
-/* ---------- skills (core skill points) ---------- */
-/* this section runs wider than the site's 1200px content column */
-#scenarios .container, #feedback .container { max-width: 1560px; padding: 0 56px; }
-.skills-head { text-align: center; margin-bottom: var(--head-gap); }
-.skills-layout { display: grid; grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr); gap: 72px; align-items: stretch; }
-.skills-side { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 8px 0; }
-.skills-list { display: flex; flex-direction: column; gap: 48px; }
-.skills-item-head {
-  display: flex; align-items: center; width: 100%; min-height: 40px; padding: 0; border: none; background: none;
-  font-family: inherit; text-align: left; cursor: pointer;
-}
-/* same face as the section titles */
-.skills-item-name {
-  font-family: var(--font-title); font-synthesis: none; letter-spacing: .02em;
-  font-size: 19px; font-weight: 600; color: var(--text-faint); white-space: nowrap;
-  transition: font-size .4s var(--ease), color .4s var(--ease);
-}
-.skills-item-head:hover .skills-item-name { color: var(--text-dim); }
-.skills-item.active .skills-item-name { font-size: 27px; font-weight: 600; color: var(--text); }
-/* points expand under the active item */
-.skills-points-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
-.skills-item.active .skills-points-wrap { grid-template-rows: 1fr; }
-.skills-points {
-  overflow: hidden; min-height: 0; display: flex; flex-direction: column; gap: 8px;
-  padding-left: 0; opacity: 0; transition: opacity .35s var(--ease);
-}
-.skills-item.active .skills-points { padding-top: 20px; opacity: 1; transition-delay: .1s; }
-/* one-line tagline above the points, in place of the old caption over the video */
-.skills-points li.skills-tagline { display: block; margin-bottom: 4px; font-size: 15px; color: var(--blue-pale); }
-.skills-points li { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; color: var(--text-dim); line-height: 1.6; }
-.skills-points li svg { color: var(--blue-light); flex-shrink: 0; margin-top: 4px; }
-.skills-nav { display: flex; align-items: center; gap: 10px; }
-.skills-nav-btn {
-  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
-  border: 1px solid var(--border); background: var(--surface-2); color: var(--text-dim);
-  transition: color .25s var(--ease), border-color .25s var(--ease), background .25s var(--ease);
-}
-.skills-nav-btn:hover { color: var(--text); border-color: var(--border-2); background: rgba(255,255,255,.06); }
-/* right panel: dotted backdrop, framed media in the middle, caption + CTA along the bottom */
-/* right panel: the demo video fills the whole 16:9 panel; caption + CTA sit over a soft
-   bottom gradient instead of in a separate band */
-.skills-panel {
-  position: relative; align-self: center; aspect-ratio: 16 / 9; overflow: hidden;
+/* ---------- core capabilities: one section per skill ---------- */
+/* these sections run wider than the site's 1200px content column, like the use cases */
+#scenarios .container, .skill-section .container { max-width: 1560px; padding: 0 56px; }
+.skill-row { display: grid; grid-template-columns: minmax(0, .48fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+.skill-row.flip { grid-template-columns: minmax(0, 1fr) minmax(0, .48fr); }
+.skill-row.flip .skill-text { order: 2; }
+.skill-text .eyebrow { color: var(--text-faint); margin-bottom: 18px; }
+.skill-text .eyebrow::before { background: var(--border-2); }
+.skill-name { text-align: left; }
+.skill-tagline { margin-top: 14px; font-size: 18px; color: var(--text-dim); }
+.skill-points { margin-top: 32px; display: flex; flex-direction: column; gap: 14px; }
+.skill-points li { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; line-height: 1.6; color: var(--text-dim); }
+.skill-points li svg { color: var(--blue-light); flex-shrink: 0; margin-top: 5px; }
+.skill-media {
+  position: relative; aspect-ratio: 16 / 9; overflow: hidden;
   border-radius: var(--radius-lg); border: 1px solid var(--border-2); background: var(--surface);
 }
-.skills-stage, .skills-frame { position: absolute; inset: 0; }
-.skills-slide {
-  position: absolute; inset: 0; opacity: 0; pointer-events: none; background: var(--surface-2);
-  transition: opacity .5s var(--ease);
-}
-.skills-slide.active { opacity: 1; pointer-events: auto; z-index: 1; }
-.skills-slide video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.skill-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 1024px) {
-  #scenarios .container, #feedback .container { padding: 0 32px; }
-  .skills-layout { grid-template-columns: 1fr; gap: 32px; }
+  #scenarios .container, .skill-section .container { padding: 0 32px; }
+  .skill-row, .skill-row.flip { grid-template-columns: 1fr; gap: 36px; }
+  .skill-row.flip .skill-text { order: 0; }
 }
 @media (max-width: 640px) {
-  #scenarios .container, #feedback .container { padding: 0 20px; }
-  .skills-list { gap: 28px; }
-  .skills-item-name { font-size: 16px; }
-  .skills-item.active .skills-item-name { font-size: 19px; }
-  .skills-points li { font-size: 13px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .skills-item-name, .skills-points-wrap, .skills-points, .skills-slide { transition: none; }
+  #scenarios .container, .skill-section .container { padding: 0 20px; }
+  .skill-tagline { font-size: 16px; }
+  .skill-points { margin-top: 24px; gap: 10px; }
+  .skill-points li { font-size: 14px; }
 }
 
 /* ---------- partners (creator feedback) ---------- */
@@ -997,9 +951,7 @@ html:lang(en) .section-title, html:lang(en) .cta-wall-content h2, html:lang(en) 
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
 }
 html:lang(en) .page-hero h1 .grad-text { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; }
-html:lang(en) .showcase-panel-title, html:lang(en) .skills-item-name { font-weight: 600; letter-spacing: -0.01em; }
-html:lang(en) .skills-item.active .skills-item-name { font-weight: 700; letter-spacing: -0.01em; }
-html:lang(en) .skills-item-name { font-weight: 500; }
+html:lang(en) .showcase-panel-title { font-weight: 600; letter-spacing: -0.01em; }
 html:lang(en) .partners-quote { font-weight: 500; letter-spacing: -0.01em; line-height: 1.5; }
 html:lang(en) .faq-q { letter-spacing: -0.005em; }
 html:lang(en) .modal-title { font-weight: 600; letter-spacing: -0.02em; }
@@ -1025,7 +977,7 @@ html:lang(en) .lang-btn { height: 44px; }
 html:lang(en) .lang-list button { min-height: 44px; }
 html:lang(en) .login-btn::after { content: ''; position: absolute; inset: -6px 0; } /* 44px hit area */
 html:lang(en) .modal-tab { padding: 12px 0; }
-html:lang(en) .skills-item-head, html:lang(en) .privacy-nav a { min-height: 44px; }
+html:lang(en) .privacy-nav a { min-height: 44px; }
 html:lang(en) .privacy-nav a { display: flex; align-items: center; }
 html:lang(en) .nav-logo { min-height: 44px; }
 
@@ -1106,12 +1058,9 @@ html:lang(en) .partners-pause:hover { color: var(--text); border-color: var(--bo
 .showcase-panel.active .showcase-info.active > :nth-child(2) { transition-delay: .58s; }
 .showcase-panel.active .showcase-info.active > :nth-child(3) { transition-delay: .71s; }
 
-/* capabilities: the points of the opened skill slide in one after another */
-.skills-points li { opacity: 0; transform: translateX(-24px); transition: opacity .25s ease, transform .35s var(--ease-text); }
-.skills-item.active .skills-points li {
-  opacity: 1; transform: none;
-  transition: opacity .7s ease, transform 1s var(--ease-text); transition-delay: calc(.2s + var(--i) * 110ms);
-}
+/* capabilities: each skill's points slide in one after another once the section comes into view */
+.skill-points li { opacity: 0; transform: translateX(-24px); transition: opacity .7s ease, transform 1s var(--ease-text); transition-delay: calc(.35s + var(--i) * 110ms); }
+.in .skill-points li { opacity: 1; transform: none; }
 
 /* creators: the quote appears word by word (Chinese: character by character), then who said it */
 .partners-quote.split { --split-step: 28ms; }
@@ -1136,9 +1085,9 @@ html:lang(en) .partners-quote.split { --split-step: 55ms; }
 
 @media (prefers-reduced-motion: reduce) {
   .split .si, .partners-quote.split .si { opacity: 1; transform: none; filter: none; transition: none; }
-  .reveal.text-lead > :not(.still), .showcase-info > *, .skills-points li, .partners-slide .partners-name,
+  .reveal.text-lead > :not(.still), .showcase-info > *, .skill-points li, .partners-slide .partners-name,
   .partners-slide .partners-role, .faq-a p, .faq-list.reveal .faq-item { transform: none; filter: none; transition: none; }
-  .reveal.text-lead > :not(.still), .faq-list.reveal .faq-item { opacity: 1; }
+  .reveal.text-lead > :not(.still), .faq-list.reveal .faq-item, .skill-points li { opacity: 1; }
   .showcase-panel .showcase-panel-label { animation: none; }
   .hero-cinematic-content.revealed > .hero-cinematic-sub, .hero-cinematic-content.revealed > .pill-cta { animation: hero-reveal .01s both; }
 }
