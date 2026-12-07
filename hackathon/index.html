@@ -865,10 +865,11 @@ footer { padding: 72px 0 40px; margin-top: clamp(48px, 6vw, 96px); border-top: 1
 .wn-hero-in { position: relative; z-index: 2; width: 100%; }
 .wn-hero-copy { max-width: 640px; margin-left: max(-4vw, -90px, calc(40px - var(--gutter))); }   /* sits a little left of the content edge to balance the lotus */
 @media (max-width: 960px) { .wn-hero-copy { margin-left: 0; } }
-.wn-kicker { display: flex; align-items: center; gap: 14px; font-size: 14px; color: var(--text-muted); margin-bottom: 18px; }
-.wn-kicker .mono { font-size: 12px; font-weight: 600; letter-spacing: .16em; color: var(--ice); }
+.wn-kicker { margin-bottom: 20px; font-family: var(--font-title); font-size: clamp(20px, 1.7vw, 26px); letter-spacing: .04em; color: #fff; }
 .wn-title { font-size: clamp(64px, 9.4vw, 156px); font-weight: 700; letter-spacing: -.02em; line-height: .98; background: linear-gradient(180deg, #fff 30%, #CFC6FF 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.wn-tag { margin-top: 18px; font-size: 13px; letter-spacing: .3em; color: var(--text-muted); }
+.wn-tag { margin-top: 24px; font-size: 14px; line-height: 2; letter-spacing: .34em; }
+.wn-tag span { display: block; width: fit-content; background: linear-gradient(90deg, #B5ACFF, #fff 60%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (max-width: 640px) { .wn-tag { font-size: 12px; letter-spacing: .18em; } }
 .wn-note { margin-top: 26px; font-size: 13px; color: var(--text-muted); }
 /* HUD panels, as on the KV */
 .wn-hud { position: absolute; inset: -40px 0 -40px 50%; pointer-events: none; transform: translate3d(calc(var(--px) * 30px), calc(var(--py) * 22px), 0); transition: transform .6s var(--ease); }
@@ -2190,9 +2191,9 @@ body.modal-open { overflow: hidden; }
     </div>
     <div class="container wn-hero-in">
       <div class="wn-hero-copy">
-        <p class="wn-kicker"><span class="mono">WINNERS · 2026</span><span data-i18n="wn.kicker">Aholo 全球 3D AI 黑客松</span></p>
+        <p class="wn-kicker" data-i18n="wn.kicker">Aholo 全球 3D AI 黑客松</p>
         <h1 class="wn-title" data-i18n="wn.title">获奖作品</h1>
-        <p class="wn-tag mono">PLAY IN 3D, CREATE WITH AHOLO</p>
+        <p class="wn-tag mono"><span>WINNERS · 2026</span><span>PLAY IN 3D, CREATE WITH AHOLO</span></p>
         <p class="wn-note" data-i18n="wn.demo">示例展示 · 正式获奖名单将于 12 月初公布</p>
       </div>
       <div class="wn-hud" aria-hidden="true">
