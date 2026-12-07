@@ -513,8 +513,6 @@ button { font-family: inherit; }
 /* these sections run wider than the site's 1200px content column, like the use cases */
 #scenarios .container, .skill-section .container { max-width: 1560px; padding: 0 56px; }
 .skill-row { display: grid; grid-template-columns: minmax(0, .48fr) minmax(0, 1fr); gap: 72px; align-items: center; }
-.skill-row.flip { grid-template-columns: minmax(0, 1fr) minmax(0, .48fr); }
-.skill-row.flip .skill-text { order: 2; }
 .skill-text .eyebrow { color: var(--text-faint); margin-bottom: 18px; }
 .skill-text .eyebrow::before { background: var(--border-2); }
 .skill-name { text-align: left; }
@@ -529,8 +527,7 @@ button { font-family: inherit; }
 .skill-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 1024px) {
   #scenarios .container, .skill-section .container { padding: 0 32px; }
-  .skill-row, .skill-row.flip { grid-template-columns: 1fr; gap: 36px; }
-  .skill-row.flip .skill-text { order: 0; }
+  .skill-row { grid-template-columns: 1fr; gap: 36px; }
 }
 @media (max-width: 640px) {
   #scenarios .container, .skill-section .container { padding: 0 20px; }
