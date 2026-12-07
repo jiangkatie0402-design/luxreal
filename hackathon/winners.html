@@ -862,13 +862,20 @@ footer { padding: 72px 0 40px; margin-top: clamp(48px, 6vw, 96px); border-top: 1
 .wn-hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg) 0%, rgba(5,5,6,.82) 30%, rgba(5,5,6,0) 62%), linear-gradient(0deg, var(--bg) 0%, rgba(5,5,6,0) 22%); }
 @keyframes wnBreath { 0%, 100% { opacity: .75; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
 .wn-hero-in { position: relative; z-index: 2; width: 100%; }
-.wn-hero-copy { max-width: 640px; margin-left: max(-4vw, -90px, calc(40px - var(--gutter))); }   /* sits a little left of the content edge to balance the lotus */
-@media (max-width: 960px) { .wn-hero-copy { margin-left: 0; } }
-.wn-kicker { margin-bottom: 20px; font-family: var(--font-title); font-size: clamp(20px, 1.7vw, 26px); letter-spacing: .04em; color: #fff; }
-.wn-title { font-size: clamp(64px, 9.4vw, 156px); font-weight: 700; letter-spacing: -.02em; line-height: .98; background: linear-gradient(180deg, #fff 30%, #CFC6FF 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.wn-tag { margin-top: 24px; font-size: 14px; line-height: 2; letter-spacing: .34em; }
-.wn-tag span { display: block; width: fit-content; background: linear-gradient(90deg, #B5ACFF, #fff 60%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-@media (max-width: 640px) { .wn-tag { font-size: 12px; letter-spacing: .18em; } }
+.wn-hero-in.container { max-width: none; padding: 0 var(--nav-gutter); }   /* the copy lines up with the logo in the top bar, like the home KV */
+/* one size drives the block: kicker, tagline and spacing scale with the title so the lines keep the same width */
+.wn-hero-copy { --t: clamp(64px, 10vw, 196px); width: fit-content; }
+html:not([lang="zh-CN"]) .wn-hero-copy { max-width: min(46vw, 760px); }   /* the English title wraps to two lines, clear of the lotus */
+.wn-kicker { margin-bottom: max(14px, calc(var(--t) * .16)); font-family: var(--font-title); font-size: max(16px, calc(var(--t) * .16)); letter-spacing: .04em; color: #fff; }
+.wn-title { font-size: var(--t); font-weight: 700; letter-spacing: -.02em; line-height: .98; background: linear-gradient(180deg, #fff 30%, #CFC6FF 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html[lang="zh-CN"] .wn-title { margin-left: -.06em; }   /* optical: the title face sits each glyph inside its box, so pull the first stroke onto the shared edge */
+.wn-tag { margin-top: calc(var(--t) * .2); line-height: 1; }
+.wn-tag span { display: block; width: fit-content; white-space: nowrap; }
+.wn-tag span:first-child { margin-bottom: 14px; font-size: 12px; font-weight: 600; letter-spacing: .24em; color: var(--ice); }
+.wn-tag span:last-child { font-size: 14px; letter-spacing: .34em; background: linear-gradient(90deg, #fff, #CFC6FF); -webkit-background-clip: text; background-clip: text; color: transparent; }
+html[lang="zh-CN"] .wn-tag span:last-child { font-size: calc(var(--t) * .1108); letter-spacing: .645em; margin-right: -.645em; }   /* as wide as 获奖作品 */
+.wn-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: calc(var(--t) * .3); }
+@media (max-width: 640px) { html[lang="zh-CN"] .wn-tag span:last-child { font-size: 12px; letter-spacing: .18em; margin-right: 0; } .wn-cta .btn { height: 42px; padding: 0 20px; font-size: 14px; } }
 /* HUD panels, as on the KV */
 .wn-hud { position: absolute; inset: -40px 0 -40px 50%; pointer-events: none; transform: translate3d(calc(var(--px) * 30px), calc(var(--py) * 22px), 0); transition: transform .6s var(--ease); }
 .wn-hud-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -1671,6 +1678,7 @@ body.modal-open { overflow: hidden; }
         <p class="wn-kicker" data-i18n="wn.kicker">Aholo 全球 3D AI 黑客松</p>
         <h1 class="wn-title" data-i18n="wn.title">获奖作品</h1>
         <p class="wn-tag mono"><span>WINNERS · 2026</span><span>PLAY IN 3D, CREATE WITH AHOLO</span></p>
+        <div class="wn-cta"><a class="btn btn-primary" href="#wn-grand" data-wn-jump data-i18n="wn.cta1">浏览获奖作品</a><a class="btn btn-ghost" href="#wn-top50" data-wn-jump data-i18n="wn.cta2">全球 Top 50</a></div>
       </div>
       <div class="wn-hud" aria-hidden="true">
         <i class="wn-cross c2"></i><i class="wn-cross c3"></i><i class="wn-sq"></i>
@@ -1723,7 +1731,7 @@ body.modal-open { overflow: hidden; }
 <script>
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 (function () {
-  const EN = {"wn.voidT": "About the 3D AI New Species Award", "wn.voidD": "No project this year fully met the award’s bar for a genuinely new form of 3D AI. After deliberation, the judging committee has left it unawarded — we look forward to meeting it next time.", "wn.top50": "Global Top 50", "wn.t50hint": "Unranked, listed by first submission time · award winners not included", "wn.kicker": "Aholo Global 3D AI Hackathon", "wn.title": "Winning projects", "wn.first": "First Prize", "wn.ranks": "Second · Third Prize", "wn.single": "Single awards", "wn.thanks": "Thank you to every participant — every project deserves to be seen.", "p0.n": "3D AI New Species Award", "wn.hint": "Hover a project to preview it, click to watch the full demo", "home": "Hackathon home"}, ZH = new Map();
+  const EN = {"wn.cta1": "Browse the winners", "wn.cta2": "Global Top 50", "wn.voidT": "About the 3D AI New Species Award", "wn.voidD": "No project this year fully met the award’s bar for a genuinely new form of 3D AI. After deliberation, the judging committee has left it unawarded — we look forward to meeting it next time.", "wn.top50": "Global Top 50", "wn.t50hint": "Unranked, listed by first submission time · award winners not included", "wn.kicker": "Aholo Global 3D AI Hackathon", "wn.title": "Winning projects", "wn.first": "First Prize", "wn.ranks": "Second · Third Prize", "wn.single": "Single awards", "wn.thanks": "Thank you to every participant — every project deserves to be seen.", "p0.n": "3D AI New Species Award", "wn.hint": "Hover a project to preview it, click to watch the full demo", "home": "Hackathon home"}, ZH = new Map();
   document.querySelectorAll('[data-i18n]').forEach(el => ZH.set(el, el.innerHTML));
   function setLang(lang) {
     document.documentElement.lang = lang;
