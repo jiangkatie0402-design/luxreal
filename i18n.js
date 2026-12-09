@@ -57,7 +57,6 @@ const EN = {
   '留在寻常清晨，还是踏入时间裂缝？每个选择都通向不同的结局。': 'Stay in an ordinary morning, or step into the rift in time? Every choice leads to a different ending.',
 
   // capabilities
-  '智能创作 Agent': 'Creative Agent',
   '放大创意的专业创作引擎': 'A professional engine that amplifies your ideas',
   '输入创意灵感，快速完成影视级剧本框架设定': 'Turn a spark of an idea into a film-grade script outline, fast',
   '梳理故事结构，完善角色弧线、场景设定与人物对白': 'Shape the story structure, character arcs, settings and dialogue',
@@ -111,7 +110,7 @@ const EN = {
   'LuxReal 是什么？': 'What is LuxReal?',
   'LuxReal 是一个 AI 影视创作平台。从剧本、角色、分镜到成片，你可以在一个地方完成 AI 短剧、营销视频和互动影游的整个制作流程，不需要摄影棚和拍摄团队。': 'LuxReal is an AI filmmaking platform. From script, characters and storyboards to the final cut, you can produce AI short dramas, marketing videos and interactive films end to end in one place, with no studio or film crew.',
   '不会拍摄和剪辑，也能用吗？': 'Can I use it without filming or editing experience?',
-  '可以。你只需要用文字描述故事，智能创作 Agent 会帮你拆解剧情、规划镜头并生成画面。每一步都可以手动调整，熟悉之后也能做更精细的控制。': 'Yes. Describe your story in words and the Creative Agent breaks down the plot, plans the shots and generates the visuals. You can adjust every step by hand and take finer control as you get comfortable.',
+  '可以。你只需要用文字描述故事，短剧 Agent 会帮你拆解剧情、规划镜头并生成画面。每一步都可以手动调整，熟悉之后也能做更精细的控制。': 'Yes. Describe your story in words and the Short Drama Agent breaks down the plot, plans the shots and generates the visuals. You can adjust every step by hand and take finer control as you get comfortable.',
   'AI 短剧和互动影游有什么区别？': 'What’s the difference between AI short dramas and interactive films?',
   'AI 短剧是线性的剧集，适合在短视频平台连载；互动影游是多线分支叙事，观众在关键节点做出选择，故事会走向不同的结局。两种形态共用同一套角色和场景资产。': 'AI short dramas are linear series, made for serializing on short-video platforms. Interactive films branch: viewers make choices at key moments and the story heads toward different endings. Both share the same character and scene assets.',
   '角色在不同镜头和剧集里能保持一致吗？': 'Do characters stay consistent across shots and episodes?',
