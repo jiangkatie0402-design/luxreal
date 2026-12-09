@@ -527,6 +527,16 @@ button { font-family: inherit; }
   border-radius: var(--radius-lg); border: 1px solid var(--border-2); background: var(--surface);
 }
 .skill-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* desktop scroll scene (script.js adds .skill-scene): the section becomes a tall track and its
+   row is pinned mid-screen; the video arrives centred and large, then shrinks into its place on
+   the left while the text comes in on the right. Transforms only, driven by scroll position. */
+.skill-scene { height: 230vh; padding-bottom: 0; }
+.skill-scene > .container {
+  position: sticky; top: 68px; height: calc(100svh - 68px);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.skill-scene .skill-media { transform-origin: 50% 50%; will-change: transform; z-index: 1; }
+.skill-scene .skill-text { will-change: opacity, transform; }
 @media (max-width: 1024px) {
   #scenarios .container, .skill-section .container { padding: 0 32px; }
   .skill-row { grid-template-columns: 1fr; gap: 36px; }

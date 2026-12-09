@@ -473,6 +473,73 @@ if (adv3Steps.length && adv3Slides.length) {
   });
 }
 
+// ---------- core capabilities: video arrives centred, then moves left as the text comes in ----------
+// On desktop each skill section is a tall scroll track whose row stays pinned mid-screen
+// (.skill-scene). Scroll progress through the track drives the video from a large, centred
+// state to its place in the left column, then fades the text in on the right. Phones, short
+// screens and reduced motion keep the plain side-by-side layout.
+const skillSections = [...document.querySelectorAll('.skill-section')];
+if (skillSections.length) {
+  const sceneQuery = window.matchMedia('(min-width: 1025px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)');
+  const clamp01 = x => Math.min(1, Math.max(0, x));
+  const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; // ease in-out
+  const scenes = skillSections.map(section => ({
+    section, media: section.querySelector('.skill-media'), text: section.querySelector('.skill-text'),
+    row: section.querySelector('.skill-row'), dx: 0, s0: 1,
+  }));
+  // where the video sits in the finished layout, and how far / how much bigger it starts
+  function measure() {
+    scenes.forEach(sc => {
+      const t = sc.media.style.transform; sc.media.style.transform = 'none';
+      const row = sc.row.getBoundingClientRect(), m = sc.media.getBoundingClientRect();
+      sc.media.style.transform = t;
+      const stageH = window.innerHeight - 68;
+      const wide = Math.min(row.width * 0.86, (stageH - 120) * 16 / 9);
+      sc.s0 = Math.max(1, wide / m.width);
+      sc.dx = (row.left + row.width / 2) - (m.left + m.width / 2);
+    });
+  }
+  function render() {
+    scenes.forEach(sc => {
+      const r = sc.section.getBoundingClientRect();
+      const track = r.height - (window.innerHeight - 68);
+      const p = track > 0 ? (68 - r.top) / track : 1;
+      // 0-20%: hold centred; 20-75%: move into place; the text comes in once the video has
+      // mostly cleared its column, then everything holds until the section scrolls on
+      const move = ease(clamp01((p - 0.2) / 0.55));
+      const textIn = clamp01((move - 0.7) / 0.3);
+      const s = sc.s0 + (1 - sc.s0) * move;
+      sc.media.style.transform = `translateX(${(sc.dx * (1 - move)).toFixed(1)}px) scale(${s.toFixed(4)})`;
+      sc.text.style.opacity = textIn.toFixed(3);
+      sc.text.style.transform = `translateX(${(48 * (1 - textIn)).toFixed(1)}px)`;
+      sc.text.style.pointerEvents = textIn > 0.5 ? '' : 'none';
+      sc.text.classList.toggle('in', textIn > 0.6); // starts the points' slide-in
+    });
+  }
+  let ticking = false;
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; render(); }); } };
+  const textIO = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { threshold: 0.3 }) : null;
+  function setMode() {
+    const on = sceneQuery.matches;
+    scenes.forEach(sc => {
+      sc.section.classList.toggle('skill-scene', on);
+      if (!on) {
+        sc.media.style.transform = ''; sc.text.style.opacity = ''; sc.text.style.transform = ''; sc.text.style.pointerEvents = '';
+        if (textIO) textIO.observe(sc.text); else sc.text.classList.add('in');
+      } else if (textIO) textIO.unobserve(sc.text);
+    });
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', onResize);
+    if (on) { measure(); render(); window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onResize); }
+  }
+  function onResize() { measure(); render(); }
+  setMode();
+  if (sceneQuery.addEventListener) sceneQuery.addEventListener('change', setMode);
+  // fonts and the language switch change the text column's width
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (sceneQuery.matches) onResize(); });
+  document.addEventListener('lang:change', () => { if (sceneQuery.matches) onResize(); });
+}
+
 // ---------- partners (creator feedback): featured quote that rotates ----------
 const partnersFeature = document.querySelector('.partners-feature');
 if (partnersFeature) {
