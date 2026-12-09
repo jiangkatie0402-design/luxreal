@@ -62,7 +62,7 @@ const EN = {
   '梳理故事结构，完善角色弧线、场景设定与人物对白': 'Shape the story structure, character arcs, settings and dialogue',
   '自动拆解剧情节点，规划多线分支与叙事走向': 'Break the plot into beats and map out branching storylines',
   '一键生成视觉提示词，衔接后续视频创作流程': 'Generate visual prompts in one click, ready for video production',
-  '智能镜头': 'Smart Shots',
+  '全能视频 Agent': 'All-in-One Video Agent',
   '多片段中长叙事创作利器': 'Built for multi-clip, long-form storytelling',
   '跨片段自然衔接，统一规划整组镜头': 'Plan a whole sequence at once, with natural cuts between clips',
   '提前预览关键镜头，高效确认剧情画面': 'Preview key shots early and lock in the look of each scene',
