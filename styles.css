@@ -515,13 +515,11 @@ button { font-family: inherit; }
 /* demo video on the left, text on the right */
 .skill-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .48fr); gap: 72px; align-items: center; }
 .skill-text { order: 2; }
-.skill-text .eyebrow { color: var(--text-faint); margin-bottom: 18px; }
-.skill-text .eyebrow::before { background: var(--border-2); }
 .skill-name { text-align: left; }
 .skill-tagline { margin-top: 14px; font-size: 18px; color: var(--text-dim); }
-.skill-points { margin-top: 32px; display: flex; flex-direction: column; gap: 14px; }
-.skill-points li { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; line-height: 1.6; color: var(--text-dim); }
-.skill-points li svg { color: var(--blue-light); flex-shrink: 0; margin-top: 5px; }
+/* points: a plain list between hairlines, no markers */
+.skill-points { margin-top: 36px; display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+.skill-points li { padding: 15px 0; border-bottom: 1px solid var(--border); font-size: 15px; line-height: 1.6; color: var(--text-dim); }
 .skill-media {
   position: relative; aspect-ratio: 16 / 9; overflow: hidden;
   border-radius: var(--radius-lg); border: 1px solid var(--border-2); background: var(--surface);
@@ -545,8 +543,8 @@ button { font-family: inherit; }
 @media (max-width: 640px) {
   #scenarios .container, .skill-section .container { padding: 0 20px; }
   .skill-tagline { font-size: 16px; }
-  .skill-points { margin-top: 24px; gap: 10px; }
-  .skill-points li { font-size: 14px; }
+  .skill-points { margin-top: 24px; }
+  .skill-points li { padding: 12px 0; font-size: 14px; }
 }
 
 /* ---------- partners (creator feedback) ---------- */

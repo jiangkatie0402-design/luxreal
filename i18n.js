@@ -57,9 +57,6 @@ const EN = {
   '留在寻常清晨，还是踏入时间裂缝？每个选择都通向不同的结局。': 'Stay in an ordinary morning, or step into the rift in time? Every choice leads to a different ending.',
 
   // capabilities
-  '核心技能 · 01': 'Core capability · 01',
-  '核心技能 · 02': 'Core capability · 02',
-  '核心技能 · 03': 'Core capability · 03',
   '智能创作 Agent': 'Creative Agent',
   '放大创意的专业创作引擎': 'A professional engine that amplifies your ideas',
   '输入创意灵感，快速完成影视级剧本框架设定': 'Turn a spark of an idea into a film-grade script outline, fast',
