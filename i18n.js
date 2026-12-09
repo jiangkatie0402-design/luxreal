@@ -76,6 +76,16 @@ const EN = {
   '自定义相机与关键帧，复杂运镜可反复调整、精准复现': 'Custom cameras and keyframes: refine complex moves and repeat them exactly',
   '一键输出预演视频，为 AI 视频生成提供清晰参考': 'Export a previs video in one click as a clear guide for AI generation',
 
+  // MCP / CLI (placeholder copy)
+  '让你的 Agent 驱动 LuxReal，把创意批量变成视频': 'Let your Agent power LuxReal and turn ideas into videos at scale',
+  '高效批量生成': 'Efficient Batch Generation',
+  '一次生成多个版本测试风格，批量产出视频，全流程自动化。': 'Generate multiple versions at once to test styles, batch-produce videos and automate the whole production process.',
+  '多任务并行': 'Multi-Task Production',
+  '多个任务同时运行，后期批量对口型、切换语种。': 'Run multiple tasks at once, with batch lip sync and language swaps in post-production.',
+  '智能分析与生成': 'Smart Analysis & Generation',
+  '理解你的需求与趋势，自动生成制作方案，端到端管理项目。': 'Understands your needs and trends, generates production plans automatically and manages projects end to end.',
+  '立即体验 →': 'Try Now →',
+
   // creators
   '创作者说': 'From Our Creators',
   '他们用 LuxReal 完成了自己的作品，也想把真实的创作体验分享给你。': 'They made their work with LuxReal, and want to tell you what it was really like.',

@@ -540,6 +540,41 @@ if (skillSections.length) {
   document.addEventListener('lang:change', () => { if (sceneQuery.matches) onResize(); });
 }
 
+// ---------- MCP / CLI: three items, one picture each; rotates on its own ----------
+// The active item's rule fills over 6s (CSS); when it finishes the next item takes over.
+// Rotation pauses while the section is off screen or under the pointer or keyboard focus,
+// and never starts under reduced motion (the fill animation is off, so it never ends).
+const mcpLayout = document.querySelector('.mcp-layout');
+if (mcpLayout) {
+  const mcpItems = [...mcpLayout.querySelectorAll('.mcp-item')];
+  const mcpSlides = [...mcpLayout.querySelectorAll('.mcp-slide')];
+  let mcpCurrent = 0, mcpHover = false, mcpFocus = false, mcpVisible = false;
+  const syncPaused = () => mcpLayout.classList.toggle('paused', mcpHover || mcpFocus || !mcpVisible);
+  function showMcp(i) {
+    mcpCurrent = (i + mcpItems.length) % mcpItems.length;
+    mcpItems.forEach((it, k) => {
+      const on = k === mcpCurrent;
+      it.classList.toggle('active', on);
+      it.setAttribute('aria-selected', on ? 'true' : 'false');
+      const bar = it.querySelector('.mcp-bar'); // restart the fill
+      bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+    });
+    mcpSlides.forEach((s, k) => s.classList.toggle('active', k === mcpCurrent));
+  }
+  mcpItems.forEach((it, k) => {
+    it.addEventListener('click', () => showMcp(k));
+    it.querySelector('.mcp-bar').addEventListener('animationend', () => { if (k === mcpCurrent) showMcp(k + 1); });
+  });
+  mcpLayout.addEventListener('mouseenter', () => { mcpHover = true; syncPaused(); });
+  mcpLayout.addEventListener('mouseleave', () => { mcpHover = false; syncPaused(); });
+  mcpLayout.addEventListener('focusin', () => { mcpFocus = true; syncPaused(); });
+  mcpLayout.addEventListener('focusout', e => { if (!mcpLayout.contains(e.relatedTarget)) { mcpFocus = false; syncPaused(); } });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => entries.forEach(e => { mcpVisible = e.isIntersecting; syncPaused(); }), { threshold: 0.3 }).observe(mcpLayout);
+  } else { mcpVisible = true; }
+  syncPaused();
+}
+
 // ---------- partners (creator feedback): featured quote that rotates ----------
 const partnersFeature = document.querySelector('.partners-feature');
 if (partnersFeature) {
