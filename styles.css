@@ -554,11 +554,13 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
 #mcp .container { max-width: 1560px; padding: 0 56px; }
 .mcp-head { text-align: center; margin-bottom: var(--head-gap); }
 .mcp-sub { margin-top: 12px; color: var(--text-dim); }
-.mcp-layout { display: grid; grid-template-columns: minmax(0, .48fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+.mcp-layout { display: grid; grid-template-columns: minmax(0, .48fr) minmax(0, 1fr); gap: 72px; align-items: stretch; }
+/* the list runs the full height of the picture: three equal segments, text at the top of each */
 .mcp-list { display: flex; flex-direction: column; }
+.mcp-list .mcp-item { flex: 1 1 0; }
 /* a thin rule runs down the list in one segment per item; the selected item's segment is white */
 .mcp-item {
-  position: relative; display: block; width: 100%; padding: 22px 0 22px 30px; text-align: left; cursor: pointer;
+  position: relative; display: flex; flex-direction: column; justify-content: flex-start; width: 100%; padding: 28px 0 22px 30px; text-align: left; cursor: pointer;
   border: none; border-left: 1px solid rgba(255,255,255,.14); background: none; font-family: inherit; color: inherit;
 }
 .mcp-item-title { display: block; font-size: 20px; font-weight: 500; color: var(--text-faint); transition: color .3s var(--ease); }
@@ -582,6 +584,7 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
 @media (max-width: 1024px) {
   #mcp .container { padding: 0 32px; }
   .mcp-layout { grid-template-columns: 1fr; gap: 36px; }
+  .mcp-list .mcp-item { flex: none; }
 }
 @media (max-width: 640px) {
   #mcp .container { padding: 0 20px; }
