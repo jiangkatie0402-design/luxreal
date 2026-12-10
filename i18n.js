@@ -71,7 +71,6 @@ const EN = {
   '多个任务同时运行，后期批量对口型、切换语种。': 'Run multiple tasks at once, with batch lip sync and language swaps in post-production.',
   '智能分析与生成': 'Smart Analysis & Generation',
   '理解你的需求与趋势，自动生成制作方案，端到端管理项目。': 'Understands your needs and trends, generates production plans automatically and manages projects end to end.',
-  '立即体验 →': 'Try Now →',
 
   // creators
   '创作者说': 'From Our Creators',
