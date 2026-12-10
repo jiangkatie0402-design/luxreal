@@ -541,14 +541,43 @@ if (skillSections.length) {
 }
 
 // ---------- MCP / CLI: three items, one picture each; a click selects one and it stays ----------
+// A single white marker rides the list's rule: it slides to the selected item and stretches to
+// cover that item's title and description, following the description as it opens.
 const mcpLayout = document.querySelector('.mcp-layout');
 if (mcpLayout) {
+  const mcpList = mcpLayout.querySelector('.mcp-list');
   const mcpItems = [...mcpLayout.querySelectorAll('.mcp-item')];
   const mcpSlides = [...mcpLayout.querySelectorAll('.mcp-slide')];
+  const marker = document.createElement('i');
+  marker.className = 'mcp-indicator'; marker.setAttribute('aria-hidden', 'true');
+  mcpList.appendChild(marker);
+  let mcpCurrent = 0;
+  function placeMarker() {
+    const item = mcpItems[mcpCurrent];
+    const top = item.offsetTop;
+    const textBottom = Math.max(item.querySelector('.mcp-item-title').getBoundingClientRect().bottom,
+      item.querySelector('.mcp-item-desc').getBoundingClientRect().bottom);
+    const height = Math.max(0, textBottom - item.getBoundingClientRect().top + 10);
+    marker.style.transform = `translateY(${top}px)`;
+    marker.style.height = `${height}px`;
+  }
   mcpItems.forEach((item, i) => item.addEventListener('click', () => {
+    mcpCurrent = i;
     mcpItems.forEach((it, k) => { it.classList.toggle('active', k === i); it.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
     mcpSlides.forEach((s, k) => s.classList.toggle('active', k === i));
+    placeMarker();
   }));
+  placeMarker();
+  requestAnimationFrame(() => marker.classList.add('ready')); // no slide on first paint
+  // the descriptions open and close over a few hundred ms, and fonts or a language switch
+  // change the text's height: keep the marker on the selected item's text throughout
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(placeMarker);
+    ro.observe(mcpList);
+    mcpItems.forEach(it => ro.observe(it.querySelector('.mcp-item-desc')));
+  }
+  window.addEventListener('resize', placeMarker);
+  document.addEventListener('lang:change', placeMarker);
 }
 
 // ---------- partners (creator feedback): featured quote that rotates ----------
