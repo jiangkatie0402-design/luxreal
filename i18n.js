@@ -57,23 +57,11 @@ const EN = {
   '留在寻常清晨，还是踏入时间裂缝？每个选择都通向不同的结局。': 'Stay in an ordinary morning, or step into the rift in time? Every choice leads to a different ending.',
 
   // capabilities
-  '放大创意的专业创作引擎': 'A professional engine that amplifies your ideas',
-  '输入创意灵感，快速完成影视级剧本框架设定': 'Turn a spark of an idea into a film-grade script outline, fast',
-  '梳理故事结构，完善角色弧线、场景设定与人物对白': 'Shape the story structure, character arcs, settings and dialogue',
-  '自动拆解剧情节点，规划多线分支与叙事走向': 'Break the plot into beats and map out branching storylines',
-  '一键生成视觉提示词，衔接后续视频创作流程': 'Generate visual prompts in one click, ready for video production',
+  '输入一个创意灵感，即可完成影视级剧本框架。短剧 Agent 会梳理故事结构，完善角色弧线、场景与对白，拆解剧情节点与多线分支，并一键生成视觉提示词，直接衔接后续的视频创作。': 'Start from a single idea and get a film-grade script outline. Short Drama Agent shapes the story structure, character arcs, settings and dialogue, breaks the plot into beats and branching storylines, then generates visual prompts in one click, ready for video production.',
+  '为多片段的中长叙事而生。全能视频 Agent 统一规划整组分镜，让动作、站位与空间关系自然延续；关键镜头可提前预览确认，自动匹配片段，一键完成整组生成。': 'Built for multi-clip, long-form stories. All-in-One Video Agent plans the whole storyboard so action, blocking and space carry across every cut; preview key shots early, let it match the clips, and render the full set in one click.',
+  '在三维空间里先把戏走一遍。3D 片场还原人物、场景与空间关系，素材库自由组合，自定义相机与关键帧精准复现复杂运镜，一键输出预演视频，为 AI 生成提供清晰参考。': 'Walk the scene through in 3D first. 3D Set rebuilds characters, sets and spatial layout, mixes scene and motion libraries freely, and repeats complex camera moves exactly with custom cameras and keyframes, then exports a previs video as a clear guide for AI generation.',
   '全能视频 Agent': 'All-in-One Video Agent',
-  '多片段中长叙事创作利器': 'Built for multi-clip, long-form storytelling',
-  '跨片段自然衔接，统一规划整组镜头': 'Plan a whole sequence at once, with natural cuts between clips',
-  '提前预览关键镜头，高效确认剧情画面': 'Preview key shots early and lock in the look of each scene',
-  '统一规划分镜，动作、站位与空间关系自然延续': 'Storyboards that keep action, blocking and space consistent',
-  '自动识别镜头需求，智能匹配片段，一键完成整组生成': 'Detects what each shot needs, matches clips and renders the set in one click',
   '3D 片场': '3D Set',
-  '视频创作的三维预演空间': 'A 3D previs space for video creation',
-  '还原人物、场景与空间关系，快速搭建 3D 拍摄现场': 'Rebuild characters, sets and spatial layout as a 3D stage in minutes',
-  '场景与动作素材库自由组合，支持 AI 复刻创意参考': 'Mix scene and motion libraries freely, or recreate a reference with AI',
-  '自定义相机与关键帧，复杂运镜可反复调整、精准复现': 'Custom cameras and keyframes: refine complex moves and repeat them exactly',
-  '一键输出预演视频，为 AI 视频生成提供清晰参考': 'Export a previs video in one click as a clear guide for AI generation',
 
   // MCP / CLI (placeholder copy)
   '让你的 Agent 驱动 LuxReal，把创意批量变成视频': 'Let your Agent power LuxReal and turn ideas into videos at scale',

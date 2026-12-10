@@ -512,14 +512,22 @@ button { font-family: inherit; }
 /* ---------- core capabilities: one section per skill ---------- */
 /* these sections run wider than the site's 1200px content column, like the use cases */
 #scenarios .container, .skill-section .container { max-width: 1560px; padding: 0 56px; }
-/* demo video on the left, text on the right */
-.skill-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .48fr); gap: 72px; align-items: center; }
+/* demo video on the left; on the right a small caption sits in the bottom corner, its last line
+   level with the video's bottom edge: a name, one paragraph and a link to start creating */
+.skill-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .48fr); gap: 72px; align-items: end; }
 .skill-text { order: 2; }
-.skill-name { text-align: left; }
-.skill-tagline { margin-top: 14px; font-size: 18px; color: var(--text-dim); }
-/* points: a plain list between hairlines, no markers */
-.skill-points { margin-top: 36px; display: flex; flex-direction: column; border-top: 1px solid var(--border); }
-.skill-points li { padding: 15px 0; border-bottom: 1px solid var(--border); font-size: 15px; line-height: 1.6; color: var(--text-dim); }
+.skill-name { font-family: var(--font-title); font-size: 21px; font-weight: 600; line-height: 1.4; letter-spacing: .02em; color: #fff; }
+.skill-desc { margin-top: 16px; font-size: 16.5px; line-height: 1.9; color: var(--text-dim); text-align: justify; }
+html:lang(en) .skill-desc { text-align: left; line-height: 1.75; } /* justified Latin text opens wide gaps */
+.skill-cta {
+  display: inline-flex; align-items: center; gap: 12px; margin-top: 32px; padding: 0;
+  border: none; background: none; font: inherit; font-size: 18px; line-height: 32px; color: #fff; cursor: pointer;
+}
+.skill-cta i { display: grid; place-items: center; width: 32px; height: 32px; background: var(--blue); transition: background .2s var(--ease); }
+.skill-cta svg { transition: transform .25s var(--ease); }
+.skill-cta:hover i { background: var(--blue-light); }
+.skill-cta:hover svg { transform: translate(2px, -2px); }
+.skill-cta:focus-visible { outline: 2px solid var(--blue-light); outline-offset: 4px; }
 .skill-media {
   position: relative; aspect-ratio: 16 / 9; overflow: hidden;
   border-radius: var(--radius-lg); border: 1px solid var(--border-2); background: var(--surface);
@@ -540,14 +548,13 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
 .skill-scene .skill-text { will-change: opacity, transform; }
 @media (max-width: 1024px) {
   #scenarios .container, .skill-section .container { padding: 0 32px; }
-  .skill-row { grid-template-columns: 1fr; gap: 36px; }
-  .skill-text { order: 0; } /* stacked: text above the video */
+  .skill-row { grid-template-columns: 1fr; gap: 28px; } /* stacked: the caption under the video */
 }
 @media (max-width: 640px) {
   #scenarios .container, .skill-section .container { padding: 0 20px; }
-  .skill-tagline { font-size: 16px; }
-  .skill-points { margin-top: 24px; }
-  .skill-points li { padding: 12px 0; font-size: 14px; }
+  .skill-name { font-size: 19px; }
+  .skill-desc { margin-top: 12px; font-size: 15.5px; line-height: 1.85; text-align: left; }
+  .skill-cta { margin-top: 24px; font-size: 17px; }
 }
 
 /* ---------- MCP / CLI: list on the left, picture on the right, rotating ---------- */
@@ -1110,9 +1117,6 @@ html:lang(en) .partners-pause:hover { color: var(--text); border-color: var(--bo
 .showcase-panel.active .showcase-info.active > :nth-child(2) { transition-delay: .58s; }
 .showcase-panel.active .showcase-info.active > :nth-child(3) { transition-delay: .71s; }
 
-/* capabilities: each skill's points slide in one after another once the section comes into view */
-.skill-points li { opacity: 0; transform: translateX(-24px); transition: opacity .7s ease, transform 1s var(--ease-text); transition-delay: calc(.35s + var(--i) * 110ms); }
-.in .skill-points li { opacity: 1; transform: none; }
 
 /* FAQ: questions come in one after another, answers drop in as they open */
 .faq-list.reveal { opacity: 1; transform: none; }
@@ -1122,8 +1126,8 @@ html:lang(en) .partners-pause:hover { color: var(--text); border-color: var(--bo
 .faq-item.open .faq-a p { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal.text-lead > :not(.still), .showcase-info > *, .skill-points li, .faq-a p, .faq-list.reveal .faq-item { transform: none; filter: none; transition: none; }
-  .reveal.text-lead > :not(.still), .faq-list.reveal .faq-item, .skill-points li { opacity: 1; }
+  .reveal.text-lead > :not(.still), .showcase-info > *, .faq-a p, .faq-list.reveal .faq-item { transform: none; filter: none; transition: none; }
+  .reveal.text-lead > :not(.still), .faq-list.reveal .faq-item { opacity: 1; }
   .showcase-panel .showcase-panel-label { animation: none; }
   .hero-cinematic-content.revealed > .hero-cinematic-sub, .hero-cinematic-content.revealed > .pill-cta { animation: hero-reveal .01s both; }
 }

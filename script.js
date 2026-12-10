@@ -35,11 +35,8 @@ if ('IntersectionObserver' in window && revealEls.length) {
 document.querySelectorAll('.stagger').forEach(group => {
   [...group.children].forEach((child, i) => child.style.setProperty('--i', i));
 });
-// FAQ questions and the bullet points under each skill come in one after another
+// FAQ questions come in one after another
 document.querySelectorAll('.faq-item').forEach((item, i) => item.style.setProperty('--i', i));
-document.querySelectorAll('.skill-points').forEach(list => {
-  [...list.children].forEach((li, i) => li.style.setProperty('--i', i));
-});
 
 // ---------- headings stay still ----------
 // The block around a heading keeps its entrance for the lines under it (text-lead), but the
