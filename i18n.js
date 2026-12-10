@@ -284,7 +284,7 @@ function applyLang(root) {
   root.querySelectorAll(I18N_ATTRS.map(a => `[${a}]`).join(',')).forEach(el => translateAttrs(el, en));
 }
 function setLang(lang) {
-  // lets script.js put split headings back to plain text before their words are swapped
+  // fired before the copy is swapped, for anything that needs to restore plain text first
   document.dispatchEvent(new CustomEvent('lang:before'));
   currentLang = lang === 'en' ? 'en' : 'zh';
   const en = currentLang === 'en';

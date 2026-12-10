@@ -50,57 +50,6 @@ document.querySelectorAll('.section-title, .cta-wall-content h2, .page-hero h1, 
   if (lead && lead !== h) lead.classList.add('text-lead');
 });
 
-// ---------- creator quotes: words (Chinese: characters) appear one after another ----------
-// Each unit becomes <span class="sw"><span class="si" style="--i:n">…</span></span>. The
-// original child nodes are kept and put back before a language switch (i18n.js swaps those
-// very text nodes), then the new copy is split again. Screen readers get the plain text
-// through aria-label.
-const SPLIT_SEL = '.partners-quote';
-const CJK = /[㐀-鿿]/;
-const CJK_CLOSE = /^[、。，：；！？》」』）”’]$/; // 、。，：；！？》」』）”’ stay on the previous character
-const CJK_OPEN = /^[《「『（“‘]$/; // 《「『（“‘ stay on the next one
-function splitHeading(el) {
-  if (el.__orig) return;
-  el.__orig = [...el.childNodes];
-  const label = el.__orig.map(n => n.nodeName === 'BR' ? ' ' : n.textContent).join('').replace(/\s+/g, ' ').trim();
-  const out = document.createDocumentFragment();
-  let index = 0, prev = null, pending = '';
-  const unit = (text, parent) => {
-    const sw = document.createElement('span'); sw.className = 'sw'; sw.setAttribute('aria-hidden', 'true');
-    const si = document.createElement('span'); si.className = 'si'; si.style.setProperty('--i', index++);
-    si.textContent = text; sw.appendChild(si); parent.appendChild(sw); prev = si;
-  };
-  const walk = (nodes, parent) => nodes.forEach(node => {
-    if (node.nodeType === Node.TEXT_NODE) {
-      const tokens = node.nodeValue.match(/\s+|[㐀-鿿]|[^\s㐀-鿿]+/g) || [];
-      tokens.forEach(tok => {
-        if (/^\s+$/.test(tok)) { parent.appendChild(document.createTextNode(' ')); prev = null; return; }
-        if (CJK_CLOSE.test(tok) && prev) { prev.textContent += tok; return; }
-        if (CJK_OPEN.test(tok)) { pending += tok; return; }
-        unit(pending + tok, parent); pending = '';
-      });
-    } else if (node.nodeType === Node.ELEMENT_NODE) {
-      if (node.tagName === 'BR') { parent.appendChild(node.cloneNode()); prev = null; return; }
-      const copy = node.cloneNode(false); parent.appendChild(copy);
-      walk([...node.childNodes], copy);
-    }
-  });
-  walk(el.__orig, out);
-  el.replaceChildren(out);
-  el.setAttribute('aria-label', label);
-  el.classList.add('split');
-}
-function unsplitHeading(el) {
-  if (!el.__orig) return;
-  el.replaceChildren(...el.__orig);
-  el.__orig = null;
-  el.removeAttribute('aria-label');
-}
-const splitHeadings = () => document.querySelectorAll(SPLIT_SEL).forEach(splitHeading);
-splitHeadings();
-document.addEventListener('lang:before', () => document.querySelectorAll(SPLIT_SEL).forEach(unsplitHeading));
-document.addEventListener('lang:change', splitHeadings);
-
 // ---------- auth modal ----------
 const modalOverlay = document.getElementById('auth-modal');
 const openTriggers = document.querySelectorAll('[data-open-auth]');
