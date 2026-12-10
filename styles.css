@@ -570,7 +570,7 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
 .mcp-item-desc > span { overflow: hidden; min-height: 0; font-size: 14px; line-height: 1.7; color: var(--text-dim); opacity: 0; transition: opacity .3s ease; }
 .mcp-item.active .mcp-item-desc { grid-template-rows: 1fr; }
 .mcp-item.active .mcp-item-desc > span { padding-top: 12px; opacity: 1; transition-delay: .1s; }
-.mcp-bar { position: absolute; left: -1px; top: 0; bottom: 0; width: 1px; background: #fff; opacity: 0; transition: opacity .3s var(--ease); }
+.mcp-bar { position: absolute; left: -1px; top: 12px; bottom: 16px; width: 1px; /* a touch shorter than its segment */ background: #fff; opacity: 0; transition: opacity .3s var(--ease); }
 .mcp-item.active .mcp-bar { opacity: 1; }
 /* the picture sits inside a softly lit panel */
 .mcp-media {
