@@ -1091,9 +1091,8 @@ html:lang(en) .partners-pause:hover { color: var(--text); border-color: var(--bo
 }
 .reveal.text-lead.in > :not(.still) { opacity: 1; transform: none; filter: none; }
 
-/* hero: the headline is there from the start; the subline wipes in from the left when the
-   opening shot settles, and the button follows */
-.hero-cinematic-content > .hero-cinematic-title { opacity: 1; animation: none; }
+/* hero: when the opening shot settles the headline fades in (no per-character effect), the
+   subline wipes in from the left with it, and the button follows */
 .hero-cinematic-content.revealed > .hero-cinematic-sub { animation: hero-wipe 1.4s var(--ease-text) both; }
 .hero-cinematic-content.revealed > .pill-cta { animation: hero-rise 1.2s var(--ease-text) .4s both; }
 @keyframes hero-wipe {
