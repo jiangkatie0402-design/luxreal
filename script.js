@@ -548,18 +548,20 @@ if (mcpLayout) {
   const mcpList = mcpLayout.querySelector('.mcp-list');
   const mcpItems = [...mcpLayout.querySelectorAll('.mcp-item')];
   const mcpSlides = [...mcpLayout.querySelectorAll('.mcp-slide')];
+  const rule = document.createElement('i');
+  rule.className = 'mcp-rule'; rule.setAttribute('aria-hidden', 'true');
   const marker = document.createElement('i');
   marker.className = 'mcp-indicator'; marker.setAttribute('aria-hidden', 'true');
-  mcpList.appendChild(marker);
+  mcpList.append(rule, marker);
   let mcpCurrent = 0;
+  // bottom of an item's text (title, plus its description while open), from the list's top
+  const textBottom = item => Math.max(item.querySelector('.mcp-item-title').getBoundingClientRect().bottom,
+    item.querySelector('.mcp-item-desc').getBoundingClientRect().bottom) - mcpList.getBoundingClientRect().top + 10;
   function placeMarker() {
     const item = mcpItems[mcpCurrent];
-    const top = item.offsetTop;
-    const textBottom = Math.max(item.querySelector('.mcp-item-title').getBoundingClientRect().bottom,
-      item.querySelector('.mcp-item-desc').getBoundingClientRect().bottom);
-    const height = Math.max(0, textBottom - item.getBoundingClientRect().top + 10);
-    marker.style.transform = `translateY(${top}px)`;
-    marker.style.height = `${height}px`;
+    marker.style.transform = `translateY(${item.offsetTop}px)`;
+    marker.style.height = `${Math.max(0, textBottom(item) - item.offsetTop)}px`;
+    rule.style.height = `${textBottom(mcpItems[mcpItems.length - 1])}px`;
   }
   mcpItems.forEach((item, i) => item.addEventListener('click', () => {
     mcpCurrent = i;
@@ -568,7 +570,7 @@ if (mcpLayout) {
     placeMarker();
   }));
   placeMarker();
-  requestAnimationFrame(() => marker.classList.add('ready')); // no slide on first paint
+  requestAnimationFrame(() => { marker.classList.add('ready'); rule.classList.add('ready'); }); // no slide on first paint
   // the descriptions open and close over a few hundred ms, and fonts or a language switch
   // change the text's height: keep the marker on the selected item's text throughout
   if ('ResizeObserver' in window) {

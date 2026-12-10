@@ -561,7 +561,7 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
 /* a thin rule runs down the list; one white marker slides along it to the selected item */
 .mcp-item {
   position: relative; display: flex; flex-direction: column; justify-content: flex-start; width: 100%; padding: 4px 0 14px 30px; text-align: left; cursor: pointer;
-  border: none; border-left: 1px solid rgba(255,255,255,.14); background: none; font-family: inherit; color: inherit;
+  border: none; background: none; font-family: inherit; color: inherit;
 }
 .mcp-item-title { display: block; font-size: 20px; font-weight: 500; color: var(--text-faint); transition: color .3s var(--ease); }
 .mcp-item:hover .mcp-item-title { color: var(--text-dim); }
@@ -570,8 +570,10 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
 .mcp-item-desc > span { overflow: hidden; min-height: 0; font-size: 14px; line-height: 1.7; color: var(--text-dim); opacity: 0; transition: opacity .3s ease; }
 .mcp-item.active .mcp-item-desc { grid-template-rows: 1fr; }
 .mcp-item.active .mcp-item-desc > span { padding-top: 12px; opacity: 1; transition-delay: .1s; }
-/* script.js sets its offset and height to the selected item's text; it starts flush with the
-   top of the rule so no grey shows above it */
+/* script.js sizes both: the grey rule ends with the last item's text (no tail below it), the
+   white marker covers the selected item's text and starts flush with the rule's top */
+.mcp-rule { position: absolute; left: 0; top: 0; width: 1px; height: 0; background: rgba(255,255,255,.14); pointer-events: none; }
+.mcp-rule.ready { transition: height .6s cubic-bezier(.65, 0, .35, 1); }
 .mcp-indicator { position: absolute; left: 0; top: 0; width: 1px; height: 0; background: #fff; pointer-events: none; }
 .mcp-indicator.ready { transition: transform .6s cubic-bezier(.65, 0, .35, 1), height .6s cubic-bezier(.65, 0, .35, 1); }
 /* the picture sits inside a softly lit panel */
@@ -596,7 +598,7 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
   .mcp-frame { inset: 8%; border-radius: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mcp-indicator.ready, .mcp-item-desc, .mcp-item-desc > span, .mcp-slide { transition: none; }
+  .mcp-rule.ready, .mcp-indicator.ready, .mcp-item-desc, .mcp-item-desc > span, .mcp-slide { transition: none; }
 }
 
 /* ---------- partners (creator feedback) ---------- */
