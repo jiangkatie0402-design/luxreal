@@ -525,6 +525,9 @@ button { font-family: inherit; }
   border-radius: var(--radius-lg); border: 1px solid var(--border-2); background: var(--surface);
 }
 .skill-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* videos cut per language (the 3D set demo has its interface in Chinese or English) */
+video[data-lang-video="en"], html:lang(en) video[data-lang-video="zh"] { display: none; }
+html:lang(en) video[data-lang-video="en"] { display: block; }
 /* desktop scroll scene (script.js adds .skill-scene): the section becomes a tall track and its
    row is pinned mid-screen; the video arrives centred and large, then shrinks into its place on
    the left while the text comes in on the right. Transforms only, driven by scroll position. */

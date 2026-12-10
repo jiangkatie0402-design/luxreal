@@ -608,7 +608,9 @@ if (partnersFeature) {
 }
 // ---------- only decode the videos that are on screen ----------
 // looping clips otherwise keep playing after they scroll away, so several videos decode at once
+const pageLang = () => (document.documentElement.lang === 'en' ? 'en' : 'zh');
 function videoShouldPlay(video) {
+  if (video.dataset.langVideo) return video.dataset.langVideo === pageLang();
   const slide = video.closest('.adv3-slide');
   if (slide) return slide.classList.contains('active');
   if (video.classList.contains('showcase-video')) return video.classList.contains('active') && video.closest('.showcase-panel').classList.contains('active');
@@ -625,6 +627,16 @@ if ('IntersectionObserver' in window) {
   }, { threshold: 0.05 });
   document.querySelectorAll('video').forEach(video => videoIO.observe(video));
 }
+
+// language-specific videos: on a switch, pause the cut that went hidden and start the other
+// one if it is on screen
+document.addEventListener('lang:change', () => {
+  document.querySelectorAll('video[data-lang-video]').forEach(video => {
+    if (!videoShouldPlay(video)) { video.pause(); return; }
+    const r = video.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < window.innerHeight) video.play().catch(() => {});
+  });
+});
 
 // ---------- buffer every showcase clip before it is needed ----------
 // clips start as preload="metadata"; once the section is close, let all of them download so

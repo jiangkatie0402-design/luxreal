@@ -210,9 +210,14 @@
         </ul>
       </div>
       <div class="skill-media">
-        <video autoplay muted loop playsinline preload="metadata">
-          <source src="assets/skill-video-3.mp4" type="video/mp4">
-          <source src="assets/skill-video-3.webm" type="video/webm">
+        <!-- one cut per language: only the one matching the page language shows and plays -->
+        <video data-lang-video="zh" muted loop playsinline preload="metadata">
+          <source src="assets/skill-video-3-zh.mp4" type="video/mp4">
+          <source src="assets/skill-video-3-zh.webm" type="video/webm">
+        </video>
+        <video data-lang-video="en" muted loop playsinline preload="metadata">
+          <source src="assets/skill-video-3-en.mp4" type="video/mp4">
+          <source src="assets/skill-video-3-en.webm" type="video/webm">
         </video>
       </div>
     </div>
