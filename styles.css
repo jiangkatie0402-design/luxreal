@@ -955,7 +955,6 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
 
 /* ---------- FAQ: one thin-ruled list, no boxes; one answer open at a time ---------- */
 .faq-head { text-align: center; margin-bottom: var(--head-gap); }
-.faq-sub { color: var(--text-dim); margin-top: 12px; }
 .faq-list { max-width: 880px; margin: 0 auto; border-top: 1px solid var(--border); }
 .faq-item { border-bottom: 1px solid var(--border); }
 .faq-q {
@@ -1035,7 +1034,7 @@ html:lang(en) .showcase-info-tag, html:lang(en) .footer-col h4, html:lang(en) .e
 html:lang(en) .showcase-info-tag { font-size: 11px; color: rgba(255,255,255,.72); }
 html:lang(en) .footer-col h4 { font-size: 12px; }
 /* body copy at the 16px base */
-html:lang(en) .faq-a p, html:lang(en) .partners-sub, html:lang(en) .faq-sub, html:lang(en) .page-hero p { font-size: 16px; line-height: 1.7; }
+html:lang(en) .faq-a p, html:lang(en) .partners-sub, html:lang(en) .page-hero p { font-size: 16px; line-height: 1.7; }
 html:lang(en) .showcase-info-desc { font-size: 13px; }
 html:lang(en) .field input { font-size: 16px; } /* no iOS zoom on focus */
 /* wrap instead of truncating: English labels run longer than the Chinese ones */
