@@ -591,10 +591,10 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
 .mcp-rule.ready { transition: height .6s cubic-bezier(.65, 0, .35, 1); }
 .mcp-indicator { position: absolute; left: 0; top: 0; width: 1px; height: 0; background: #fff; pointer-events: none; }
 .mcp-indicator.ready { transition: transform .6s cubic-bezier(.65, 0, .35, 1), height .6s cubic-bezier(.65, 0, .35, 1); }
-/* the picture sits inside a softly lit panel */
+/* plain dark backing: the clip covers it, and nothing coloured can show at the rounded edge */
 .mcp-media {
   position: relative; align-self: start; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border);
-  background: radial-gradient(110% 90% at 100% 0%, rgba(26,122,248,.42), transparent 62%), linear-gradient(160deg, #0d1530, #070910 70%);
+  background: var(--surface);
 }
 /* the picture or clip fills the whole box; the box's own rounded corners clip it */
 .mcp-frame { position: absolute; inset: 0; overflow: hidden; background: var(--surface); }
