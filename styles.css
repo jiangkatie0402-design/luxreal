@@ -351,7 +351,7 @@ button { font-family: inherit; }
 .showcase-panel-sub { font-size: 13px; line-height: 1.4; color: rgba(255,255,255,.72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* clip intro (bottom-left) and next-clip button (bottom-right), only on the active panel;
    solid tint instead of backdrop blur so the playing video isn't re-blurred every frame */
-.showcase-infos { position: absolute; z-index: 2; left: 20px; bottom: 20px; display: grid; max-width: min(340px, calc(100% - 100px)); pointer-events: none; }
+.showcase-infos { position: absolute; z-index: 2; left: 20px; bottom: 20px; display: grid; max-width: min(420px, calc(100% - 100px)); pointer-events: none; }
 .showcase-info {
   grid-area: 1 / 1; justify-self: start; align-self: end;
   padding: 10px 14px; border-radius: 12px;
