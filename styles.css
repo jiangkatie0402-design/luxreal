@@ -574,8 +574,10 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
 .mcp-item:hover .mcp-item-title { color: var(--text-dim); }
 .mcp-item.active .mcp-item-title { color: #fff; }
 .mcp-item-desc { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
-.mcp-item-desc > span { overflow: hidden; min-height: 0; font-size: 14px; line-height: 1.75; color: var(--text-dim); opacity: 0; transition: opacity .3s ease; }
-.mcp-item-lead { display: block; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.88); }
+.mcp-item-desc > span { overflow: hidden; min-height: 0; font-size: 15px; line-height: 1.75; color: var(--text-dim); opacity: 0; transition: opacity .3s ease; }
+/* two sizes only: the 20px title, and 15px for everything under it; the line under the title
+   and the point labels stand out by colour, not size */
+.mcp-item-lead { display: block; color: #fff; }
 .mcp-item-text { display: block; margin-top: 8px; }
 .mcp-points { display: block; margin-top: 14px; }
 .mcp-point { display: block; }
