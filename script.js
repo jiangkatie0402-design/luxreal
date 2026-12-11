@@ -543,7 +543,20 @@ if (partnersCarousel) {
   const dotsBox = partnersCarousel.querySelector('.partners-dots');
   let dots = [], current = 0, timer = null, hovering = false, focused = false, paused = false;
   const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth) || 1;
-  const perView = () => Math.max(1, Math.round((track.clientWidth + 24) / step()));
+  const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
+  // cards that fit inside the padded content area (the ones peeking in the side padding don't count)
+  const perView = () => {
+    const cs = getComputedStyle(track);
+    const inner = track.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    return Math.max(1, Math.round((inner + gap()) / step()));
+  };
+  // a monogram for each card: the first letter of the name as it reads in the current language
+  const setInitials = () => cards.forEach(card => {
+    const name = card.querySelector('.partners-name').textContent.trim();
+    card.querySelector('.partners-avatar').textContent = Array.from(name)[0] || '';
+  });
+  setInitials();
+  document.addEventListener('lang:change', setInitials);
   const positions = () => Math.max(1, cards.length - perView() + 1);
   function buildDots() {
     const n = positions();
