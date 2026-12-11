@@ -543,7 +543,7 @@ if (partnersCarousel) {
   const dotsBox = partnersCarousel.querySelector('.partners-dots');
   let dots = [], current = 0, timer = null, hovering = false, focused = false, paused = false;
   const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth) || 1;
-  const perView = () => Math.max(1, Math.round((track.clientWidth + 24) / step()));
+  const perView = () => Math.max(1, Math.round((track.clientWidth + (parseFloat(getComputedStyle(track).columnGap) || 0)) / step()));
   const positions = () => Math.max(1, cards.length - perView() + 1);
   function buildDots() {
     const n = positions();

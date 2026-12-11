@@ -617,21 +617,24 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
 /* ---------- partners (creator feedback) ---------- */
 .partners-head { text-align: center; margin-bottom: var(--head-gap); }
 .partners-sub { color: var(--text-dim); margin-top: 12px; max-width: 560px; margin-left: auto; margin-right: auto; }
-/* a row of cards that scrolls sideways (snap to each card); three show at a time on desktop,
-   one and a bit on a phone. script.js moves it on and keeps the dots in step */
+/* a row of cards that scrolls sideways (snap to each card); four show at a time on a wide
+   screen (the section runs wider than the usual content column for this), three on a laptop,
+   two on a tablet, one and a bit on a phone. script.js moves it on and keeps the dots in step */
+#partners .container { max-width: 1400px; }
 .partners-track {
-  display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
   scrollbar-width: none; overscroll-behavior-x: contain; outline: none;
 }
 .partners-track::-webkit-scrollbar { display: none; }
 .partners-track:focus-visible { outline: 2px solid var(--blue-light); outline-offset: 4px; border-radius: var(--radius-lg); }
 .partners-card {
-  flex: 0 0 calc((100% - 48px) / 3); scroll-snap-align: start; margin: 0;
-  display: flex; flex-direction: column; padding: 32px 30px 30px;
+  flex: 0 0 calc((100% - 60px) / 4); scroll-snap-align: start; margin: 0;
+  display: flex; flex-direction: column; padding: 28px 26px 26px;
   border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface);
 }
 .partners-mark { display: block; height: 30px; font: 400 64px/1 Georgia, "Times New Roman", serif; color: var(--blue-light); }
-.partners-quote { margin: 14px 0 0; font-size: 16px; line-height: 1.8; color: #fff; }
+.partners-quote { margin: 14px 0 0; font-size: 15px; line-height: 1.8; color: #fff; }
+@media (max-width: 1280px) { .partners-card { flex-basis: calc((100% - 40px) / 3); } }
 .partners-card figcaption { margin-top: auto; padding-top: 28px; }
 .partners-name { display: block; font-size: 15px; font-weight: 600; color: #fff; }
 .partners-role { display: block; margin-top: 4px; font-size: 13px; color: var(--text-faint); }
@@ -643,7 +646,7 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
 .partners-dot:hover::before { background: rgba(255,255,255,.5); }
 .partners-dot.active::before { width: 20px; background: #fff; }
 .partners-dot:focus-visible { outline: 2px solid var(--blue-light); outline-offset: 0; border-radius: 6px; }
-@media (max-width: 1024px) { .partners-card { flex-basis: calc((100% - 24px) / 2); } }
+@media (max-width: 1024px) { .partners-card { flex-basis: calc((100% - 20px) / 2); } }
 @media (max-width: 640px) {
   /* run the row out to the screen edges so the next card peeks in from the right */
   .partners-track { gap: 14px; margin: 0 -20px; padding: 0 20px; scroll-padding: 0 20px; }
