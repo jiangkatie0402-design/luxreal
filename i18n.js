@@ -46,9 +46,6 @@ const EN = {
   '输入“主动降噪”卖点后，系统规划出这组声画反差镜头：牛仔戴上耳机前身处喧闹片场，戴上后环境声瞬间归零。': 'Given the selling point "active noise cancellation," the system planned a set of shots built on contrast between sound and picture: a cowboy stands on a noisy film set, puts on the headphones, and the background noise instantly drops to silence.',
   '适用于多分支互动影游与剧情向互动内容': 'For branching interactive films and story-driven interactive content',
   '在剧情里设置选择节点，分别生成「留在清晨」与「踏入裂缝」两段分支画面，观众做出选择后即可衔接不同结局。': 'Choice points are placed in the story, and two branches are generated: "Stay in the Morning" and "Step Into the Rift." Once viewers make a choice, each branch leads to a different ending.',
-  '东方神话': 'Eastern Mythology',
-  '《封神》': 'Fengshen',
-  '殷商城下战火未熄，神兽睁开双眼，一场人神之战就此拉开。': 'War still smolders below the walls of Shang. A divine beast opens its eyes, and the battle between gods and men begins.',
   '下一个视频': 'Next video',
   '互动影游': 'Interactive Films',
 
