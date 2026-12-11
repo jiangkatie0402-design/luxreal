@@ -128,7 +128,6 @@ const EN = {
   '用 LuxReal 把想法变成成片。': 'Turn your ideas into finished films with LuxReal.',
   '免费体验': 'Try It Free',
   '免费开始创作': 'Start Creating for Free',
-  '了解 LuxReal': 'About LuxReal',
 
   // footer
   'LuxReal 是新一代 AI 影像创作平台，为高端品牌打造电影质感的视觉内容。': 'LuxReal is a next-generation AI filmmaking platform that creates film-quality visuals for premium brands.',

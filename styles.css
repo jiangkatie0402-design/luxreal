@@ -941,7 +941,6 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
 .cta-wall-content .cta-btns { margin-top: 32px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 .btn-white { background: #fff; color: #0a0a0c; }
 .btn-white:hover { background: rgba(255,255,255,.88); transform: translateY(-1px); }
-.cta-wall-content .btn-ghost { background: rgba(8,9,11,.4); border-color: rgba(255,255,255,.35); color: #fff; }
 @media (max-width: 900px) {
   .cta-wall-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; inset: 0 -30px; }
   .cta-wall-col:nth-child(n+4) { display: none; }
