@@ -55,9 +55,12 @@ const EN = {
   '互动影游': 'Interactive Films',
 
   // capabilities
-  '输入一个创意灵感，即可完成影视级剧本框架。短剧 Agent 会梳理故事结构，完善角色弧线、场景与对白，拆解剧情节点与多线分支，并一键生成视觉提示词，直接衔接后续的视频创作。': 'Start from a single idea and get a film-grade script outline. Short Drama Agent shapes the story structure, character arcs, settings and dialogue, breaks the plot into beats and branching storylines, then generates visual prompts in one click, ready for video production.',
-  '为多片段的中长叙事而生。全能视频 Agent 统一规划整组分镜，让动作、站位与空间关系自然延续；关键镜头可提前预览确认，自动匹配片段，一键完成整组生成。': 'Built for multi-clip, long-form stories. All-in-One Video Agent plans the whole storyboard so action, blocking and space carry across every cut; preview key shots early, let it match the clips, and render the full set in one click.',
-  '在三维空间里先把戏走一遍。3D 片场还原人物、场景与空间关系，素材库自由组合，自定义相机与关键帧精准复现复杂运镜，一键输出预演视频，为 AI 生成提供清晰参考。': 'Walk the scene through in 3D first. 3D Set rebuilds characters, sets and spatial layout, mixes scene and motion libraries freely, and repeats complex camera moves exactly with custom cameras and keyframes, then exports a previs video as a clear guide for AI generation.',
+  '输入剧本，批量生成全剧': 'Drop in a script, generate the whole series',
+  '上传剧本或大纲，短剧 Agent 自动梳理角色设定、场景与对白，拆解为可编辑的 AI 故事板。确认分镜构图后一键批量生成，需要调整的镜头可以单独重做。': 'Upload a script or outline and Short Drama Agent sorts out the characters, scenes and dialogue, then breaks it all into an editable AI storyboard. Approve the shot compositions, generate everything in one batch, and redo any single shot that needs another pass.',
+  '从卖点到广告': 'From selling point to ad',
+  '无论是产品广告、品牌短片还是社媒营销视频，告诉 Agent 你想突出的卖点与目标，自动规划脚本，创作广告片。': 'Product ad, brand film or social video: tell the Agent the selling points and goals you want to land, and it plans the script and makes the ad.',
+  '精准控制运镜': 'Precise camera control',
+  '无需专业建模经验，像搭积木一样在三维空间拖放人物站位、布景与相机轨迹，提前预演角色动作与相机运镜。导出预演参考视频，为 AI 生成提供精准参考。': 'No 3D modeling experience needed. Drag character positions, set pieces and camera paths around a 3D space like building blocks, and rehearse performances and camera moves in advance. Export a previs video as a precise guide for AI generation.',
   '全能视频 Agent': 'All-in-One Video Agent',
   '3D 片场': '3D Set',
 

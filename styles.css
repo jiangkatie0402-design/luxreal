@@ -514,6 +514,7 @@ button { font-family: inherit; }
 .skill-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .48fr); gap: 72px; align-items: end; }
 .skill-text { order: 2; }
 .skill-name { font-family: var(--font-title); font-size: 21px; font-weight: 600; line-height: 1.4; letter-spacing: .02em; color: #fff; }
+.skill-tagline { margin-top: 6px; font-size: 17px; line-height: 1.5; color: rgba(255,255,255,.88); }
 .skill-desc { margin-top: 16px; font-size: 16.5px; line-height: 1.9; color: var(--text-dim); text-align: justify; }
 html:lang(en) .skill-desc { text-align: left; line-height: 1.75; } /* justified Latin text opens wide gaps */
 .skill-cta {
@@ -550,6 +551,7 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
 @media (max-width: 640px) {
   #scenarios .container, .skill-section .container { padding: 0 20px; }
   .skill-name { font-size: 19px; }
+  .skill-tagline { font-size: 16px; }
   .skill-desc { margin-top: 12px; font-size: 15.5px; line-height: 1.85; text-align: left; }
   .skill-cta { margin-top: 24px; font-size: 17px; }
 }
