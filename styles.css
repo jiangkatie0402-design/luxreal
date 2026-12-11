@@ -561,9 +561,9 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
 .mcp-head { text-align: center; margin-bottom: var(--head-gap); }
 .mcp-layout { display: grid; grid-template-columns: minmax(0, .6fr) minmax(0, 1fr); gap: 72px; align-items: start; }
 /* the list runs most of the picture's height, centred on it: three equal segments, text at the top of each */
-/* the list starts level with the picture inside the frame and keeps its top fixed while the
-   open item grows, so switching never shifts the titles above it */
-.mcp-list { position: relative; display: flex; flex-direction: column; align-self: start; margin-top: 4%; }
+/* the list sits centred on the picture; every item opens to about the same height, so
+   switching doesn't shift it */
+.mcp-list { position: relative; display: flex; flex-direction: column; align-self: center; }
 .mcp-list .mcp-item + .mcp-item { margin-top: 22px; }
 /* a thin rule runs down the list; one white marker slides along it to the selected item */
 .mcp-item {
@@ -574,14 +574,11 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
 .mcp-item:hover .mcp-item-title { color: var(--text-dim); }
 .mcp-item.active .mcp-item-title { color: #fff; }
 .mcp-item-desc { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
-/* three clear steps: a bold 22px title, a regular 15px line under it in soft white, and 13px
-   grey for the rest. Each point is its own small block, its name on one line and the words under it */
+/* three clear steps: a bold 22px title, a regular 15px line under it in soft white, and a
+   13px grey paragraph */
 .mcp-item-desc > span { overflow: hidden; min-height: 0; font-size: 13px; line-height: 1.85; color: var(--text-dim); text-wrap: pretty; opacity: 0; transition: opacity .3s ease; }
 .mcp-item-lead { display: block; font-size: 15px; font-weight: 400; line-height: 1.6; color: rgba(255,255,255,.88); }
 .mcp-item-text { display: block; margin-top: 10px; }
-.mcp-points { display: grid; gap: 12px; margin-top: 18px; }
-.mcp-point { display: block; }
-.mcp-point b { display: block; margin-bottom: 2px; font-weight: 500; color: #fff; }
 .mcp-item.active .mcp-item-desc { grid-template-rows: 1fr; }
 .mcp-item.active .mcp-item-desc > span { padding-top: 12px; opacity: 1; transition-delay: .1s; }
 /* script.js sizes both: the grey rule ends with the last item's text (no tail below it), the
