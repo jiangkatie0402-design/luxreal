@@ -531,17 +531,17 @@ if (mcpLayout) {
 // ---------- partners (creator feedback): featured quote that rotates ----------
 const partnersFeature = document.querySelector('.partners-feature');
 if (partnersFeature) {
-  const avatars = [...partnersFeature.querySelectorAll('.partners-avatar')];
+  const tabs = [...partnersFeature.querySelectorAll('.partners-tab')];
   const panes = [...partnersFeature.querySelectorAll('[data-partner-slide]')];
   let current = 0, timer = null, hovering = false, focused = false, paused = false;
   function showPartner(i) {
-    current = (i + avatars.length) % avatars.length;
-    avatars.forEach((a, k) => { a.classList.toggle('active', k === current); a.setAttribute('aria-selected', k === current ? 'true' : 'false'); });
+    current = (i + tabs.length) % tabs.length;
+    tabs.forEach((a, k) => { a.classList.toggle('active', k === current); a.setAttribute('aria-selected', k === current ? 'true' : 'false'); });
     panes.forEach(p => p.classList.toggle('active', p.dataset.partnerSlide === String(current)));
   }
-  // advance every 7s while the section is on screen and not hovered
-  const schedule = () => { clearInterval(timer); timer = setInterval(() => { if (!hovering && !focused && !paused && !motionOff()) showPartner(current + 1); }, 7000); };
-  avatars.forEach((a, k) => a.addEventListener('click', () => { showPartner(k); schedule(); }));
+  // advance every 10s (the quotes run long) while the section is on screen and not hovered
+  const schedule = () => { clearInterval(timer); timer = setInterval(() => { if (!hovering && !focused && !paused && !motionOff()) showPartner(current + 1); }, 10000); };
+  tabs.forEach((a, k) => a.addEventListener('click', () => { showPartner(k); schedule(); }));
   partnersFeature.addEventListener('mouseenter', () => { hovering = true; });
   partnersFeature.addEventListener('mouseleave', () => { hovering = false; });
   partnersFeature.addEventListener('focusin', () => { focused = true; });
