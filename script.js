@@ -529,8 +529,23 @@ if (mcpLayout) {
     ro.observe(mcpList);
     mcpItems.forEach(it => ro.observe(it.querySelector('.mcp-item-desc')));
   }
-  window.addEventListener('resize', placeMarker);
-  document.addEventListener('lang:change', placeMarker);
+  // the list is centred on the picture, and the items open to slightly different heights: keep
+  // room for the tallest one so the list stays put when another is picked
+  function reserveHeight() {
+    mcpList.style.minHeight = '';
+    const inner = mcpItems.map(it => it.querySelector('.mcp-item-desc > span'));
+    const open = inner[mcpCurrent];
+    const pad = parseFloat(getComputedStyle(open).paddingTop) || 0;
+    // scrollHeight is the full text height even while an item is closed; the open one includes its top padding
+    const tallest = Math.max(...inner.map(s => s.scrollHeight - (s === open ? pad : 0))) + pad;
+    const base = mcpList.offsetHeight - open.parentElement.offsetHeight;
+    mcpList.style.minHeight = `${Math.ceil(base + tallest)}px`;
+  }
+  const relayout = () => { reserveHeight(); placeMarker(); };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+  reserveHeight();
+  window.addEventListener('resize', relayout);
+  document.addEventListener('lang:change', relayout);
 }
 
 // ---------- partners (creator feedback): a row of cards that moves on by itself ----------
