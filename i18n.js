@@ -64,14 +64,27 @@ const EN = {
   '全能视频 Agent': 'All-in-One Video Agent',
   '3D 片场': '3D Set',
 
-  // MCP / CLI (placeholder copy)
-  '让你的 Agent 驱动 LuxReal，把创意批量变成视频': 'Let your Agent power LuxReal and turn ideas into videos at scale',
-  '高效批量生成': 'Efficient Batch Generation',
-  '一次生成多个版本测试风格，批量产出视频，全流程自动化。': 'Generate multiple versions at once to test styles, batch-produce videos and automate the whole production process.',
-  '多任务并行': 'Multi-Task Production',
-  '多个任务同时运行，后期批量对口型、切换语种。': 'Run multiple tasks at once, with batch lip sync and language swaps in post-production.',
-  '智能分析与生成': 'Smart Analysis & Generation',
-  '理解你的需求与趋势，自动生成制作方案，端到端管理项目。': 'Understands your needs and trends, generates production plans automatically and manages projects end to end.',
+  // core capabilities (tabbed list beside the picture)
+  '核心能力': 'Core Capabilities',
+  '无限画布': 'Infinite Canvas',
+  '你给方向，Agent 帮你操作画布': 'You set the direction, the Agent works the canvas',
+  '把灵感与参考图交给 Agent，AI 会自动编辑无限画布生成分镜素材并推进成片制作。你可以随时在同一画布内调整任意场景与镜头。': 'Hand your ideas and reference images to the Agent, and the AI edits the infinite canvas for you, generating storyboard material and moving the production toward a finished film. Adjust any scene or shot on the same canvas at any time.',
+  '智能镜头': 'Smart Shots',
+  '长片一致性的秘籍': 'The secret to consistency in long-form work',
+  '统一规划整组分镜，保持跨片段画面一致性。': 'Plan a whole set of storyboards together and keep the look consistent across clips.',
+  '预演关键镜头': 'Preview key shots',
+  '先预览并确认关键画面，再生成整组动态镜头，生成提前心里有数。': 'Preview and approve the key frames first, then generate the full set of moving shots, so you know what you’ll get before it renders.',
+  '修改局部镜头': 'Fix individual shots',
+  '局部画面需要调整时，只重做对应镜头，不用整段推翻重来。': 'When part of a scene needs work, redo just those shots instead of starting the whole sequence over.',
+  '团队协作': 'Team Collaboration',
+  '多人协同创作，项目资产统一管理': 'Create together, manage project assets in one place',
+  '在共享项目空间里协同制作，支持权限与积分额度管理，项目资产直接留存团队内。': 'Produce together in a shared project space with permission and credit controls, and keep every project asset within the team.',
+  '项目协作': 'Project collaboration',
+  '在同一画布项目里实时接力创作，让队友无缝接手后续分镜。': 'Pass work along in real time on the same canvas project, so teammates can pick up the next storyboards seamlessly.',
+  '积分管理': 'Credit management',
+  '按成员灵活设置积分上限，清晰追踪团队算力消耗。': 'Set credit limits per member and track the team’s compute usage clearly.',
+  '素材共享': 'Shared assets',
+  '角色设定、参考素材与成片片段全部留在项目空间，交接零损耗。': 'Character settings, references and finished clips all stay in the project space, so nothing is lost in handover.',
 
   // creators
   '创作者说': 'From Our Creators',
@@ -111,8 +124,9 @@ const EN = {
   '注册即可免费体验核心功能。需要更高清晰度、更长时长或团队协作时，可以升级到付费方案。': 'Sign up to try the core features for free. Upgrade to a paid plan when you need higher resolution, longer videos or team collaboration.',
 
   // closing CTA
-  '准备好开始你的创作了吗？': 'Ready to start creating?',
-  '一个人，也能拍出一部电影。': 'One person is all it takes to make a film.',
+  '准备好拍出你的下一部作品了吗？': 'Ready to make your next film?',
+  '用 LuxReal 把想法变成成片。': 'Turn your ideas into finished films with LuxReal.',
+  '免费体验': 'Try It Free',
   '免费开始创作': 'Start Creating for Free',
   '了解 LuxReal': 'About LuxReal',
 

@@ -486,7 +486,7 @@ if (skillSections.length) {
   document.addEventListener('lang:change', () => { if (sceneQuery.matches) onResize(); });
 }
 
-// ---------- MCP / CLI: three items, one picture each; a click selects one and it stays ----------
+// ---------- core capabilities (#mcp): three items, one picture each; a click selects one and it stays ----------
 // A single white marker rides the list's rule: it slides to the selected item and stretches to
 // cover that item's title and description, following the description as it opens.
 const mcpLayout = document.querySelector('.mcp-layout');
