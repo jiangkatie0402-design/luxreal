@@ -253,60 +253,49 @@
       <p class="partners-sub">他们用 LuxReal 完成了自己的作品，也想把真实的创作体验分享给你。</p>
     </div>
 
-    <!-- featured quote: the names on the left switch creators, their words on the right; the
-         section rotates on its own -->
-    <div class="partners-feature reveal">
-      <div class="partners-nav">
-        <div class="partners-tabs" role="tablist" aria-label="创作者">
-          <button class="partners-tab active" type="button" role="tab" aria-selected="true" data-partner="0">邵进</button>
-          <button class="partners-tab" type="button" role="tab" aria-selected="false" data-partner="1">瀚博金达</button>
-          <button class="partners-tab" type="button" role="tab" aria-selected="false" data-partner="2">追风少年团队</button>
-          <button class="partners-tab" type="button" role="tab" aria-selected="false" data-partner="3">李思思</button>
-          <button class="partners-tab" type="button" role="tab" aria-selected="false" data-partner="4">周远</button>
-          <button class="partners-tab" type="button" role="tab" aria-selected="false" data-partner="5">阿哲</button>
-          <button class="partners-tab" type="button" role="tab" aria-selected="false" data-partner="6">顾知行</button>
-        </div>
-        <button class="partners-pause" type="button" aria-label="暂停轮播" aria-pressed="false"><svg class="i-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></button>
+    <!-- testimonials: a horizontal row of cards that moves on by one card every few seconds;
+         the dots under it show where it is and jump there -->
+    <div class="partners-carousel reveal">
+      <div class="partners-track" role="region" aria-label="创作者" tabindex="0">
+        <figure class="partners-card">
+          <span class="partners-mark" aria-hidden="true">“</span>
+          <blockquote class="partners-quote">LuxReal 的“一键生成”模式大大降低了操作门槛，生成单条 15 秒视频仅耗时 6 分钟。在保证同等甚至更优成片质量的前提下，相比其他产品，我们用更短的耗时和更简单的操作就实现了高质量产出。</blockquote>
+          <figcaption><span class="partners-name">邵进</span><span class="partners-role">知名电影导演 · 琥珀影业团队</span></figcaption>
+        </figure>
+        <figure class="partners-card">
+          <span class="partners-mark" aria-hidden="true">“</span>
+          <blockquote class="partners-quote">LuxReal 的剧本解析和资产提取功能非常好用，尤其是资产生成的图片质量非常高。</blockquote>
+          <figcaption><span class="partners-name">瀚博金达</span><span class="partners-role">爆款短剧创作团队</span></figcaption>
+        </figure>
+        <figure class="partners-card">
+          <span class="partners-mark" aria-hidden="true">“</span>
+          <blockquote class="partners-quote">「智能镜头库」的功能很实用，配合 Seedance 2.0 出片非常稳定；团队可以多端登录，非常方便协作。</blockquote>
+          <figcaption><span class="partners-name">追风少年团队</span><span class="partners-role">新锐出海短剧工作室</span></figcaption>
+        </figure>
+        <figure class="partners-card">
+          <span class="partners-mark" aria-hidden="true">“</span>
+          <blockquote class="partners-quote">LuxReal 的全能视频 Agent 帮助我们的广告视频产能提升了 50%，同时把前期拍摄与制作成本降低了 30%。现在团队能更快地测试创意卖点，批量生成不同版本的镜头，用实际投放数据判断哪些创意值得加预算。</blockquote>
+          <figcaption><span class="partners-name">李思思</span><span class="partners-role">营销负责人 · 消费品牌</span></figcaption>
+        </figure>
+        <figure class="partners-card">
+          <span class="partners-mark" aria-hidden="true">“</span>
+          <blockquote class="partners-quote">用短剧 Agent 拆镜并锁定角色参考后，我们把单集短剧的制作周期从 5 天缩短到了 3 天。遇到打斗动作或人物表情不满意的镜头，直接单独重做，已经通过的镜头可以接着用。</blockquote>
+          <figcaption><span class="partners-name">周远</span><span class="partners-role">制片人 · 短剧工作室</span></figcaption>
+        </figure>
+        <figure class="partners-card">
+          <span class="partners-mark" aria-hidden="true">“</span>
+          <blockquote class="partners-quote">终于不用靠抽卡赌运气了。在 3D 片场先摆好站位和运镜，人物什么时候入画、镜头从哪边绕过去，都能在生成前定下来。</blockquote>
+          <figcaption><span class="partners-name">阿哲</span><span class="partners-role">独立导演</span></figcaption>
+        </figure>
+        <figure class="partners-card">
+          <span class="partners-mark" aria-hidden="true">“</span>
+          <blockquote class="partners-quote">LuxReal 让我们把各条剧情线放在同一个项目里。做后续镜头时可以沿用人物和场景参考，审片时也能顺着玩家的选择检查每个分支接得顺不顺。</blockquote>
+          <figcaption><span class="partners-name">顾知行</span><span class="partners-role">制作人 · 互动影游工作室</span></figcaption>
+        </figure>
       </div>
-      <div class="partners-text">
-        <span class="partners-mark" aria-hidden="true">“</span>
-        <div class="partners-slides">
-          <div class="partners-slide active" data-partner-slide="0">
-            <p class="partners-quote">LuxReal 的“一键生成”模式大大降低了操作门槛，生成单条 15 秒视频仅耗时 6 分钟。在保证同等甚至更优成片质量的前提下，相比其他产品，我们用更短的耗时和更简单的操作就实现了高质量产出。</p>
-            <p class="partners-name">邵进</p>
-            <p class="partners-role">知名电影导演 · 琥珀影业团队</p>
-          </div>
-          <div class="partners-slide" data-partner-slide="1">
-            <p class="partners-quote">LuxReal 的剧本解析和资产提取功能非常好用，尤其是资产生成的图片质量非常高。</p>
-            <p class="partners-name">瀚博金达</p>
-            <p class="partners-role">爆款短剧创作团队</p>
-          </div>
-          <div class="partners-slide" data-partner-slide="2">
-            <p class="partners-quote">「智能镜头库」的功能很实用，配合 Seedance 2.0 出片非常稳定；团队可以多端登录，非常方便协作。</p>
-            <p class="partners-name">追风少年团队</p>
-            <p class="partners-role">新锐出海短剧工作室</p>
-          </div>
-          <div class="partners-slide" data-partner-slide="3">
-            <p class="partners-quote">LuxReal 的全能视频 Agent 帮助我们的广告视频产能提升了 50%，同时把前期拍摄与制作成本降低了 30%。现在团队能更快地测试创意卖点，批量生成不同版本的镜头，用实际投放数据判断哪些创意值得加预算。</p>
-            <p class="partners-name">李思思</p>
-            <p class="partners-role">营销负责人 · 消费品牌</p>
-          </div>
-          <div class="partners-slide" data-partner-slide="4">
-            <p class="partners-quote">用短剧 Agent 拆镜并锁定角色参考后，我们把单集短剧的制作周期从 5 天缩短到了 3 天。遇到打斗动作或人物表情不满意的镜头，直接单独重做，已经通过的镜头可以接着用。</p>
-            <p class="partners-name">周远</p>
-            <p class="partners-role">制片人 · 短剧工作室</p>
-          </div>
-          <div class="partners-slide" data-partner-slide="5">
-            <p class="partners-quote">终于不用靠抽卡赌运气了。在 3D 片场先摆好站位和运镜，人物什么时候入画、镜头从哪边绕过去，都能在生成前定下来。</p>
-            <p class="partners-name">阿哲</p>
-            <p class="partners-role">独立导演</p>
-          </div>
-          <div class="partners-slide" data-partner-slide="6">
-            <p class="partners-quote">LuxReal 让我们把各条剧情线放在同一个项目里。做后续镜头时可以沿用人物和场景参考，审片时也能顺着玩家的选择检查每个分支接得顺不顺。</p>
-            <p class="partners-name">顾知行</p>
-            <p class="partners-role">制作人 · 互动影游工作室</p>
-          </div>
-        </div>
+      <div class="partners-controls">
+        <div class="partners-dots"></div>
+        <button class="partners-pause" type="button" aria-label="暂停轮播" aria-pressed="false"><svg class="i-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></button>
       </div>
     </div>
   </div>

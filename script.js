@@ -528,36 +528,60 @@ if (mcpLayout) {
   document.addEventListener('lang:change', placeMarker);
 }
 
-// ---------- partners (creator feedback): featured quote that rotates ----------
-const partnersFeature = document.querySelector('.partners-feature');
-if (partnersFeature) {
-  const tabs = [...partnersFeature.querySelectorAll('.partners-tab')];
-  const panes = [...partnersFeature.querySelectorAll('[data-partner-slide]')];
-  let current = 0, timer = null, hovering = false, focused = false, paused = false;
-  function showPartner(i) {
-    current = (i + tabs.length) % tabs.length;
-    tabs.forEach((a, k) => { a.classList.toggle('active', k === current); a.setAttribute('aria-selected', k === current ? 'true' : 'false'); });
-    panes.forEach(p => p.classList.toggle('active', p.dataset.partnerSlide === String(current)));
+// ---------- partners (creator feedback): a row of cards that moves on by itself ----------
+// Every 5s the row moves one card to the right (back to the start after the last); the dots
+// show the position and jump there. It holds while hovered, focused or touched, or paused.
+const partnersCarousel = document.querySelector('.partners-carousel');
+if (partnersCarousel) {
+  const track = partnersCarousel.querySelector('.partners-track');
+  const cards = [...track.querySelectorAll('.partners-card')];
+  const dotsBox = partnersCarousel.querySelector('.partners-dots');
+  let dots = [], current = 0, timer = null, hovering = false, focused = false, paused = false;
+  const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth) || 1;
+  const perView = () => Math.max(1, Math.round((track.clientWidth + 24) / step()));
+  const positions = () => Math.max(1, cards.length - perView() + 1);
+  function buildDots() {
+    const n = positions();
+    if (dots.length === n) return;
+    dotsBox.replaceChildren();
+    dots = Array.from({ length: n }, (_, i) => {
+      const d = document.createElement('button');
+      d.type = 'button'; d.className = 'partners-dot'; d.setAttribute('aria-label', `${i + 1} / ${n}`);
+      d.addEventListener('click', () => { go(i); schedule(); });
+      dotsBox.appendChild(d);
+      return d;
+    });
+    current = Math.min(current, n - 1);
+    markDot();
   }
-  // advance every 10s (the quotes run long) while the section is on screen and not hovered
-  const schedule = () => { clearInterval(timer); timer = setInterval(() => { if (!hovering && !focused && !paused && !motionOff()) showPartner(current + 1); }, 10000); };
-  tabs.forEach((a, k) => a.addEventListener('click', () => { showPartner(k); schedule(); }));
-  partnersFeature.addEventListener('mouseenter', () => { hovering = true; });
-  partnersFeature.addEventListener('mouseleave', () => { hovering = false; });
-  partnersFeature.addEventListener('focusin', () => { focused = true; });
-  partnersFeature.addEventListener('focusout', e => { if (!partnersFeature.contains(e.relatedTarget)) focused = false; });
+  function markDot() { dots.forEach((d, i) => { d.classList.toggle('active', i === current); d.setAttribute('aria-current', i === current ? 'true' : 'false'); }); }
+  function go(i) { current = (i + positions()) % positions(); track.scrollTo({ left: current * step() }); markDot(); }
+  // swiping or scrolling by hand moves the dots with it
+  let scrollIdle = null;
+  track.addEventListener('scroll', () => {
+    clearTimeout(scrollIdle);
+    scrollIdle = setTimeout(() => { current = Math.min(positions() - 1, Math.round(track.scrollLeft / step())); markDot(); }, 80);
+  }, { passive: true });
+  const schedule = () => { clearInterval(timer); timer = setInterval(() => { if (!hovering && !focused && !paused && !motionOff()) go(current + 1); }, 5000); };
+  partnersCarousel.addEventListener('mouseenter', () => { hovering = true; });
+  partnersCarousel.addEventListener('mouseleave', () => { hovering = false; });
+  partnersCarousel.addEventListener('focusin', () => { focused = true; });
+  partnersCarousel.addEventListener('focusout', e => { if (!partnersCarousel.contains(e.relatedTarget)) focused = false; });
+  track.addEventListener('touchstart', () => { hovering = true; }, { passive: true });
+  track.addEventListener('touchend', () => { setTimeout(() => { hovering = false; }, 3000); }, { passive: true });
   // English layout: a visible pause control for the rotation
-  const partnersPause = partnersFeature.querySelector('.partners-pause');
+  const partnersPause = partnersCarousel.querySelector('.partners-pause');
   const syncPartnersPause = () => {
     partnersPause.setAttribute('aria-pressed', paused ? 'true' : 'false');
     partnersPause.setAttribute('aria-label', paused ? '继续轮播' : '暂停轮播');
     if (window.luxI18n) luxI18n.apply(partnersPause.parentElement);
   };
   if (partnersPause) partnersPause.addEventListener('click', () => { paused = !paused; syncPartnersPause(); });
+  window.addEventListener('resize', () => { buildDots(); go(current); });
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) schedule(); else clearInterval(timer); }), { threshold: 0.3 }).observe(partnersFeature);
+    new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) schedule(); else clearInterval(timer); }), { threshold: 0.3 }).observe(partnersCarousel);
   } else schedule();
-  showPartner(0);
+  buildDots();
 }
 // ---------- only decode the videos that are on screen ----------
 // looping clips otherwise keep playing after they scroll away, so several videos decode at once
