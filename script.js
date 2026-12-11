@@ -513,6 +513,11 @@ if (mcpLayout) {
     mcpCurrent = i;
     mcpItems.forEach((it, k) => { it.classList.toggle('active', k === i); it.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
     mcpSlides.forEach((s, k) => s.classList.toggle('active', k === i));
+    // a slide that is a clip starts from the top when picked and stops when another is
+    mcpSlides.forEach(s => {
+      if (s.tagName !== 'VIDEO') return;
+      if (s.classList.contains('active')) { s.currentTime = 0; s.play().catch(() => {}); } else s.pause();
+    });
     placeMarker();
   }));
   placeMarker();
@@ -591,6 +596,7 @@ function videoShouldPlay(video) {
   const slide = video.closest('.adv3-slide');
   if (slide) return slide.classList.contains('active');
   if (video.classList.contains('showcase-video')) return video.classList.contains('active') && video.closest('.showcase-panel').classList.contains('active');
+  if (video.classList.contains('mcp-slide')) return video.classList.contains('active');
   if (video.classList.contains('hero-bg-video')) return video.classList.contains('active') && !document.documentElement.classList.contains('hero-paused');
   return video.autoplay;
 }
