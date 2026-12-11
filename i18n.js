@@ -29,7 +29,7 @@ const EN = {
   '中文': 'English',
 
   // hero
-  '线上影视工业化，从 LuxReal 开始': 'Studio-grade film production, fully online. It starts with LuxReal.',
+  '创作自由，生产有序。支持故事板拆镜、3D 控镜与资产跨镜复用，高效交付 AI 影视、营销视频与互动影游作品。': 'Create freely, produce in order. Storyboard shot breakdowns, 3D camera control and assets reused across shots help you deliver AI films, marketing videos and interactive games, fast.',
   '暂停背景视频': 'Pause background video',
   '播放背景视频': 'Play background video',
 
@@ -218,7 +218,7 @@ const EN = {
   '如果你对本隐私政策有任何疑问或建议，欢迎通过以下方式联系我们：': 'If you have any questions or suggestions about this policy, get in touch:',
 };
 const EN_HTML = {
-  'hero-title': 'Pro-Grade AI Film Agent',
+  'hero-title': 'From Script to Screen,<br>the AI Studio Built for Scale',
   'about-title': 'We believe that <em class="serif grad-text">authenticity</em><br>is the highest form of beauty',
   'about-cta': 'Let’s redefine<br>brand filmmaking together',
 };

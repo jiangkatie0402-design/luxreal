@@ -233,15 +233,12 @@ button { font-family: inherit; }
 .hero-cinematic-title {
   position: relative;
   font-family: "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 600; font-style: normal; color: #fff;
-  font-size: clamp(36px, 4vw, 64px); white-space: nowrap; letter-spacing: 0.02em; line-height: 1.1; margin-bottom: 16px;
+  font-size: clamp(36px, 4vw, 64px); white-space: nowrap; letter-spacing: 0.02em; line-height: 1.25; margin-bottom: 16px;
   text-shadow: 0 2px 16px rgba(0,0,0,.5), 0 1px 4px rgba(0,0,0,.4);
-}
-.hero-serif {
-  font-family: inherit; font-style: normal; font-weight: inherit; font-size: 1em; margin: 0 0.08em;
 }
 .hero-cinematic-sub {
   font-size: clamp(15px, 1.25vw, 20px); letter-spacing: 0.02em; color: rgba(255,255,255,.82); font-weight: 400;
-  margin-top: 20px;
+  margin: 20px auto 0; max-width: 46em; line-height: 1.7; text-wrap: balance;
 }
 .pill-cta {
   display: inline-flex; align-items: center; justify-content: center;
@@ -1066,8 +1063,10 @@ html:lang(en) .partners-pause:hover { color: var(--text); border-color: var(--bo
 .hero-pause[aria-pressed="true"] .i-pause, .partners-pause[aria-pressed="true"] .i-pause { display: none; }
 
 @media (max-width: 640px) {
-  /* the English headline is longer: let it wrap instead of overflowing a phone screen */
-  html:lang(en) .hero-cinematic-title { white-space: normal; font-size: 40px; }
+  /* two lines on a phone: the second Chinese line has to clear both edges; the longer English
+     headline is allowed to wrap */
+  .hero-cinematic-title { font-size: 30px; }
+  html:lang(en) .hero-cinematic-title { white-space: normal; font-size: 36px; }
   html:lang(en) .hero-pause { right: 16px; bottom: 16px; }
   html:lang(en) .faq-a p { font-size: 15px; }
 }
