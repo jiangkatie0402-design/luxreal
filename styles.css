@@ -629,7 +629,8 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
 .partners-track::-webkit-scrollbar { display: none; }
 .partners-track:focus-visible { outline: 2px solid var(--blue-light); outline-offset: 4px; border-radius: var(--radius-lg); }
 /* frosted card: a soft blue glow from the corner behind the quote mark, a light-catching top
-   edge, a faint blue haze at the foot and a low shadow */
+   edge, a faint blue haze at the foot, a 3px glassy edge underneath (like the slabs in the
+   demo clips) and a low shadow */
 .partners-card {
   flex: 0 0 calc((100% - 60px) / 4); scroll-snap-align: start; margin: 0;
   display: flex; flex-direction: column; padding: 28px 26px 26px;
@@ -638,7 +639,7 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
     radial-gradient(120% 80% at 0% 0%, rgba(26,122,248,.18), transparent 60%),
     linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015) 55%, rgba(26,122,248,.07)),
     #111216;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 20px 40px -24px rgba(0,0,0,.6);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 3px 0 -1px rgba(120,160,255,.16), 0 4px 0 -1px rgba(0,0,0,.6), 0 22px 40px -22px rgba(0,0,0,.7);
 }
 .partners-mark { display: block; height: 30px; font: 400 64px/1 Georgia, "Times New Roman", serif; color: var(--blue-light); }
 .partners-quote { margin: 14px 0 0; font-size: 15px; line-height: 1.8; color: #fff; }
