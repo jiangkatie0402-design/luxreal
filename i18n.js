@@ -29,7 +29,7 @@ const EN = {
   '中文': 'English',
 
   // hero
-  '创作自由，生产有序。支持故事板拆镜、3D 控镜与资产跨镜复用，高效交付 AI 影视、营销视频与互动影游作品。': 'Create freely. Produce seamlessly. Break scripts into storyboards, control shots in 3D, and reuse assets across every shot to deliver AI films, marketing videos, and interactive films with ease.',
+  '高效交付 AI 影视、营销视频与互动影游作品。': 'Deliver AI films, marketing videos, and interactive films with ease.',
   '暂停背景视频': 'Pause background video',
   '播放背景视频': 'Play background video',
 
