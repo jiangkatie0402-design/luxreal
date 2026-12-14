@@ -623,57 +623,80 @@ if (mcpLayout) {
 }
 
 // ---------- partners (creator feedback): a row of cards that moves on by itself ----------
-// Every 2s the row moves one card to the right (back to the start after the last); the dots
-// show the position and jump there. It holds while hovered, focused or touched, or paused.
+// Every 1.5s the row moves one card to the right, always in the same direction: a copy of the
+// cards trails the last one, and when the row reaches the copy of the first card it jumps back to
+// the real one without a visible change. One dot per creator shows the position and jumps there.
+// It holds while hovered, focused or touched, or paused.
 const partnersCarousel = document.querySelector('.partners-carousel');
 if (partnersCarousel) {
   const track = partnersCarousel.querySelector('.partners-track');
   const cards = [...track.querySelectorAll('.partners-card')];
+  const n = cards.length;
   const dotsBox = partnersCarousel.querySelector('.partners-dots');
-  let dots = [], current = 0, timer = null, hovering = false, focused = false, paused = false;
+  let current = 0, timer = null, hovering = false, focused = false, paused = false;
   const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth) || 1;
-  const perView = () => Math.max(1, Math.round((track.clientWidth + (parseFloat(getComputedStyle(track).columnGap) || 0)) / step()));
-  const positions = () => Math.max(1, cards.length - perView() + 1);
-  function buildDots() {
-    const n = positions();
-    if (dots.length === n) return;
-    dotsBox.replaceChildren();
-    dots = Array.from({ length: n }, (_, i) => {
-      const d = document.createElement('button');
-      d.type = 'button'; d.className = 'partners-dot'; d.setAttribute('aria-label', `${i + 1} / ${n}`);
-      d.addEventListener('click', () => { go(i); schedule(); });
-      dotsBox.appendChild(d);
-      return d;
+  // the trailing copy (rebuilt after a language switch, so it always reads like the originals)
+  function buildClones() {
+    track.querySelectorAll('.partners-card.is-clone').forEach(c => c.remove());
+    cards.forEach(c => {
+      const k = c.cloneNode(true);
+      k.classList.add('is-clone'); k.setAttribute('aria-hidden', 'true');
+      track.appendChild(k);
     });
-    current = Math.min(current, n - 1);
-    markDot();
   }
+  buildClones();
+  const dots = cards.map((_, i) => {
+    const d = document.createElement('button');
+    d.type = 'button'; d.className = 'partners-dot'; d.setAttribute('aria-label', `${i + 1} / ${n}`);
+    d.addEventListener('click', () => { go(i); schedule(); });
+    dotsBox.appendChild(d);
+    return d;
+  });
   function markDot() { dots.forEach((d, i) => { d.classList.toggle('active', i === current); d.setAttribute('aria-current', i === current ? 'true' : 'false'); }); }
   // our own slide (about 0.3s, easing out) instead of the browser's smooth scroll, which is
   // slower; snapping is paused while it runs so it doesn't fight the animation
   let slideFrame = 0;
-  function slideTo(left) {
+  function slideTo(left, done) {
     cancelAnimationFrame(slideFrame);
-    const from = track.scrollLeft, dist = Math.min(left, track.scrollWidth - track.clientWidth) - from;
-    if (Math.abs(dist) < 1 || motionOff()) { track.scrollLeft = from + dist; return; }
-    const t0 = performance.now(), dur = 320;
+    const from = track.scrollLeft, dist = left - from;
+    const finish = () => { track.style.scrollSnapType = ''; track.style.scrollBehavior = ''; if (done) done(); };
+    if (Math.abs(dist) < 1 || motionOff()) { track.scrollLeft = left; finish(); return; }
+    const t0 = performance.now(), dur = 300;
     track.style.scrollSnapType = 'none'; track.style.scrollBehavior = 'auto';
     const tick = now => {
       const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
       track.scrollLeft = from + dist * e;
-      if (k < 1) slideFrame = requestAnimationFrame(tick);
-      else { track.style.scrollSnapType = ''; track.style.scrollBehavior = ''; }
+      if (k < 1) slideFrame = requestAnimationFrame(tick); else finish();
     };
     slideFrame = requestAnimationFrame(tick);
   }
-  function go(i) { current = (i + positions()) % positions(); slideTo(current * step()); markDot(); }
-  // swiping or scrolling by hand moves the dots with it
+  // jump without animation (snapping briefly off, so it lands exactly)
+  function jumpTo(left) {
+    track.style.scrollSnapType = 'none'; track.style.scrollBehavior = 'auto';
+    track.scrollLeft = left;
+    track.style.scrollSnapType = ''; track.style.scrollBehavior = '';
+  }
+  function go(i) {
+    if (i >= n) {
+      // forward past the last card: slide onto the copy of the first, then swap back to the real one
+      current = 0; markDot();
+      slideTo(n * step(), () => jumpTo(0));
+      return;
+    }
+    current = (i + n) % n; markDot();
+    slideTo(current * step());
+  }
+  // swiping or scrolling by hand moves the dots with it (and wraps back out of the copy)
   let scrollIdle = null;
   track.addEventListener('scroll', () => {
     clearTimeout(scrollIdle);
-    scrollIdle = setTimeout(() => { current = Math.min(positions() - 1, Math.round(track.scrollLeft / step())); markDot(); }, 80);
+    scrollIdle = setTimeout(() => {
+      let idx = Math.round(track.scrollLeft / step());
+      if (idx >= n) { jumpTo(track.scrollLeft - n * step()); idx -= n; }
+      current = Math.max(0, Math.min(n - 1, idx)); markDot();
+    }, 80);
   }, { passive: true });
-  const schedule = () => { clearInterval(timer); timer = setInterval(() => { if (!hovering && !focused && !paused && !motionOff()) go(current + 1); }, 2000); };
+  const schedule = () => { clearInterval(timer); timer = setInterval(() => { if (!hovering && !focused && !paused && !motionOff()) go(current + 1); }, 1500); };
   partnersCarousel.addEventListener('mouseenter', () => { hovering = true; });
   partnersCarousel.addEventListener('mouseleave', () => { hovering = false; });
   partnersCarousel.addEventListener('focusin', () => { focused = true; });
@@ -688,11 +711,12 @@ if (partnersCarousel) {
     if (window.luxI18n) luxI18n.apply(partnersPause.parentElement);
   };
   if (partnersPause) partnersPause.addEventListener('click', () => { paused = !paused; syncPartnersPause(); });
-  window.addEventListener('resize', () => { buildDots(); go(current); });
+  window.addEventListener('resize', () => jumpTo(current * step()));
+  document.addEventListener('lang:change', () => { buildClones(); jumpTo(current * step()); });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) schedule(); else clearInterval(timer); }), { threshold: 0.3 }).observe(partnersCarousel);
   } else schedule();
-  buildDots();
+  markDot();
 }
 // ---------- only decode the videos that are on screen ----------
 // looping clips otherwise keep playing after they scroll away, so several videos decode at once
