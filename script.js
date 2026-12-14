@@ -215,7 +215,7 @@ if (heroPauseBtn && heroBgVideos.length) {
 }
 
 // ---------- hero: the beast leaps in front of the title ----------
-// Each frame of the beast clips (.hero-seq: the leap and the idle clip after it) is 1920x1632: the 1920x1080 picture on top and a
+// Each frame of the beast clip (.hero-seq) is 1920x1632: the 1920x1080 picture on top and a
 // 960x540 matte of the beast at y=1088 (16px-aligned so compression doesn't bleed picture
 // into it). The <video> is sized so only the picture shows; while it plays, a WebGL canvas
 // above all the hero text redraws just the matted pixels from the same frame, darkened by the
@@ -228,7 +228,7 @@ if (heroSeqs.length && heroFg) {
   // paws reach picture row ~426: about where the centred title's glyphs start, so they graze it.
   // On the way up the beast stays behind the text; it comes in front from the apex frame
   // (data-front-from), where it is entirely above the title and clear of the subtitle and CTA,
-  // so the swap itself can't be seen. The idle clip that follows keeps it in front throughout.
+  // so the swap itself can't be seen.
   const frontFrom = v => parseFloat(v.dataset.frontFrom || '0');
   const heroBox = heroSeqs[0].parentElement;
   const geo = { left: 0, top: 0, w: 0, h: 0, picW: PIC_W, picH: PIC_H };
