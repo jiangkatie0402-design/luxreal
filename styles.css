@@ -661,10 +661,11 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
   flex: 0 0 calc((100% - 60px) / 4); scroll-snap-align: start; margin: 0;
   display: flex; flex-direction: column; padding: 28px 26px 26px;
   border: 1px solid rgba(120,160,255,.12); border-radius: var(--radius-lg);
+  /* one light source: a blue glow from the top-left fading into a cool dark base (a white haze
+     or a second blue tint on top of it turned the far side a muddy grey) */
   background:
-    radial-gradient(120% 80% at 0% 0%, rgba(26,122,248,.18), transparent 60%),
-    linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015) 55%, rgba(26,122,248,.07)),
-    #111216;
+    radial-gradient(120% 90% at 0% 0%, rgba(26,122,248,.16), rgba(26,122,248,0) 65%),
+    #121419;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 3px 0 -1px rgba(120,160,255,.16), 0 4px 0 -1px rgba(0,0,0,.6), 0 22px 40px -22px rgba(0,0,0,.7);
 }
 .partners-mark { display: block; height: 30px; font: 400 64px/1 Georgia, "Times New Roman", serif; color: var(--blue-light); }
