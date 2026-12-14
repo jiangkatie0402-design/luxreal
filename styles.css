@@ -32,13 +32,14 @@
   /* type scale: every text on the site uses one of these six sizes */
   --fs-display: clamp(36px, 3.9vw, 56px); /* the page's main headline */
   --fs-h2:      clamp(30px, 3.1vw, 44px); /* section titles */
+  --fs-feature: 28px;                     /* the name beside a full-screen feature video */
   --fs-h3:      22px;                     /* titles inside a section: a capability, a use case, a list item */
   --fs-lead:    17px;                     /* a line under a title, FAQ questions */
   --fs-body:    15px;                     /* paragraphs, quotes, buttons */
   --fs-small:   13px;                     /* labels, roles, navigation, footer */
 }
 @media (max-width: 640px) {
-  :root { --fs-h3: 20px; --fs-lead: 16px; }
+  :root { --fs-feature: 24px; --fs-h3: 20px; --fs-lead: 16px; }
 }
 
 /* both files are subset to the characters used on the site (~49KB each) */
@@ -526,13 +527,14 @@ button { font-family: inherit; }
    on its bottom edge */
 .skill-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .48fr); gap: 72px; align-items: stretch; }
 .skill-text { order: 2; display: flex; flex-direction: column; align-items: flex-start; }
-/* two sizes only (the bold 22px name, 15px regular for every line under it); the name, pitch
-   and paragraph sit one even step apart (14px margins read as the same ~24px gap once each
-   line's leading is counted), and colour does the rest: white lines, grey paragraph */
-.skill-text { --caption-gap: 14px; }
-.skill-name { font-family: var(--font-title); font-size: var(--fs-h3); font-weight: 600; line-height: 1.35; letter-spacing: .01em; color: #fff; }
+/* three steps: the bold 28px name, its 17px pitch in near-white, then the 15px grey paragraph.
+   The name and pitch read as one unit (about 16px of visible space between them); the paragraph
+   stands one larger step away (about 28px), twice its own line spacing. The name's top is
+   pulled up by its leading so its letters line up with the video's top edge. */
+.skill-text { --caption-gap: 16px; }
+.skill-name { margin-top: -4px; font-family: var(--font-title); font-size: var(--fs-feature); font-weight: 600; line-height: 1.3; letter-spacing: .01em; color: #fff; }
 .skill-tagline, .skill-desc, .skill-cta { margin-top: var(--caption-gap); font-size: var(--fs-body); font-weight: 400; line-height: 1.8; }
-.skill-tagline { color: rgba(255,255,255,.72); }
+.skill-tagline { margin-top: 9px; font-size: var(--fs-lead); line-height: 1.5; color: rgba(255,255,255,.9); }
 .skill-cta { margin-top: auto; }
 /* Chinese paragraphs break after their first clause; English keeps a wider measure */
 .skill-desc { max-width: 21em; color: var(--text-dim); text-wrap: pretty; }
@@ -571,7 +573,7 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
 }
 @media (max-width: 640px) {
   #scenarios .container, .skill-section .container { padding: 0 20px; }
-  .skill-text { --caption-gap: 12px; }
+  .skill-text { --caption-gap: 14px; }
 }
 
 /* ---------- core capabilities (#mcp): list on the left, picture on the right ---------- */
