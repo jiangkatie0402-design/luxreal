@@ -586,6 +586,7 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
 #mcp.mcp-scene > .container {
   position: sticky; top: 68px; height: calc(100svh - 68px);
   display: flex; flex-direction: column; justify-content: center;
+  padding-bottom: 32px; /* sits a little above centre */
 }
 .mcp-layout { display: grid; grid-template-columns: minmax(0, .6fr) minmax(0, 1fr); gap: 72px; align-items: start; }
 /* the list runs most of the picture's height, centred on it: three equal segments, text at the top of each */
