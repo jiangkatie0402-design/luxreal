@@ -521,9 +521,9 @@ button { font-family: inherit; }
 /* ---------- core capabilities: one section per skill ---------- */
 /* these sections run wider than the site's 1200px content column, like the use cases */
 #scenarios .container, .skill-section .container { max-width: 1560px; padding: 0 56px; }
-/* demo video on the left; on the right a small caption sits in the bottom corner, its last line
-   level with the video's bottom edge: a name, one paragraph and a link to start creating */
-.skill-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .48fr); gap: 72px; align-items: end; }
+/* demo video on the left; on the right a small caption centred on the video's height: a name,
+   one paragraph and a link to start creating */
+.skill-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .48fr); gap: 72px; align-items: center; }
 .skill-text { order: 2; }
 /* one simple system: two sizes only (the bold 22px name, the same as the titles in the capability list below, 15px regular for every line under it),
    one gap (20px) between every block, and colour does the rest: white lines, grey paragraph */
