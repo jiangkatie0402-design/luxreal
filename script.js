@@ -704,7 +704,7 @@ function videoShouldPlay(video) {
   if (video.classList.contains('showcase-video')) return video.classList.contains('active') && video.closest('.showcase-panel').classList.contains('active');
   if (video.classList.contains('mcp-slide')) return video.classList.contains('active');
   if (video.classList.contains('hero-bg-video')) return video.classList.contains('active') && !document.documentElement.classList.contains('hero-paused');
-  return video.autoplay;
+  return video.autoplay || 'autoplay' in video.dataset;
 }
 if ('IntersectionObserver' in window) {
   const videoIO = new IntersectionObserver((entries) => {
@@ -727,21 +727,42 @@ document.addEventListener('lang:change', () => {
   });
 });
 
-// ---------- buffer every showcase clip before it is needed ----------
-// clips start as preload="metadata"; once the section is close, let all of them download so
-// switching with the tab or next button plays from buffer instead of stalling mid-download
-const showcaseSection = document.getElementById('scenarios');
-if (showcaseSection && showcaseVideos.length) {
-  const bufferAll = () => showcaseVideos.forEach(video => { video.preload = 'auto'; });
-  if ('IntersectionObserver' in window) {
-    const preloadIO = new IntersectionObserver((entries) => {
-      if (entries.some(entry => entry.isIntersecting)) { bufferAll(); preloadIO.disconnect(); }
-    }, { rootMargin: '800px 0px' });
-    preloadIO.observe(showcaseSection);
-  } else {
-    bufferAll();
-  }
+// ---------- load the videos in the order they are needed ----------
+// Only the first hero clip downloads with the page; the other two hero clips follow one after
+// the other once it can play through. Every other clip waits (preload="none", showing its
+// poster frame) until the hero sequence is buffered and its section is within about a screen
+// of the viewport, so clips below the fold never compete with the hero for bandwidth. A clip
+// that scrolls into view earlier starts loading at once (play() fetches it).
+function loadVideo(video) {
+  if (video.preload === 'auto') return;
+  video.preload = 'auto';
+  if (video.readyState === 0) video.load();
 }
+const whenPlayable = (video, fn, ms) => {
+  let done = false;
+  const go = () => { if (!done) { done = true; fn(); } };
+  if (video.readyState >= 4) go(); else video.addEventListener('canplaythrough', go, { once: true });
+  setTimeout(go, ms); // don't hold everything else back on a slow connection
+};
+const heroClips = [...document.querySelectorAll('.hero-bg-video')];
+const laterVideos = [...document.querySelectorAll('video')].filter(v => !heroClips.includes(v));
+function loadNearbyVideos() {
+  const wanted = v => !v.dataset.langVideo || v.dataset.langVideo === pageLang();
+  if (!('IntersectionObserver' in window)) { laterVideos.filter(wanted).forEach(loadVideo); return; }
+  const nearIO = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting && wanted(e.target)) { loadVideo(e.target); nearIO.unobserve(e.target); }
+  }), { rootMargin: '100% 0px' });
+  laterVideos.forEach(v => nearIO.observe(v));
+  // the other language's cut loads when the page switches to it
+  document.addEventListener('lang:change', () => laterVideos.filter(v => v.dataset.langVideo && wanted(v)).forEach(v => { nearIO.unobserve(v); loadVideo(v); }));
+}
+// each hero clip is fetched once the one before it can play through; then the rest of the page
+const loadHeroChain = i => {
+  if (i >= heroClips.length) { loadNearbyVideos(); return; }
+  loadVideo(heroClips[i]);
+  whenPlayable(heroClips[i], () => loadHeroChain(i + 1), 4000);
+};
+if (heroClips.length) loadHeroChain(0); else loadNearbyVideos();
 
 // ---------- closing CTA wall: only animate while on screen ----------
 const ctaWall = document.querySelector('.cta-wall');
