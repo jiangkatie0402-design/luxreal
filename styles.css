@@ -536,21 +536,22 @@ button { font-family: inherit; }
    start about 24px below the video's top edge, so the text doesn't press against it. */
 .skill-text { --caption-gap: 16px; }
 .skill-name { margin-top: 20px; font-family: var(--font-title); font-size: var(--fs-feature); font-weight: 600; line-height: 1.3; letter-spacing: .01em; color: #fff; }
-.skill-tagline, .skill-desc, .skill-cta { margin-top: var(--caption-gap); font-size: var(--fs-body); font-weight: 400; line-height: 1.8; }
+.skill-tagline, .skill-desc { margin-top: var(--caption-gap); font-size: var(--fs-body); font-weight: 400; line-height: 1.8; }
+.skill-cta { font-size: var(--fs-body); }
 .skill-tagline { margin-top: 9px; font-size: var(--fs-lead); line-height: 1.5; color: rgba(255,255,255,.9); }
 .skill-cta { margin-top: auto; }
 /* Chinese paragraphs break after their first clause; English keeps a wider measure */
 .skill-desc { max-width: 21em; color: var(--text-dim); text-wrap: pretty; }
 html:lang(en) .skill-desc { max-width: 26em; }
 .skill-cta {
-  display: inline-flex; align-items: center; gap: 10px; padding: 0;
-  border: none; background: none; font-family: inherit; color: #fff; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; padding: 10px 26px;
+  border: none; border-radius: 100px; background: #fff; color: #0a0a0c;
+  font-family: inherit; font-weight: 600; line-height: 1.2; letter-spacing: .02em; cursor: pointer;
+  transition: background .25s var(--ease), transform .25s var(--ease);
 }
-.skill-cta i { display: grid; place-items: center; width: 28px; height: 28px; background: var(--blue); transition: background .2s var(--ease); }
-.skill-cta svg { transition: transform .25s var(--ease); }
-.skill-cta:hover i { background: var(--blue-light); }
-.skill-cta:hover svg { transform: translate(2px, -2px); }
-.skill-cta:focus-visible { outline: 2px solid var(--blue-light); outline-offset: 4px; }
+/* the same white pill as the hero's CTA, one size smaller */
+.skill-cta:hover { background: rgba(255,255,255,.86); transform: translateY(-2px); }
+.skill-cta:focus-visible { outline: 2px solid var(--blue-light); outline-offset: 3px; }
 .skill-media {
   position: relative; aspect-ratio: 16 / 9; overflow: hidden;
   border-radius: var(--radius-lg); border: 1px solid var(--border-2); background: var(--surface);
@@ -1045,7 +1046,7 @@ html:lang(en) .showcase-panel-title { font-weight: 600; letter-spacing: -0.01em;
 html:lang(en) .partners-quote { letter-spacing: 0; line-height: 1.65; }
 html:lang(en) .faq-q { letter-spacing: -0.005em; }
 html:lang(en) .modal-title { font-weight: 600; letter-spacing: -0.02em; }
-html:lang(en) .btn, html:lang(en) .pill-cta { letter-spacing: 0; }
+html:lang(en) .btn, html:lang(en) .pill-cta, html:lang(en) .skill-cta { letter-spacing: 0; }
 /* labels */
 html:lang(en) .showcase-info-tag, html:lang(en) .footer-col h4, html:lang(en) .eyebrow, html:lang(en) .privacy-updated {
   font-weight: 500; text-transform: uppercase; letter-spacing: .1em;
