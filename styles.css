@@ -571,6 +571,14 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
 /* ---------- core capabilities (#mcp): list on the left, picture on the right ---------- */
 #mcp .container { max-width: 1560px; padding: 0 56px; }
 .mcp-head { text-align: center; margin-bottom: var(--head-gap); }
+/* desktop scroll scene (script.js adds .mcp-scene): the section becomes a tall track whose title,
+   list and picture stay pinned while scrolling steps through the three items, about two thirds
+   of a screen each, before the page moves on */
+#mcp.mcp-scene { height: calc(100svh + 200vh); padding-bottom: 0; }
+#mcp.mcp-scene > .container {
+  position: sticky; top: 68px; height: calc(100svh - 68px);
+  display: flex; flex-direction: column; justify-content: center;
+}
 .mcp-layout { display: grid; grid-template-columns: minmax(0, .6fr) minmax(0, 1fr); gap: 72px; align-items: start; }
 /* the list runs most of the picture's height, centred on it: three equal segments, text at the top of each */
 /* the list sits centred on the picture; every item opens to about the same height, so

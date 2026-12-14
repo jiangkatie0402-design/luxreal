@@ -486,7 +486,10 @@ if (skillSections.length) {
   document.addEventListener('lang:change', () => { if (sceneQuery.matches) onResize(); });
 }
 
-// ---------- core capabilities (#mcp): three items, one picture each; a click selects one and it stays ----------
+// ---------- core capabilities (#mcp): three items, one picture each ----------
+// On desktop the section is a scroll track pinned mid-screen: scrolling steps through the items
+// one by one, then the page moves on. Elsewhere (phones, short screens, reduced motion) a click
+// selects an item and it stays.
 // A single white marker rides the list's rule: it slides to the selected item and stretches to
 // cover that item's title and description, following the description as it opens.
 const mcpLayout = document.querySelector('.mcp-layout');
@@ -509,7 +512,8 @@ if (mcpLayout) {
     marker.style.height = `${Math.max(0, textBottom(item) - item.offsetTop)}px`;
     rule.style.height = `${textBottom(mcpItems[mcpItems.length - 1])}px`;
   }
-  mcpItems.forEach((item, i) => item.addEventListener('click', () => {
+  function selectItem(i) {
+    if (i === mcpCurrent && mcpItems[i].classList.contains('active')) return;
     mcpCurrent = i;
     mcpItems.forEach((it, k) => { it.classList.toggle('active', k === i); it.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
     mcpSlides.forEach((s, k) => s.classList.toggle('active', k === i));
@@ -519,6 +523,45 @@ if (mcpLayout) {
       if (s.classList.contains('active')) { s.currentTime = 0; s.play().catch(() => {}); } else s.pause();
     });
     placeMarker();
+  }
+
+  // scroll-driven stepping
+  const mcpSection = document.getElementById('mcp');
+  const mcpQuery = window.matchMedia('(min-width: 1025px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)');
+  const stage = () => window.innerHeight - 68;
+  // which item the scroll position stands on: the track is split into equal parts, one per item
+  const itemAtScroll = () => {
+    const r = mcpSection.getBoundingClientRect();
+    const track = r.height - stage();
+    const p = track > 0 ? Math.min(0.999, Math.max(0, (68 - r.top) / track)) : 0;
+    return Math.floor(p * mcpItems.length);
+  };
+  // the scroll position that shows item i: the middle of its part of the track
+  const scrollForItem = i => {
+    const top = mcpSection.getBoundingClientRect().top + window.scrollY;
+    const track = mcpSection.offsetHeight - stage();
+    return top - 68 + track * (i + 0.5) / mcpItems.length;
+  };
+  let lockUntil = 0, mcpTicking = false;
+  const onMcpScroll = () => {
+    if (mcpTicking) return;
+    mcpTicking = true;
+    requestAnimationFrame(() => { mcpTicking = false; if (Date.now() > lockUntil) selectItem(itemAtScroll()); });
+  };
+  function setMcpMode() {
+    const on = mcpQuery.matches;
+    mcpSection.classList.toggle('mcp-scene', on);
+    window.removeEventListener('scroll', onMcpScroll);
+    if (on) { window.addEventListener('scroll', onMcpScroll, { passive: true }); selectItem(itemAtScroll()); }
+  }
+  // a click on an item: in the scroll scene, glide to that item's place (the items passed on the
+  // way don't flash by); otherwise just select it
+  mcpItems.forEach((item, i) => item.addEventListener('click', () => {
+    selectItem(i);
+    if (mcpSection.classList.contains('mcp-scene')) {
+      lockUntil = Date.now() + 900;
+      window.scrollTo({ top: scrollForItem(i), behavior: 'smooth' });
+    }
   }));
   placeMarker();
   requestAnimationFrame(() => { marker.classList.add('ready'); rule.classList.add('ready'); }); // no slide on first paint
@@ -542,6 +585,8 @@ if (mcpLayout) {
     mcpList.style.minHeight = `${Math.ceil(base + tallest)}px`;
   }
   const relayout = () => { reserveHeight(); placeMarker(); };
+  setMcpMode();
+  if (mcpQuery.addEventListener) mcpQuery.addEventListener('change', setMcpMode);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
   reserveHeight();
   window.addEventListener('resize', relayout);
@@ -549,7 +594,7 @@ if (mcpLayout) {
 }
 
 // ---------- partners (creator feedback): a row of cards that moves on by itself ----------
-// Every 5s the row moves one card to the right (back to the start after the last); the dots
+// Every 3s the row moves one card to the right (back to the start after the last); the dots
 // show the position and jump there. It holds while hovered, focused or touched, or paused.
 const partnersCarousel = document.querySelector('.partners-carousel');
 if (partnersCarousel) {
@@ -582,7 +627,7 @@ if (partnersCarousel) {
     clearTimeout(scrollIdle);
     scrollIdle = setTimeout(() => { current = Math.min(positions() - 1, Math.round(track.scrollLeft / step())); markDot(); }, 80);
   }, { passive: true });
-  const schedule = () => { clearInterval(timer); timer = setInterval(() => { if (!hovering && !focused && !paused && !motionOff()) go(current + 1); }, 5000); };
+  const schedule = () => { clearInterval(timer); timer = setInterval(() => { if (!hovering && !focused && !paused && !motionOff()) go(current + 1); }, 3000); };
   partnersCarousel.addEventListener('mouseenter', () => { hovering = true; });
   partnersCarousel.addEventListener('mouseleave', () => { hovering = false; });
   partnersCarousel.addEventListener('focusin', () => { focused = true; });
