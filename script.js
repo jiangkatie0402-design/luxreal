@@ -729,10 +729,11 @@ document.addEventListener('lang:change', () => {
 
 // ---------- load the videos in the order they are needed ----------
 // Only the first hero clip downloads with the page; the other two hero clips follow one after
-// the other once it can play through. Every other clip waits (preload="none", showing its
-// poster frame) until the hero sequence is buffered and its section is within about a screen
-// of the viewport, so clips below the fold never compete with the hero for bandwidth. A clip
-// that scrolls into view earlier starts loading at once (play() fetches it).
+// the other once the one before can play through. Then every other clip downloads in the
+// background, one at a time in page order, so each is usually ready before it is scrolled to.
+// Until then it shows its poster frame (preload="none"). A clip that comes within about a
+// screen of the viewport jumps the queue, and one that scrolls into view loads at once
+// (play() fetches it).
 function loadVideo(video) {
   if (video.preload === 'auto') return;
   video.preload = 'auto';
@@ -746,23 +747,33 @@ const whenPlayable = (video, fn, ms) => {
 };
 const heroClips = [...document.querySelectorAll('.hero-bg-video')];
 const laterVideos = [...document.querySelectorAll('video')].filter(v => !heroClips.includes(v));
-function loadNearbyVideos() {
-  const wanted = v => !v.dataset.langVideo || v.dataset.langVideo === pageLang();
-  if (!('IntersectionObserver' in window)) { laterVideos.filter(wanted).forEach(loadVideo); return; }
-  const nearIO = new IntersectionObserver(entries => entries.forEach(e => {
-    if (e.isIntersecting && wanted(e.target)) { loadVideo(e.target); nearIO.unobserve(e.target); }
-  }), { rootMargin: '100% 0px' });
-  laterVideos.forEach(v => nearIO.observe(v));
+const wantedVideo = v => !v.dataset.langVideo || v.dataset.langVideo === pageLang();
+function loadLaterVideos() {
+  // background queue, in page order
+  const queue = () => {
+    const next = laterVideos.find(v => wantedVideo(v) && v.preload !== 'auto');
+    if (!next) return;
+    loadVideo(next);
+    whenPlayable(next, queue, 8000);
+  };
+  queue();
+  // clips close to the viewport go first
+  if ('IntersectionObserver' in window) {
+    const nearIO = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting && wantedVideo(e.target)) { loadVideo(e.target); nearIO.unobserve(e.target); }
+    }), { rootMargin: '100% 0px' });
+    laterVideos.forEach(v => nearIO.observe(v));
+  }
   // the other language's cut loads when the page switches to it
-  document.addEventListener('lang:change', () => laterVideos.filter(v => v.dataset.langVideo && wanted(v)).forEach(v => { nearIO.unobserve(v); loadVideo(v); }));
+  document.addEventListener('lang:change', () => laterVideos.filter(v => v.dataset.langVideo && wantedVideo(v)).forEach(loadVideo));
 }
 // each hero clip is fetched once the one before it can play through; then the rest of the page
 const loadHeroChain = i => {
-  if (i >= heroClips.length) { loadNearbyVideos(); return; }
+  if (i >= heroClips.length) { loadLaterVideos(); return; }
   loadVideo(heroClips[i]);
   whenPlayable(heroClips[i], () => loadHeroChain(i + 1), 4000);
 };
-if (heroClips.length) loadHeroChain(0); else loadNearbyVideos();
+if (heroClips.length) loadHeroChain(0); else loadLaterVideos();
 
 // ---------- closing CTA wall: only animate while on screen ----------
 const ctaWall = document.querySelector('.cta-wall');
