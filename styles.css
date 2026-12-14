@@ -521,25 +521,22 @@ button { font-family: inherit; }
 /* ---------- core capabilities: one section per skill ---------- */
 /* these sections run wider than the site's 1200px content column, like the use cases */
 #scenarios .container, .skill-section .container { max-width: 1560px; padding: 0 56px; }
-/* demo video on the left; on the right a small caption centred on the video's height: a name,
-   one paragraph and a link to start creating */
-.skill-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .48fr); gap: 72px; align-items: center; }
-.skill-text { order: 2; }
-/* one simple system: two sizes only (the bold 22px name, the same as the titles in the capability list below, 15px regular for every line under it),
-   one gap (20px) between every block, and colour does the rest: white lines, grey paragraph */
-.skill-text { --caption-gap: 20px; }
+/* demo video on the left; on the right a caption as tall as the video: the name, its one-line
+   pitch under it and one paragraph from the video's top edge, and the link to start creating
+   on its bottom edge */
+.skill-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .48fr); gap: 72px; align-items: stretch; }
+.skill-text { order: 2; display: flex; flex-direction: column; align-items: flex-start; }
+/* two sizes only (the bold 22px name, 15px regular for every line under it); the name, pitch
+   and paragraph sit one even step apart (14px margins read as the same ~24px gap once each
+   line's leading is counted), and colour does the rest: white lines, grey paragraph */
+.skill-text { --caption-gap: 14px; }
 .skill-name { font-family: var(--font-title); font-size: var(--fs-h3); font-weight: 600; line-height: 1.35; letter-spacing: .01em; color: #fff; }
 .skill-tagline, .skill-desc, .skill-cta { margin-top: var(--caption-gap); font-size: var(--fs-body); font-weight: 400; line-height: 1.8; }
-/* the name and its one-line pitch share a line, split by a short thin upright rule; if the
-   line can't fit, the pitch drops under the name */
-.skill-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; row-gap: 4px; }
-.skill-head .skill-tagline { position: relative; margin-top: 0; padding-left: 15px; color: rgba(255,255,255,.72); }
-.skill-head .skill-tagline::before {
-  content: ''; position: absolute; left: 0; top: 50%; width: 1px; height: 14px; margin-top: -7px; background: rgba(255,255,255,.3);
-}
-.skill-head.stacked .skill-tagline { padding-left: 0; flex-basis: 100%; } /* on its own line under the name */
-.skill-head.stacked .skill-tagline::before { display: none; }
-.skill-desc { max-width: 26em; color: var(--text-dim); text-wrap: pretty; }
+.skill-tagline { color: rgba(255,255,255,.72); }
+.skill-cta { margin-top: auto; }
+/* Chinese paragraphs break after their first clause; English keeps a wider measure */
+.skill-desc { max-width: 21em; color: var(--text-dim); text-wrap: pretty; }
+html:lang(en) .skill-desc { max-width: 26em; }
 .skill-cta {
   display: inline-flex; align-items: center; gap: 10px; padding: 0;
   border: none; background: none; font-family: inherit; color: #fff; cursor: pointer;
@@ -570,10 +567,11 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
 @media (max-width: 1024px) {
   #scenarios .container, .skill-section .container { padding: 0 32px; }
   .skill-row { grid-template-columns: 1fr; gap: 28px; } /* stacked: the caption under the video */
+  .skill-cta { margin-top: 20px; } /* no video height to push it down to */
 }
 @media (max-width: 640px) {
   #scenarios .container, .skill-section .container { padding: 0 20px; }
-  .skill-text { --caption-gap: 16px; }
+  .skill-text { --caption-gap: 12px; }
 }
 
 /* ---------- core capabilities (#mcp): list on the left, picture on the right ---------- */
