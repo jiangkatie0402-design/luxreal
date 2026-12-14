@@ -608,18 +608,16 @@ if (mcpLayout) {
   document.addEventListener('lang:change', relayout);
 }
 
-// ---------- partners (creator feedback): a row of cards that moves on by itself ----------
-// Every 1.5s the row moves one card to the right, always in the same direction: a copy of the
-// cards trails the last one, and when the row reaches the copy of the first card it jumps back to
-// the real one without a visible change.
-// It holds while hovered, focused or touched, or paused.
+// ---------- partners (creator feedback): a row of cards that glides on by itself ----------
+// The CSS animation does the moving (see .partners-track); this only appends the copy of the
+// cards it loops through, sets the duration for a steady speed whatever the screen width, and
+// holds the row while it is hovered, focused or touched, paused, or off screen.
 const partnersCarousel = document.querySelector('.partners-carousel');
 if (partnersCarousel) {
   const track = partnersCarousel.querySelector('.partners-track');
   const cards = [...track.querySelectorAll('.partners-card')];
-  const n = cards.length;
-  let current = 0, timer = null, hovering = false, focused = false, paused = false;
-  const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth) || 1;
+  const GLIDE_SPEED = 70; // px per second
+  let hovering = false, focused = false, touching = false, paused = false;
   // the trailing copy (rebuilt after a language switch, so it always reads like the originals)
   function buildClones() {
     track.querySelectorAll('.partners-card.is-clone').forEach(c => c.remove());
@@ -629,70 +627,30 @@ if (partnersCarousel) {
       track.appendChild(k);
     });
   }
-  buildClones();
-  // our own slide (about 0.3s, easing out) instead of the browser's smooth scroll, which is
-  // slower; snapping is paused while it runs so it doesn't fight the animation
-  let slideFrame = 0;
-  function slideTo(left, done) {
-    cancelAnimationFrame(slideFrame);
-    const from = track.scrollLeft, dist = left - from;
-    const finish = () => { track.style.scrollSnapType = ''; track.style.scrollBehavior = ''; if (done) done(); };
-    if (Math.abs(dist) < 1 || motionOff()) { track.scrollLeft = left; finish(); return; }
-    const t0 = performance.now(), dur = 300;
-    track.style.scrollSnapType = 'none'; track.style.scrollBehavior = 'auto';
-    const tick = now => {
-      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-      track.scrollLeft = from + dist * e;
-      if (k < 1) slideFrame = requestAnimationFrame(tick); else finish();
-    };
-    slideFrame = requestAnimationFrame(tick);
-  }
-  // jump without animation (snapping briefly off, so it lands exactly)
-  function jumpTo(left) {
-    track.style.scrollSnapType = 'none'; track.style.scrollBehavior = 'auto';
-    track.scrollLeft = left;
-    track.style.scrollSnapType = ''; track.style.scrollBehavior = '';
-  }
-  function go(i) {
-    if (i >= n) {
-      // forward past the last card: slide onto the copy of the first, then swap back to the real one
-      current = 0;
-      slideTo(n * step(), () => jumpTo(0));
-      return;
-    }
-    current = (i + n) % n;
-    slideTo(current * step());
-  }
-  // swiping or scrolling by hand updates the position (and wraps back out of the copy)
-  let scrollIdle = null;
-  track.addEventListener('scroll', () => {
-    clearTimeout(scrollIdle);
-    scrollIdle = setTimeout(() => {
-      let idx = Math.round(track.scrollLeft / step());
-      if (idx >= n) { jumpTo(track.scrollLeft - n * step()); idx -= n; }
-      current = Math.max(0, Math.min(n - 1, idx));
-    }, 80);
-  }, { passive: true });
-  const schedule = () => { clearInterval(timer); timer = setInterval(() => { if (!hovering && !focused && !paused && !motionOff()) go(current + 1); }, 1500); };
-  partnersCarousel.addEventListener('mouseenter', () => { hovering = true; });
-  partnersCarousel.addEventListener('mouseleave', () => { hovering = false; });
-  partnersCarousel.addEventListener('focusin', () => { focused = true; });
-  partnersCarousel.addEventListener('focusout', e => { if (!partnersCarousel.contains(e.relatedTarget)) focused = false; });
-  track.addEventListener('touchstart', () => { hovering = true; }, { passive: true });
-  track.addEventListener('touchend', () => { setTimeout(() => { hovering = false; }, 3000); }, { passive: true });
-  // English layout: a visible pause control for the rotation
+  const setSpeed = () => { track.style.setProperty('--glide-dur', `${(track.scrollWidth / 2 / GLIDE_SPEED).toFixed(1)}s`); };
+  const hold = () => partnersCarousel.classList.toggle('is-held', hovering || focused || touching || paused || motionOff());
+  buildClones(); setSpeed(); hold();
+  partnersCarousel.addEventListener('mouseenter', () => { hovering = true; hold(); });
+  partnersCarousel.addEventListener('mouseleave', () => { hovering = false; hold(); });
+  partnersCarousel.addEventListener('focusin', () => { focused = true; hold(); });
+  partnersCarousel.addEventListener('focusout', e => { if (!partnersCarousel.contains(e.relatedTarget)) { focused = false; hold(); } });
+  let touchTimer = null;
+  track.addEventListener('touchstart', () => { clearTimeout(touchTimer); touching = true; hold(); }, { passive: true });
+  track.addEventListener('touchend', () => { touchTimer = setTimeout(() => { touching = false; hold(); }, 3000); }, { passive: true });
+  // English layout: a visible pause control for the motion
   const partnersPause = partnersCarousel.querySelector('.partners-pause');
   const syncPartnersPause = () => {
     partnersPause.setAttribute('aria-pressed', paused ? 'true' : 'false');
     partnersPause.setAttribute('aria-label', paused ? '继续轮播' : '暂停轮播');
     if (window.luxI18n) luxI18n.apply(partnersPause.parentElement);
   };
-  if (partnersPause) partnersPause.addEventListener('click', () => { paused = !paused; syncPartnersPause(); });
-  window.addEventListener('resize', () => jumpTo(current * step()));
-  document.addEventListener('lang:change', () => { buildClones(); jumpTo(current * step()); });
+  if (partnersPause) partnersPause.addEventListener('click', () => { paused = !paused; syncPartnersPause(); hold(); });
+  window.addEventListener('resize', setSpeed);
+  document.addEventListener('lang:change', () => { buildClones(); setSpeed(); hold(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setSpeed);
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) schedule(); else clearInterval(timer); }), { threshold: 0.3 }).observe(partnersCarousel);
-  } else schedule();
+    new IntersectionObserver(entries => entries.forEach(e => partnersCarousel.classList.toggle('is-offscreen', !e.isIntersecting))).observe(partnersCarousel);
+  }
 }
 // ---------- only decode the videos that are on screen ----------
 // looping clips otherwise keep playing after they scroll away, so several videos decode at once

@@ -660,18 +660,32 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
    screen (the section runs wider than the usual content column for this), three on a laptop,
    two on a tablet, one and a bit on a phone. script.js moves it on */
 #partners .container { max-width: 1400px; }
-.partners-track {
-  display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
-  scrollbar-width: none; overscroll-behavior-x: contain; outline: none;
-  padding-bottom: 24px; margin-bottom: -24px; /* room for the cards' shadow, which the scroller would clip */
+/* the row glides left at a steady pace: the cards and a copy of them sit in one long track that
+   a CSS animation slides by exactly one set, then starts over (the copy is then where the
+   originals were, so the loop has no seam). It is a transform, so it runs on the GPU and stays
+   smooth while the page is busy loading or decoding video. The carousel clips sideways only,
+   so the cards' shadows still show below. */
+.partners-carousel {
+  container-type: inline-size; overflow-x: clip;
+  padding-bottom: 28px; margin-bottom: -28px; /* keeps the cards' edge and shadow inside the mask */
+  /* cards fade in and out at the two edges instead of being sliced off */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent);
 }
-.partners-track::-webkit-scrollbar { display: none; }
+.partners-track {
+  display: flex; width: max-content; outline: none; will-change: transform;
+  animation: partners-glide var(--glide-dur, 40s) linear infinite;
+}
+@keyframes partners-glide { to { transform: translateX(-50%); } }
+.partners-carousel.is-held .partners-track, .partners-carousel.is-offscreen .partners-track { animation-play-state: paused; }
 .partners-track:focus-visible { outline: 2px solid var(--blue-light); outline-offset: 4px; border-radius: var(--radius-lg); }
 /* frosted card: a soft blue glow from the corner behind the quote mark, a light-catching top
    edge, a faint blue haze at the foot, a 3px glassy edge underneath (like the slabs in the
    demo clips) and a low shadow */
+/* widths come from the carousel's width (cq units), since the track itself is as wide as its
+   content; a right margin instead of a flex gap keeps the two halves of the track equal */
 .partners-card {
-  flex: 0 0 calc((100% - 60px) / 4); scroll-snap-align: start; margin: 0;
+  flex: 0 0 calc((100cqw - 60px) / 4); margin: 0 20px 0 0;
   display: flex; flex-direction: column; padding: 28px 26px 26px;
   border: 1px solid rgba(120,160,255,.12); border-radius: var(--radius-lg);
   /* one light source: a blue glow from the top-left fading into a cool dark base (a white haze
@@ -683,20 +697,28 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
 }
 .partners-mark { display: block; height: 30px; font: 400 64px/1 Georgia, "Times New Roman", serif; color: var(--blue-light); }
 .partners-quote { margin: 14px 0 0; font-size: var(--fs-body); line-height: 1.8; color: #fff; }
-@media (max-width: 1280px) { .partners-card { flex-basis: calc((100% - 40px) / 3); } }
+@media (max-width: 1280px) { .partners-card { flex-basis: calc((100cqw - 40px) / 3); } }
 .partners-card figcaption { margin-top: auto; padding-top: 28px; }
 .partners-name { display: block; font-size: var(--fs-body); font-weight: 600; color: #fff; }
 .partners-role { display: block; margin-top: 4px; font-size: var(--fs-small); color: var(--text-faint); }
 /* only the English layout shows a control row (the pause button) under the cards */
 .partners-controls { display: none; margin-top: 32px; align-items: center; justify-content: center; }
 html:lang(en) .partners-controls { display: flex; }
-@media (max-width: 1024px) { .partners-card { flex-basis: calc((100% - 20px) / 2); } }
+@media (max-width: 1024px) { .partners-card { flex-basis: calc((100cqw - 20px) / 2); } }
 @media (max-width: 640px) {
   /* run the row out to the screen edges so the next card peeks in from the right */
-  .partners-track { gap: 14px; margin: 0 -20px; padding: 0 20px; scroll-padding: 0 20px; }
-  .partners-card { flex-basis: 86%; padding: 26px 22px 24px; }
+  .partners-carousel {
+    margin: 0 -20px -28px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 20px), transparent);
+  }
+  .partners-card { flex-basis: 78cqw; margin-right: 14px; padding: 26px 22px 24px; }
 }
-@media (prefers-reduced-motion: reduce) { .partners-track { scroll-behavior: auto; } }
+/* reduced motion: no glide; the row scrolls sideways by hand instead */
+@media (prefers-reduced-motion: reduce) {
+  .partners-carousel { overflow-x: auto; scrollbar-width: none; }
+  .partners-track { animation: none; }
+}
 
 /* ---------- features ---------- */
 .feature-row { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 60px; align-items: center; padding: 70px 0; border-top: 1px solid var(--border); }
