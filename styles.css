@@ -530,7 +530,15 @@ button { font-family: inherit; }
 .skill-text { --caption-gap: 20px; }
 .skill-name { font-family: var(--font-title); font-size: var(--fs-h3); font-weight: 600; line-height: 1.35; letter-spacing: .01em; color: #fff; }
 .skill-tagline, .skill-desc, .skill-cta { margin-top: var(--caption-gap); font-size: var(--fs-body); font-weight: 400; line-height: 1.8; }
-.skill-tagline { color: #fff; }
+/* the name and its one-line pitch share a line, split by a short thin upright rule; if the
+   line can't fit, the pitch drops under the name */
+.skill-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 14px; row-gap: 4px; }
+.skill-head .skill-tagline { position: relative; margin-top: 0; padding-left: 15px; color: rgba(255,255,255,.72); }
+.skill-head .skill-tagline::before {
+  content: ''; position: absolute; left: 0; top: 50%; width: 1px; height: 14px; margin-top: -7px; background: rgba(255,255,255,.3);
+}
+.skill-head.stacked .skill-tagline { padding-left: 0; flex-basis: 100%; } /* on its own line under the name */
+.skill-head.stacked .skill-tagline::before { display: none; }
 .skill-desc { max-width: 26em; color: var(--text-dim); text-wrap: pretty; }
 .skill-cta {
   display: inline-flex; align-items: center; gap: 10px; padding: 0;

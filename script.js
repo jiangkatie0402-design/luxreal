@@ -486,6 +486,21 @@ if (skillSections.length) {
   document.addEventListener('lang:change', () => { if (sceneQuery.matches) onResize(); });
 }
 
+// a capability's pitch sits beside its name behind a thin rule; when it doesn't fit and drops to
+// the next line, .stacked drops the rule and the indent
+const skillHeads = [...document.querySelectorAll('.skill-head')];
+if (skillHeads.length) {
+  const markStacked = () => skillHeads.forEach(head => {
+    head.classList.remove('stacked');
+    const name = head.querySelector('.skill-name'), line = head.querySelector('.skill-tagline');
+    if (line.getBoundingClientRect().top > name.getBoundingClientRect().top + name.offsetHeight / 2) head.classList.add('stacked');
+  });
+  markStacked();
+  window.addEventListener('resize', markStacked);
+  document.addEventListener('lang:change', markStacked);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(markStacked);
+}
+
 // ---------- core capabilities (#mcp): three items, one picture each ----------
 // On desktop the section is a scroll track pinned mid-screen: scrolling steps through the items
 // one by one, then the page moves on. Elsewhere (phones, short screens, reduced motion) a click
