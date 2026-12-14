@@ -593,7 +593,7 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
 .mcp-item-title { display: block; font-size: var(--fs-h3); font-weight: 600; letter-spacing: .01em; color: var(--text-faint); transition: color .3s var(--ease); }
 .mcp-item:hover .mcp-item-title { color: var(--text-dim); }
 .mcp-item.active .mcp-item-title { color: #fff; }
-.mcp-item-desc { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
+.mcp-item-desc { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s var(--ease); }
 /* three clear steps: a bold 22px title, a regular 15px line under it in soft white, and a
    13px grey paragraph */
 .mcp-item-desc > span { overflow: hidden; min-height: 0; font-size: var(--fs-body); line-height: 1.85; color: var(--text-dim); text-wrap: pretty; opacity: 0; transition: opacity .3s ease; }
@@ -604,9 +604,9 @@ html:lang(en) video[data-lang-video="en"] { display: block; }
 /* script.js sizes both: the grey rule ends with the last item's text (no tail below it), the
    white marker covers the selected item's text and starts flush with the rule's top */
 .mcp-rule { position: absolute; left: 0; top: 0; width: 1px; height: 0; background: rgba(255,255,255,.14); pointer-events: none; }
-.mcp-rule.ready { transition: height .6s cubic-bezier(.65, 0, .35, 1); }
+.mcp-rule.ready { transition: height .28s cubic-bezier(.65, 0, .35, 1); }
 .mcp-indicator { position: absolute; left: 0; top: 0; width: 1px; height: 0; background: #fff; pointer-events: none; }
-.mcp-indicator.ready { transition: transform .6s cubic-bezier(.65, 0, .35, 1), height .6s cubic-bezier(.65, 0, .35, 1); }
+.mcp-indicator.ready { transition: transform .28s cubic-bezier(.65, 0, .35, 1), height .28s cubic-bezier(.65, 0, .35, 1); }
 /* plain dark backing: the clip covers it, and nothing coloured can show at the rounded edge */
 .mcp-media {
   position: relative; align-self: start; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border);

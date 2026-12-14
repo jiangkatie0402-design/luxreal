@@ -503,14 +503,28 @@ if (mcpLayout) {
   marker.className = 'mcp-indicator'; marker.setAttribute('aria-hidden', 'true');
   mcpList.append(rule, marker);
   let mcpCurrent = 0;
-  // bottom of an item's text (title, plus its description while open), from the list's top
-  const textBottom = item => Math.max(item.querySelector('.mcp-item-title').getBoundingClientRect().bottom,
-    item.querySelector('.mcp-item-desc').getBoundingClientRect().bottom) - mcpList.getBoundingClientRect().top + 10;
+  // Where every item will sit once the descriptions have finished opening and closing (the open
+  // one at its full height, the others shut), measured from the list's top. The marker aims at
+  // these final places, so it makes one clean move instead of chasing the folding text frame
+  // by frame (which kept restarting its animation and made it crawl).
+  function finalLayout() {
+    let y = 0;
+    return mcpItems.map((it, k) => {
+      if (k > 0) y += parseFloat(getComputedStyle(it).marginTop) || 0;
+      const desc = it.querySelector('.mcp-item-desc');
+      const closed = it.offsetHeight - desc.offsetHeight; // title plus the item's padding
+      const padBottom = parseFloat(getComputedStyle(it).paddingBottom) || 0;
+      const open = it.classList.contains('active') ? desc.firstElementChild.scrollHeight : 0;
+      const top = y;
+      y += closed + open;
+      return { top, textBottom: top + closed - padBottom + open + 10 };
+    });
+  }
   function placeMarker() {
-    const item = mcpItems[mcpCurrent];
-    marker.style.transform = `translateY(${item.offsetTop}px)`;
-    marker.style.height = `${Math.max(0, textBottom(item) - item.offsetTop)}px`;
-    rule.style.height = `${textBottom(mcpItems[mcpItems.length - 1])}px`;
+    const geo = finalLayout(), cur = geo[mcpCurrent];
+    marker.style.transform = `translateY(${cur.top}px)`;
+    marker.style.height = `${Math.max(0, cur.textBottom - cur.top)}px`;
+    rule.style.height = `${geo[geo.length - 1].textBottom}px`;
   }
   function selectItem(i) {
     if (i === mcpCurrent && mcpItems[i].classList.contains('active')) return;
