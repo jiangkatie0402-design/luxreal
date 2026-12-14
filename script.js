@@ -608,7 +608,7 @@ if (mcpLayout) {
 }
 
 // ---------- partners (creator feedback): a row of cards that moves on by itself ----------
-// Every 3s the row moves one card to the right (back to the start after the last); the dots
+// Every 2.5s the row moves one card to the right (back to the start after the last); the dots
 // show the position and jump there. It holds while hovered, focused or touched, or paused.
 const partnersCarousel = document.querySelector('.partners-carousel');
 if (partnersCarousel) {
@@ -634,14 +634,31 @@ if (partnersCarousel) {
     markDot();
   }
   function markDot() { dots.forEach((d, i) => { d.classList.toggle('active', i === current); d.setAttribute('aria-current', i === current ? 'true' : 'false'); }); }
-  function go(i) { current = (i + positions()) % positions(); track.scrollTo({ left: current * step() }); markDot(); }
+  // our own slide (about 0.4s, easing out) instead of the browser's smooth scroll, which is
+  // slower; snapping is paused while it runs so it doesn't fight the animation
+  let slideFrame = 0;
+  function slideTo(left) {
+    cancelAnimationFrame(slideFrame);
+    const from = track.scrollLeft, dist = Math.min(left, track.scrollWidth - track.clientWidth) - from;
+    if (Math.abs(dist) < 1 || motionOff()) { track.scrollLeft = from + dist; return; }
+    const t0 = performance.now(), dur = 420;
+    track.style.scrollSnapType = 'none'; track.style.scrollBehavior = 'auto';
+    const tick = now => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      track.scrollLeft = from + dist * e;
+      if (k < 1) slideFrame = requestAnimationFrame(tick);
+      else { track.style.scrollSnapType = ''; track.style.scrollBehavior = ''; }
+    };
+    slideFrame = requestAnimationFrame(tick);
+  }
+  function go(i) { current = (i + positions()) % positions(); slideTo(current * step()); markDot(); }
   // swiping or scrolling by hand moves the dots with it
   let scrollIdle = null;
   track.addEventListener('scroll', () => {
     clearTimeout(scrollIdle);
     scrollIdle = setTimeout(() => { current = Math.min(positions() - 1, Math.round(track.scrollLeft / step())); markDot(); }, 80);
   }, { passive: true });
-  const schedule = () => { clearInterval(timer); timer = setInterval(() => { if (!hovering && !focused && !paused && !motionOff()) go(current + 1); }, 3000); };
+  const schedule = () => { clearInterval(timer); timer = setInterval(() => { if (!hovering && !focused && !paused && !motionOff()) go(current + 1); }, 2500); };
   partnersCarousel.addEventListener('mouseenter', () => { hovering = true; });
   partnersCarousel.addEventListener('mouseleave', () => { hovering = false; });
   partnersCarousel.addEventListener('focusin', () => { focused = true; });
