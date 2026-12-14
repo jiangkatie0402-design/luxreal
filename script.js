@@ -625,14 +625,13 @@ if (mcpLayout) {
 // ---------- partners (creator feedback): a row of cards that moves on by itself ----------
 // Every 1.5s the row moves one card to the right, always in the same direction: a copy of the
 // cards trails the last one, and when the row reaches the copy of the first card it jumps back to
-// the real one without a visible change. One dot per creator shows the position and jumps there.
+// the real one without a visible change.
 // It holds while hovered, focused or touched, or paused.
 const partnersCarousel = document.querySelector('.partners-carousel');
 if (partnersCarousel) {
   const track = partnersCarousel.querySelector('.partners-track');
   const cards = [...track.querySelectorAll('.partners-card')];
   const n = cards.length;
-  const dotsBox = partnersCarousel.querySelector('.partners-dots');
   let current = 0, timer = null, hovering = false, focused = false, paused = false;
   const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth) || 1;
   // the trailing copy (rebuilt after a language switch, so it always reads like the originals)
@@ -645,14 +644,6 @@ if (partnersCarousel) {
     });
   }
   buildClones();
-  const dots = cards.map((_, i) => {
-    const d = document.createElement('button');
-    d.type = 'button'; d.className = 'partners-dot'; d.setAttribute('aria-label', `${i + 1} / ${n}`);
-    d.addEventListener('click', () => { go(i); schedule(); });
-    dotsBox.appendChild(d);
-    return d;
-  });
-  function markDot() { dots.forEach((d, i) => { d.classList.toggle('active', i === current); d.setAttribute('aria-current', i === current ? 'true' : 'false'); }); }
   // our own slide (about 0.3s, easing out) instead of the browser's smooth scroll, which is
   // slower; snapping is paused while it runs so it doesn't fight the animation
   let slideFrame = 0;
@@ -679,21 +670,21 @@ if (partnersCarousel) {
   function go(i) {
     if (i >= n) {
       // forward past the last card: slide onto the copy of the first, then swap back to the real one
-      current = 0; markDot();
+      current = 0;
       slideTo(n * step(), () => jumpTo(0));
       return;
     }
-    current = (i + n) % n; markDot();
+    current = (i + n) % n;
     slideTo(current * step());
   }
-  // swiping or scrolling by hand moves the dots with it (and wraps back out of the copy)
+  // swiping or scrolling by hand updates the position (and wraps back out of the copy)
   let scrollIdle = null;
   track.addEventListener('scroll', () => {
     clearTimeout(scrollIdle);
     scrollIdle = setTimeout(() => {
       let idx = Math.round(track.scrollLeft / step());
       if (idx >= n) { jumpTo(track.scrollLeft - n * step()); idx -= n; }
-      current = Math.max(0, Math.min(n - 1, idx)); markDot();
+      current = Math.max(0, Math.min(n - 1, idx));
     }, 80);
   }, { passive: true });
   const schedule = () => { clearInterval(timer); timer = setInterval(() => { if (!hovering && !focused && !paused && !motionOff()) go(current + 1); }, 1500); };
@@ -716,7 +707,6 @@ if (partnersCarousel) {
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) schedule(); else clearInterval(timer); }), { threshold: 0.3 }).observe(partnersCarousel);
   } else schedule();
-  markDot();
 }
 // ---------- only decode the videos that are on screen ----------
 // looping clips otherwise keep playing after they scroll away, so several videos decode at once
