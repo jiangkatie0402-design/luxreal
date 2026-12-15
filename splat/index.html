@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生日布景 3D</title>
+<meta name="claude:search" content="An interactive 3D Gaussian splat viewer of a birthday party backdrop with a green arch, flower garland, peach balloon arch and a cake table. Drag to orbit, scroll or pinch to zoom, and jump between preset camera views. Full-screen WebGL scene like a 3D photo or virtual walkthrough.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#16201c;--ink:#f4f1ea;--acc:#f3b68c;--panel:rgba(18,26,23,.72)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans SC",system-ui,sans-serif;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+header{position:fixed;top:16px;left:16px;right:16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;pointer-events:none}
+h1{margin:0;font-size:22px;line-height:1.1;font-weight:700;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+nav{display:flex;flex-wrap:wrap;gap:6px;pointer-events:auto}
+button{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid rgba(255,255,255,.18);background:var(--panel);color:var(--ink);cursor:pointer;backdrop-filter:blur(8px)}
+button:hover{border-color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--acc);color:#2a1a10;border-color:var(--acc)}
+#hint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);padding:8px 16px;border-radius:20px;background:var(--panel);font-size:13px;white-space:nowrap;backdrop-filter:blur(8px)}
+#load{position:fixed;inset:0;display:grid;place-content:center;gap:14px;text-align:center;background:var(--bg);transition:opacity .4s}
+#load.done{opacity:0;pointer-events:none}
+#bar{width:min(320px,70vw);height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+#fill{height:100%;width:0;background:var(--acc)}
+#msg{font-size:14px;opacity:.85}
+@media(prefers-reduced-motion:reduce){#load{transition:none}}
+</style>
+</head>
+<body>
+<div id="load"><div>正在加载 3D 场景…</div><div id="bar"><div id="fill"></div></div><div id="msg">0 MB</div></div>
+<header><h1>生日布景 3D</h1><nav id="views"></nav></header>
+<div id="hint">拖动旋转 · 滚轮/双指缩放 · 右键/双指拖动平移</div>
+<script type="importmap">
+{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+"@sparkjsdev/spark":"https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/dist/spark.module.js"}}
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { SparkRenderer, SplatMesh } from "@sparkjsdev/spark";
+
+const SRC = "birthday-backdrop-2000000.spz";
+const T = new THREE.Vector3(-0.05, 1.1, -5.69);
+const VIEWS = [
+  { id: "front", name: "正面", pos: [0, 1.32, 0] },
+  { id: "left", name: "左侧", pos: [-3.4, 1.5, -1.2] },
+  { id: "right", name: "右侧", pos: [3.4, 1.5, -1.2] },
+  { id: "close", name: "近景", pos: [0, 1.4, -2.4] },
+  { id: "high", name: "俯视", pos: [0, 3.2, -0.6] }
+];
+
+const renderer = new THREE.WebGLRenderer({ antialias: false });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x16201c);
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.05, 200);
+camera.position.set(...VIEWS[0].pos);
+scene.add(new SparkRenderer({ renderer }));
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.copy(T);
+controls.enableDamping = true;
+controls.minDistance = 1.2;
+controls.maxDistance = 10;
+controls.minAzimuthAngle = -1.0;
+controls.maxAzimuthAngle = 1.0;
+controls.maxPolarAngle = Math.PI * 0.62;
+controls.update();
+
+const nav = document.getElementById("views");
+nav.innerHTML = VIEWS.map(v => `<button id="v-${v.id}" aria-pressed="${v.id === "front"}">${v.name}</button>`).join("");
+let anim = null;
+for (const v of VIEWS) {
+  document.getElementById("v-" + v.id).addEventListener("click", () => {
+    for (const b of nav.children) b.setAttribute("aria-pressed", b.id === "v-" + v.id);
+    const to = new THREE.Vector3(...v.pos);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { camera.position.copy(to); controls.target.copy(T); return; }
+    anim = { from: camera.position.clone(), fromT: controls.target.clone(), to, t0: performance.now() };
+  });
+}
+
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+renderer.setAnimationLoop(now => {
+  if (anim) {
+    const k = Math.min(1, (now - anim.t0) / 900), e = k < 0.5 ? 2 * k * k : 1 - ((-2 * k + 2) ** 2) / 2;
+    camera.position.lerpVectors(anim.from, anim.to, e);
+    controls.target.lerpVectors(anim.fromT, T, e);
+    if (k === 1) anim = null;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+});
+
+const fill = document.getElementById("fill"), msg = document.getElementById("msg"), load = document.getElementById("load");
+try {
+  const res = await fetch(SRC);
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const total = +res.headers.get("Content-Length") || 31846033;
+  const reader = res.body.getReader(), parts = [];
+  let got = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    parts.push(value); got += value.length;
+    fill.style.width = Math.min(100, got / total * 100) + "%";
+    msg.textContent = `${(got / 1048576).toFixed(1)} / ${(total / 1048576).toFixed(1)} MB`;
+  }
+  const bytes = new Uint8Array(got); let o = 0;
+  for (const p of parts) { bytes.set(p, o); o += p.length; }
+  msg.textContent = "正在解码 200 万个高斯点…";
+  const splat = new SplatMesh({ fileBytes: bytes.buffer, fileName: SRC });
+  await splat.initialized;
+  scene.add(splat);
+  load.classList.add("done");
+} catch (err) {
+  msg.textContent = "加载失败：" + err.message;
+}
+</script>
+</body>
